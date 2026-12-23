@@ -66,12 +66,17 @@ document.fonts?.ready.then(layLabels);
 
 const THEMES = [['all', 'Everything'], ['north', 'North'], ['central', 'Central'], ['south', 'South'], ['island', 'Islands'], ['river', 'Rivers and falls'], ['mountain', 'Mountains'], ['heritage', 'Heritage'], ['craft', 'Craft and food']];
 const spotTypes = t => new Set(C.top_spots.filter(s => s.town === t.name).map(s => s.type));
-const fits = (t, f) => f === 'all' || t.info.district === f || [...spotTypes(t)].some(k => k === f || (f === 'river' && /river|falls|spring/.test(k)) || (f === 'craft' && /craft|food/.test(k)) || (f === 'island' && /island|beach/.test(k)));
+// a town fits a theme when one of the See and do places there is of that kind, or when its own headline or one of its own sights names one
+const KIND = { river: /river|falls/, craft: /craft|food/, island: /island|beach/ };
+const WORD = { river: /\b(rivers?|falls|waterfalls?)\b/i, mountain: /\bmt\.|mountain|highland/i, heritage: /church|cathedral|convent|museo|ruins|terraces|datu/i, craft: /weav|patadyong|banig|muscovado/i, island: /island/i };
+const said = t => [t.info.known_for, ...(t.info.spots || []).map(s => s.name)].join(' | ');
+const fits = (t, f) => f === 'all' || t.info.district === f || [...spotTypes(t)].some(k => k === f || KIND[f]?.test(k)) || !!WORD[f]?.test(said(t));
 $('#filters').innerHTML = THEMES.map(f => `<button data-f="${f[0]}" aria-pressed="${f[0] === 'all'}">${f[1]}</button>`).join('');
 $('#filters').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; state.filter = b.dataset.f; [...$('#filters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); if (state.town < 0) panel(); };
 
 function paint() {
-  groups.forEach((g, i) => { g.classList.toggle('on', i === state.town); g.classList.toggle('dim', !fits(towns[i], state.filter)); g.classList.toggle('in-trip', state.trip.includes(towns[i].name)); });
+  // the town that is open is never dimmed, whatever the filter says
+  groups.forEach((g, i) => { g.classList.toggle('on', i === state.town); g.classList.toggle('dim', i !== state.town && !fits(towns[i], state.filter)); g.classList.toggle('in-trip', state.trip.includes(towns[i].name)); });
   labels.forEach(l => l.classList.toggle('on', +l.dataset.i === state.town));
   const stops = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i]);
   $('#routeLine').setAttribute('d', stops.length > 1 ? 'M' + stops.map(t => `${t.x},${t.y}`).join('L') : '');
@@ -81,13 +86,13 @@ function panel() {
   const p = $('#panel');
   if (state.town < 0) {
     const list = towns.filter(t => fits(t, state.filter));
-    p.innerHTML = `<div class="body"><h3>Pick a town</h3><p class="known">${esc(C.province.tagline_line || 'Mountains to the east, the sea to the west, and one road that runs between them.')}</p>
+    p.innerHTML = `<div class="body"><h3 tabindex="-1">Pick a town</h3><p class="known">${esc(C.province.tagline_line || 'Mountains to the east, the sea to the west, and one road that runs between them.')}</p>
       <p style="margin-top:1rem">${esc(C.province.geography)}</p><h4>${list.length} ${list.length === 1 ? 'town' : 'towns'}, north to south</h4>
       <div class="townlist">${list.map(t => `<button data-i="${idOf(t.name)}">${esc(t.name)}</button>`).join('')}</div></div>`;
     return;
   }
   const t = towns[state.town], m = t.info, inTrip = state.trip.includes(t.name);
-  p.innerHTML = `${fig(PH.towns[t.name])}<div class="body"><h3>${esc(t.name)}</h3><p class="known">${esc(m.known_for || '')}</p>
+  p.innerHTML = `${fig(PH.towns[t.name])}<div class="body"><h3 tabindex="-1">${esc(t.name)}</h3><p class="known">${esc(m.known_for || '')}</p>
     <div class="facts">${m.population_2020 ? `<span><b>${num(m.population_2020)}</b>people (2020)</span>` : ''}${m.barangays ? `<span><b>${m.barangays}</b>barangays</span>` : ''}<span><b>${num(t.km2)}</b>square km</span></div>
     <p>${esc(m.story || '')}</p>
     ${m.spots?.length ? `<h4>See and do</h4><ul>${m.spots.map(s => `<li><b>${esc(s.name)}</b>${esc(s.what)}</li>`).join('')}</ul>` : ''}
@@ -97,7 +102,9 @@ function panel() {
 }
 function pick(i, scroll) { state.town = i; paint(); panel(); if (scroll && innerWidth < 861) show($('#panel')); }
 groups.forEach((g, i) => { g.onclick = () => pick(i, true); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } }; });
-$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'); if (tr) toggleTrip(tr.dataset.trip); else if (b) { pick(+b.dataset.i); if (+b.dataset.i < 0) show(innerWidth < 861 ? $('#panel') : $('.mapgrid')); } };
+// these parts are rebuilt when something in them is pressed, so keyboard focus is put back on what replaced it
+const focusOn = el => el?.focus({ preventScroll: true });
+$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'); if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0) show(innerWidth < 861 ? $('#panel') : $('.mapgrid')); } };
 
 /* ---------- the trip ---------- */
 const R = 6371, rad = d => d * Math.PI / 180;
@@ -105,21 +112,22 @@ const km = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin(rad(b.lat - a.lat) / 2
 function toggleTrip(name, forceAdd) { const k = state.trip.indexOf(name); if (k >= 0 && !forceAdd) state.trip.splice(k, 1); else if (k < 0) state.trip.push(name); save(); paint(); panel(); trip(); spots(); }
 function trip() {
   const stops = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i]), box = $('#trip');
-  if (!stops.length) { box.innerHTML = `<h3>My trip</h3><p style="margin-top:.6rem">Nothing here yet. Add towns from the map, places from the list, or start with a ready-made route.</p>`; return; }
+  if (!stops.length) { box.innerHTML = `<h3 tabindex="-1">My trip</h3><p style="margin-top:.6rem">Nothing here yet. Add towns from the map, places from the list, or start with a ready-made route.</p>`; return; }
   // distance from the road distances in content.js: the stretch of highway between the furthest stops, plus any side roads inland
   const names = stops.map(t => t.name), pos = names.filter(n => n in C.road).map(n => C.road[n]), sides = names.filter(n => C.side[n]);
   sides.forEach(n => pos.push(C.side[n][0])); let d = pos.length ? Math.max(...pos) - Math.min(...pos) : 0;
   const inland = {}; sides.forEach(n => { const k = C.side[n][0]; inland[k] = Math.max(inland[k] || 0, C.side[n][1]); }); d += Object.values(inland).reduce((a, b) => a + 2 * b, 0);
   // a side road at either end of the trip is driven once; one in the middle is a detour, there and back
   if (pos.length) { const lo = Math.min(...pos), hi = Math.max(...pos); d -= inland[lo] || 0; if (hi !== lo) d -= inland[hi] || 0; }
-  const land = stops.filter(t => t.name !== 'Caluya'), hrs = d / 40;
-  box.innerHTML = `<h3>My trip</h3><small>Stops are listed north to south.</small><ol>${stops.map(t => `<li><span>${esc(t.name)}</span><button data-rm="${esc(t.name)}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join('')}</ol>
-    ${land.length > 1 && d > 0 ? `<p class="est">About ${Math.round(d)} km of road, ${hrs < .8 ? 'under an hour' : 'roughly ' + (hrs < 1.3 ? 'an hour' : (Math.round(hrs * 2) / 2) + ' hours')} of driving.</p><small>From road distances measured from San Jose de Buenavista, at an easy 40 km an hour. ${land.length < stops.length ? 'Caluya is reached only by boat, so allow much longer.' : 'Mountain roads take longer.'}</small>` : land.length < stops.length ? '<p class="est">Caluya is reached only by boat.</p>' : '<p class="est">Add one more stop to see the distance.</p>'}
+  // a stop whose road distance is our own reading of the map, and not a figure from the research, is named as such under the estimate
+  const land = stops.filter(t => t.name !== 'Caluya'), hrs = d / 40, own = names.filter(n => (C.road_estimated || []).includes(n));
+  box.innerHTML = `<h3 tabindex="-1">My trip</h3><small>Stops are listed north to south.</small><ol style="--n:${stops.length}">${stops.map(t => `<li><span>${esc(t.name)}</span><button data-rm="${esc(t.name)}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join('')}</ol>
+    ${land.length > 1 && d > 0 ? `<p class="est">About ${Math.round(d)} km of road, ${hrs < .8 ? 'under an hour' : 'roughly ' + (hrs < 1.3 ? 'an hour' : (Math.round(hrs * 2) / 2) + ' hours')} of driving.</p><small>From road distances measured from San Jose de Buenavista, at an easy 40 km an hour. ${land.length < stops.length ? 'Caluya is reached only by boat, so allow much longer.' : 'Mountain roads take longer.'}</small>${own.length ? `<small>The distance to ${esc(own.join(' and '))} is our own estimate from the map, not a measured road distance.</small>` : ''}` : land.length < stops.length ? '<p class="est">Caluya is reached only by boat.</p>' : '<p class="est">Add one more stop to see the distance.</p>'}
     <div class="row"><button class="btn" id="tripCopy">Copy my route</button><button class="btn line" id="tripClear">Start over</button><a class="btn line" href="#mapbox">See it on the map</a></div>`;
 }
 $('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
-  if (rm) toggleTrip(rm.dataset.rm);
-  else if (e.target.id === 'tripClear') { state.trip = []; save(); paint(); panel(); trip(); spots(); }
+  if (rm) { const k = [...$('#trip').querySelectorAll('[data-rm]')].indexOf(rm); toggleTrip(rm.dataset.rm); const left = $('#trip').querySelectorAll('[data-rm]'); focusOn(left[Math.min(k, left.length - 1)] || $('#trip h3')); }
+  else if (e.target.id === 'tripClear') { state.trip = []; save(); paint(); panel(); trip(); spots(); focusOn($('#trip h3')); }
   else if (e.target.id === 'tripCopy') { const names = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i].name), b = e.target, text = 'My Antique route, north to south: ' + names.join(' → '); let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
       // the clipboard is closed to some embedded views, so try the older way before giving up
@@ -137,8 +145,10 @@ $('#spotFilters').innerHTML = [['all', 'All']].concat(TYPES.map(t => [t, t[0].to
 $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; spotType = b.dataset.t; [...$('#spotFilters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); spots(); };
 const hasPhoto = s => PH.items[PH.spots[s.name]] ? 1 : 0;
 function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
-  <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}">${state.trip.includes(s.town) ? 'In my trip' : 'Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
-$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); show($('.mapgrid')); } else if (t) toggleTrip(t.dataset.trip, true); };
+  <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}"${state.trip.includes(s.town) ? ` aria-label="Remove ${esc(s.town)} from my trip">Remove from my trip` : '>Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
+$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); show($('.mapgrid')); }
+  else if (t) { const k = [...$('#spotGrid').children].indexOf(t.closest('.spot')); toggleTrip(t.dataset.trip); focusOn($('#spotGrid').children[k]?.querySelector('[data-trip]')); } };
+spots();      // drawn here, before the motion below looks for the cards
 
 /* ---------- ready-made routes ---------- */
 $('#routeList').innerHTML = C.routes.map((r, i) => `<details class="route"${i ? '' : ' open'}><summary><h3>${esc(r.name)}</h3><span>${r.days} ${r.days === 1 ? 'day' : 'days'}</span></summary><div class="in"><p>${esc(r.for || '')}</p><ol>${r.stops.map(s => `<li><b>${esc(s.town)}.</b> ${esc(s.do)}</li>`).join('')}</ol>${r.notes ? `<p><small>${esc(r.notes)}</small></p>` : ''}<p style="margin-top:.9rem"><button class="btn" data-route="${i}">Use this route</button></p></div></details>`).join('');
@@ -155,10 +165,10 @@ $('#phrases').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) r
 let score = 0, asked = 0;
 function quiz() { const P = C.language.phrases; if (P.length < 4) { $('#quiz').hidden = true; return; }
   const q = P[Math.floor(Math.random() * P.length)], opts = [q, ...P.filter(p => p.english !== q.english).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
-  $('#quiz').innerHTML = `<p class="type">Quick quiz${asked ? `: ${score} of ${asked} right` : ''}</p><h3>What does “${esc(q.kinaraya)}” mean?</h3><div class="opts">${opts.map(o => `<button data-ok="${o === q}">${esc(o.english)}</button>`).join('')}</div><p id="quizSay">Choose an answer.</p>`;
+  $('#quiz').innerHTML = `<p class="type">Quick quiz${asked ? `: ${score} of ${asked} right` : ''}</p><h3 tabindex="-1">What does “${esc(q.kinaraya)}” mean?</h3><div class="opts">${opts.map(o => `<button data-ok="${o === q}">${esc(o.english)}</button>`).join('')}</div><p id="quizSay">Choose an answer.</p>`;
   $('#quiz').onclick = e => { const b = e.target.closest('[data-ok]'); if (!b || $('#quiz').dataset.done) return; $('#quiz').dataset.done = 1; asked++; const ok = b.dataset.ok === 'true'; if (ok) score++;
     [...$('#quiz').querySelectorAll('[data-ok]')].forEach(x => x.classList.add(x.dataset.ok === 'true' ? 'right' : x === b ? 'wrong' : 'x'));
-    $('#quizSay').innerHTML = `${ok ? 'Husto! That is right.' : 'Not quite. It means “' + esc(q.english) + '”.'} <button class="btn small" id="quizNext" style="margin-left:.6rem">Next one</button>`; $('#quizNext').onclick = ev => { ev.stopPropagation(); delete $('#quiz').dataset.done; quiz(); }; }; }
+    $('#quizSay').innerHTML = `${ok ? 'Husto! That is right.' : 'Not quite. It means “' + esc(q.english) + '”.'} <button class="btn small" id="quizNext" style="margin-left:.6rem">Next one</button>`; $('#quizNext').onclick = ev => { ev.stopPropagation(); delete $('#quiz').dataset.done; quiz(); focusOn($('#quiz h3')); }; }; }
 $('#made').innerHTML = C.food_and_crafts.map(f => `<li><span>${esc(f.town)}</span><b>${esc(f.name)}</b>${esc(f.what)}</li>`).join('');
 
 /* ---------- festivals by month ---------- */
@@ -179,17 +189,32 @@ $('#galleryGrid').innerHTML = PH.gallery.filter(k => PH.items[k]).map(k => `<fig
 const reader = $('#reader');
 function openPost(slug) { const p = C.posts.find(x => x.slug === slug); if (!p) return;
   $('#readerBody').innerHTML = `<p class="meta">${esc(p.kicker)}, ${esc(p.date)}, ${esc(p.read)}</p><h2>${esc(p.title)}</h2>${fig(PH.posts[p.slug])}${p.html}${p.sources?.length ? `<p class="src"><b>Sources:</b> ${p.sources.map(s => esc(s)).join('; ')}</p>` : ''}`;
-  if (!reader.open) reader.showModal(); reader.scrollTop = 0; if (location.hash !== '#post-' + slug) history.replaceState(null, '', '#post-' + slug); }
+  if (!reader.open) reader.showModal(); reader.scrollTop = 0;
+  // opening a story adds a step to the browser's history, so the Back button closes the story and stays on the site
+  if (location.hash !== '#post-' + slug) try { history.pushState({ post: 1 }, '', '#post-' + slug); } catch (e) {} }
 $('#posts').onclick = e => { const b = e.target.closest('[data-post]'); if (b && !e.target.closest('.credit')) openPost(b.dataset.post); };
 $('#readerClose').onclick = () => reader.close();
-reader.addEventListener('close', () => { if (location.hash.startsWith('#post-')) history.replaceState(null, '', '#blog'); });
+// closed with the button, Escape or a click outside: step back over the story's own address (one reached by a direct link has no step to go back to)
+reader.addEventListener('close', () => { if (location.hash.startsWith('#post-')) try { if (history.state?.post) history.back(); else history.replaceState(null, '', '#blog'); } catch (e) {} });
 reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
-const route = () => { if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6)); }; addEventListener('hashchange', route);
+const route = () => { if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6)); else if (reader.open) reader.close(); }; addEventListener('hashchange', route); addEventListener('popstate', route);
 $('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b>${esc(k[0].toUpperCase() + k.slice(1))}:</b> ${v.map(u => esc(u)).join('; ')}</p>`).join('')
   + '<h4>Photographs</h4>' + Object.values(PH.items).map(p => `<p><b>${esc(p.caption)}.</b> “${esc(p.file)}” by ${esc(p.author)}, ${esc(p.licence)}${p.licence_url ? ' (' + esc(p.licence_url) + ')' : ''}, via Wikimedia Commons. ${p.changed ? 'Cropped and resized.' : 'Resized.'} ${esc(p.source)}</p>`).join('');
 
+/* ---------- the menu on phones ---------- */
+// below 861px the section links fold into a panel under the bar: it closes on a link, Escape, a tap outside or when focus leaves the bar
+const bar = $('#top'), menu = $('#menu'), menuBtn = $('#menuBtn');
+function setMenu(on, refocus) { if (bar.classList.contains('open') === on) return; bar.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.textContent = on ? 'Close' : 'Menu';
+  if (on) focusOn(menu.querySelector('a')); else if (refocus) focusOn(menuBtn); }
+menuBtn.onclick = () => setMenu(!bar.classList.contains('open'), true);
+menu.onclick = e => { if (e.target.closest('a')) setMenu(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false, true); });
+addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false, menu.contains(document.activeElement)); });
+addEventListener('focusin', e => { if (!bar.contains(e.target)) setMenu(false); });
+matchMedia('(min-width: 861px)').addEventListener?.('change', () => setMenu(false));
+
 /* ---------- motion (GSAP) ---------- */
-const bar = $('#top'); addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight * .7), { passive: true });
+addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight * .7), { passive: true });
 let drawRoute = () => {}, settle = () => {};
 // jumps to the map or a panel: the page is measured again first, so nothing interrupts the scroll on its way
 const show = el => { settle(); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
@@ -222,6 +247,6 @@ if (window.gsap && !calm) {
   settle = () => { clearTimeout(timer); ScrollTrigger.refresh(); lastH = main.offsetHeight; };
 }
 
-paint(); panel(); trip(); spots(); quiz(); festivals(); route();
+paint(); panel(); trip(); quiz(); festivals(); route();
 window.__antique = { state, pick, towns, toggleTrip };
 }

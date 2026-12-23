@@ -9,9 +9,12 @@ first, rest = re.match(r'(.+?[.!?])\s+(.*)', P['overview'], re.S).groups()
 P.update({'overview_lead': first, 'overview_rest': rest, 'highest_m': 2117, 'area_km2': round(P['area_km2']),
           'tagline_line': 'Mountains to the east, the Sulu Sea to the west, and one long road between them.'})
 # road distance from San Jose de Buenavista in km (Wikipedia town articles, via the research file). North is positive, south is negative.
+# Tobias Fornier is the exception: the research file gives no figure for it, so its 27 km is our own estimate from the map.
+# It is listed in `estimated`, and My trip says so in words whenever such a town is one of the stops.
 road = {'San Jose de Buenavista': 0, 'Belison': 15, 'Patnongon': 25, 'Bugasong': 43, 'Laua-an': 56, 'Barbaza': 62, 'Tibiao': 75, 'Culasi': 92, 'Sebaste': 112, 'Pandan': 127, 'Libertad': 150,
         'Hamtic': -7, 'Tobias Fornier': -27, 'Anini-y': -40}
 side = {'Sibalom': [0, 11], 'San Remigio': [0, 21], 'Valderrama': [43, 10]}      # inland towns: where the side road leaves the highway, and how far in
+estimated = ['Tobias Fornier']                                                    # towns whose figure above is not from the research file
 
 L, B, N = d['lin_ay_kang_antique'], d['binirayan'], d['other_recent_news'][0]
 PE = L['previous_editions']; LS = L['sources'] + [u for lead in L.get('unverified_leads', []) for u in lead.get('links', [])]
@@ -70,6 +73,6 @@ posts = [
 # reading time from the words actually in each post, at 200 words a minute
 for p in posts: p['read'] = f"{max(1, round(len(re.sub(r'<[^>]+>', ' ', p['html']).split()) / 200))} minute read"
 out = {k: d[k] for k in ('province', 'history', 'language', 'municipalities', 'capital_focus', 'top_spots', 'routes', 'food_and_crafts', 'festivals', 'practical', 'sources')}
-out.update({'posts': posts, 'road': road, 'side': side, 'researched_on': d['_meta']['researched_on']})
+out.update({'posts': posts, 'road': road, 'road_estimated': estimated, 'side': side, 'researched_on': d['_meta']['researched_on']})
 open(os.path.join(here, '../docs/content.js'), 'w').write('// made by build/make_content.py from research/antique.json\nwindow.CONTENT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('content.js', os.path.getsize(os.path.join(here, '../docs/content.js')), 'bytes;', len(posts), 'posts;', len(d['municipalities']), 'towns')
