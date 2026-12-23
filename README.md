@@ -13,3 +13,7 @@ A concept tourism site for the province of Antique, Philippines, by Lunatik Mark
 Every photograph is from Wikimedia Commons, used under the licence shown beside it, and credited on the picture, under "Sources and credits" in the footer and in `docs/img/CREDITS.md`. Each was checked by eye against the place it is labelled as. A place without a photo that really shows it has none.
 
 Motion uses GSAP and ScrollTrigger, kept in `docs/vendor/`.
+
+## Live preview
+
+Once GitHub Pages is turned on for this repository (Settings, Pages, deploy from the `main` branch and the `/docs` folder), the site is served at https://phoebegrace.github.io/antique-tourism/
