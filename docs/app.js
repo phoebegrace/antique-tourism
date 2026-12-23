@@ -137,7 +137,7 @@ $('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
     if (ok) { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy my route', 2400); return; }
     // neither worked: show the route as text the visitor can copy by hand
     if (!$('#tripText')) $('#trip').insertAdjacentHTML('beforeend', '<small>Copying is blocked in this view. Select the route below and copy it.</small><input id="tripText" readonly aria-label="My route">');
-    const box = $('#tripText'); box.value = text; box.focus({ preventScroll: true }); box.select(); } };
+    const box = $('#tripText'); box.value = text; box.focus({ preventScroll: true }); box.select(); box.scrollIntoView({ block: 'nearest' }); } };
 
 /* ---------- see and do ---------- */
 const TYPES = [...new Set(C.top_spots.map(s => s.type))]; let spotType = 'all';
@@ -186,18 +186,21 @@ const P = C.practical, G = [['Getting here', C.province.getting_there], ['Gettin
 $('#guideList').innerHTML = G.map((g, i) => `<details${i ? '' : ' open'}><summary>${g[0]}</summary><div>${g[1].length > 1 ? '<ul>' + g[1].map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(g[1][0])}</p>`}</div></details>`).join('');
 $('#posts').innerHTML = C.posts.map((p, i) => `<article class="post${i < 2 ? ' big' : ''}" data-post="${esc(p.slug)}">${fig(PH.posts[p.slug])}<div class="body"><span class="meta">${esc(p.kicker)}, ${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><button class="more">Read the story</button></div></article>`).join('');
 $('#galleryGrid').innerHTML = PH.gallery.filter(k => PH.items[k]).map(k => `<figure>${fig(k)}<figcaption>${esc(PH.items[k].caption)}</figcaption></figure>`).join(''); $('#gallery').hidden = !$('#galleryGrid').children.length;
-const reader = $('#reader');
+const reader = $('#reader'); let keepY = null; // where the page was when a story opened, so closing it cannot move the page
 function openPost(slug) { const p = C.posts.find(x => x.slug === slug); if (!p) return;
   $('#readerBody').innerHTML = `<p class="meta">${esc(p.kicker)}, ${esc(p.date)}, ${esc(p.read)}</p><h2>${esc(p.title)}</h2>${fig(PH.posts[p.slug])}${p.html}${p.sources?.length ? `<p class="src"><b>Sources:</b> ${p.sources.map(s => esc(s)).join('; ')}</p>` : ''}`;
-  if (!reader.open) reader.showModal(); reader.scrollTop = 0;
+  if (!reader.open) { keepY = scrollY; reader.showModal(); } reader.scrollTop = 0;
   // opening a story adds a step to the browser's history, so the Back button closes the story and stays on the site
   if (location.hash !== '#post-' + slug) try { history.pushState({ post: 1 }, '', '#post-' + slug); } catch (e) {} }
 $('#posts').onclick = e => { const b = e.target.closest('[data-post]'); if (b && !e.target.closest('.credit')) openPost(b.dataset.post); };
 $('#readerClose').onclick = () => reader.close();
 // closed with the button, Escape or a click outside: step back over the story's own address (one reached by a direct link has no step to go back to)
-reader.addEventListener('close', () => { if (location.hash.startsWith('#post-')) try { if (history.state?.post) history.back(); else history.replaceState(null, '', '#blog'); } catch (e) {} });
+reader.addEventListener('close', () => { if (location.hash.startsWith('#post-')) try { if (history.state?.post) return history.back(); keepY = null; history.replaceState(null, '', '#blog'); } catch (e) { keepY = null; } });
 reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
-const route = () => { if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6)); else if (reader.open) reader.close(); }; addEventListener('hashchange', route); addEventListener('popstate', route);
+const route = () => { if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6)); else if (reader.open) reader.close(); }; addEventListener('hashchange', route);
+// stepping back from a story lands on the address before it, and a #section there would pull the page to that section: put the page back where the visitor was reading
+addEventListener('popstate', () => { route(); if (keepY === null || location.hash.startsWith('#post-')) return;
+  const y = keepY, put = () => scrollTo({ top: y, behavior: 'instant' }); keepY = null; put(); requestAnimationFrame(put); setTimeout(put, 60); });
 $('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b>${esc(k[0].toUpperCase() + k.slice(1))}:</b> ${v.map(u => esc(u)).join('; ')}</p>`).join('')
   + '<h4>Photographs</h4>' + Object.values(PH.items).map(p => `<p><b>${esc(p.caption)}.</b> “${esc(p.file)}” by ${esc(p.author)}, ${esc(p.licence)}${p.licence_url ? ' (' + esc(p.licence_url) + ')' : ''}, via Wikimedia Commons. ${p.changed ? 'Cropped and resized.' : 'Resized.'} ${esc(p.source)}</p>`).join('');
 
