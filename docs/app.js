@@ -19,7 +19,7 @@ const slidesEl = $('#slides'), heroKeys = PH.hero.filter(k => PH.items[k]); let 
 slidesEl.innerHTML = heroKeys.map((k, i) => { const p = PH.items[k]; return `<div class="slide${i ? '' : ' on'}"><img ${i ? 'data-src' : 'src'}="img/${esc(p.src)}" alt="${esc(p.alt)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}${i ? '' : ' fetchpriority="high"'}></div>`; }).join('');
 $('#dots').innerHTML = heroKeys.map(() => '<i></i>').join(''); $('#slidebar').hidden = !heroKeys.length;
 function showSlide(n) { if (!heroKeys.length) return; slide = (n + heroKeys.length) % heroKeys.length; const els = [...slidesEl.children];
-  els.forEach((el, i) => { const im = el.firstChild; if ((i === slide || i === (slide + 1) % els.length) && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } el.classList.toggle('on', i === slide); });
+  els.forEach((el, i) => { const im = el.firstChild; if ((i === slide || i === (slide + 1) % els.length) && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } el.classList.toggle('on', i === slide); el.setAttribute('aria-hidden', i !== slide); });
   const p = PH.items[heroKeys[slide]]; $('#slideCap').innerHTML = `${esc(p.caption)}. <a href="${esc(p.source)}">${by(p)}</a>`;
   [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i === slide));
   clearInterval(slideTimer); if (playing && heroKeys.length > 1) slideTimer = setInterval(() => { if (!document.hidden) showSlide(slide + 1); }, 6500); }
