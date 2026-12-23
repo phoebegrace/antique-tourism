@@ -21,8 +21,11 @@ const INLAND = new Set(['Valderrama', 'San Remigio', 'Sibalom']);
 // labels sit in the sea for coastal towns and to the east for inland ones, pushed apart so none overlap
 const labs = towns.map((t, i) => { const east = INLAND.has(t.name), x = t.name === 'Caluya' ? t.x1 + 16 : east ? t.x1 + 26 : t.x0 - 26; return { i, east: east || t.name === 'Caluya', x, y: t.y, ax: east ? t.x1 - 6 : t.name === 'Caluya' ? t.x1 : t.x0 + 6, ay: t.y }; });
 for (const side of [true, false]) { const g = labs.filter(l => l.east === side).sort((a, b) => a.y - b.y); for (let k = 1; k < g.length; k++) if (g[k].y - g[k - 1].y < 19) g[k].y = g[k - 1].y + 19; }
-svg.innerHTML = `<defs><linearGradient id="east" x1="0" x2="1"><stop offset=".35" stop-color="#0e3b31" stop-opacity="0"/><stop offset="1" stop-color="#0e3b31" stop-opacity=".55"/></linearGradient>
-  <pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-8 23 0t23 0" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1.2"/></pattern></defs>
+const landX0 = Math.min(...towns.filter(t => t.name !== 'Caluya').map(t => t.x0)), landX1 = Math.max(...towns.map(t => t.x1));
+svg.innerHTML = `<defs>
+  <linearGradient id="land" gradientUnits="userSpaceOnUse" x1="${landX0}" x2="${landX1}" y1="0" y2="0"><stop offset="0" stop-color="#ffe59a"/><stop offset=".22" stop-color="#bff28a"/><stop offset=".55" stop-color="#3ddc97"/><stop offset="1" stop-color="#0f8f7a"/></linearGradient>
+  <linearGradient id="sunsetFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd76e"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
+  <pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-8 23 0t23 0" fill="none" stroke="#7ef0ff" stroke-opacity=".16" stroke-width="1.2"/></pattern></defs>
   <rect width="${MAP.w}" height="${MAP.h}" fill="url(#waves)"/>
   ${MAP.context.map(c => `<path class="ctx" d="${c.d}"/>`).join('')}
   <text class="seat" x="${MAP.w * .14}" y="${MAP.h * .56}" transform="rotate(-78 ${MAP.w * .14} ${MAP.h * .56})">Sulu Sea</text>
@@ -95,7 +98,7 @@ $('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
 const TYPES = [...new Set(C.top_spots.map(s => s.type))]; let spotType = 'all';
 $('#spotFilters').innerHTML = [['all', 'All']].concat(TYPES.map(t => [t, t[0].toUpperCase() + t.slice(1)])).map(t => `<button data-t="${esc(t[0])}" aria-pressed="${t[0] === 'all'}">${esc(t[1])}</button>`).join('');
 $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; spotType = b.dataset.t; [...$('#spotFilters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); spots(); };
-function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).map(s => `<article class="spot"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
+function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).map(s => `<article class="spot" data-type="${esc(s.type)}"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
   <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}">${state.trip.includes(s.town) ? 'In my trip' : 'Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></article>`).join(''); }
 $('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); $('#explore').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (t) toggleTrip(t.dataset.trip, true); };
 
@@ -157,12 +160,13 @@ if (window.gsap && !calm) {
   gsap.from(groups, { opacity: 0, scale: .6, transformOrigin: '50% 50%', duration: .7, ease: 'back.out(1.6)', stagger: .045, scrollTrigger: { trigger: '#map', start: 'top 75%', once: true } });
   gsap.from('.lab, .leader', { opacity: 0, duration: .6, stagger: .01, delay: .5, scrollTrigger: { trigger: '#map', start: 'top 75%', once: true } });
   for (const [sel, trig] of [['.spot', '#spotGrid'], ['.route', '#routeList'], ['.flip', '#phrases'], ['.made li', '#made'], ['.post', '#posts'], ['.walk li', '#walk'], ['.guide details', '#guideList']])
-    ScrollTrigger.create({ trigger: trig, start: 'top 82%', once: true, onEnter: () => gsap.from(sel, { y: 30, opacity: 0, duration: .7, ease: 'power2.out', stagger: .05, clearProps: 'all' }) });
+    ScrollTrigger.create({ trigger: trig, start: 'top 82%', once: true, onEnter: () => gsap.from(sel, { y: 40, opacity: 0, scale: .96, duration: .8, ease: 'power3.out', stagger: .06, clearProps: 'all' }) });
   // history: on wide screens the page holds still while the timeline slides past
   gsap.matchMedia().add('(min-width: 861px)', () => { const rail = $('#timeline'); rail.style.overflowX = 'hidden';
     const tw = gsap.to(rail, { x: () => -(rail.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.story', start: 'top top', end: () => '+=' + (rail.scrollWidth - innerWidth), pin: true, scrub: .6, invalidateOnRefresh: true } });
     return () => { tw.scrollTrigger?.kill(); gsap.set(rail, { clearProps: 'all' }); rail.style.overflowX = ''; }; });
   drawRoute = () => { const l = $('#routeLine'), len = l.getTotalLength?.() || 0; if (len) gsap.fromTo(l, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', onComplete: () => l.style.strokeDasharray = '1 9' }); };
+  gsap.to('.aurora i', { yPercent: i => [-30, 24, -18, 30][i], xPercent: i => [10, -14, 16, -8][i], ease: 'none', scrollTrigger: { trigger: 'main', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
   addEventListener('load', () => ScrollTrigger.refresh());
   // panels, filters and accordions change the page's height, so the scroll positions above are measured again when it does
   const main = document.querySelector('main'); let lastH = main.offsetHeight, timer;
