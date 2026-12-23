@@ -32,19 +32,18 @@ showSlide(0);
 /* ---------- opening words and numbers ---------- */
 $('#introPhoto').innerHTML = fig(PH.intro); if (!PH.items[PH.intro]) document.querySelector('.intro').classList.add('solo');
 $('#overview').textContent = C.province.overview_lead; $('#overviewMore').textContent = C.province.overview_rest;
-$('#stats').innerHTML = [[C.province.municipalities_count || 18, 'towns'], [C.province.population_2020, 'people call it home'], [C.province.area_km2, 'square kilometres'], [C.province.highest_m || 2117, 'metres to the top of Mt. Madja-as']]
+$('#stats').innerHTML = [[C.province.municipalities_count || 18, 'towns'], [C.province.population_2020, 'people call it home'], [C.province.area_km2, 'square kilometres'], [C.province.highest_m || 2117, 'metres to the top of <span style="white-space:nowrap">Mt. Madja-as</span>']]
   .map(s => `<div><dd data-n="${s[0]}">${num(s[0])}</dd><dt>${s[1]}</dt></div>`).join('');
 
 /* ---------- the map ---------- */
-// the view is a little wider than the land so the labels of the inland towns on the east side stay inside it
-const svg = $('#map'), VW = MAP.w + 48; svg.setAttribute('viewBox', `0 0 ${VW} ${MAP.h}`);
+// the view is wider than the land and sits a little east of it, so the names of the inland towns on the east side stay inside it
+const svg = $('#map'), VX = 32, VW = MAP.w + 91; svg.setAttribute('viewBox', `${VX} 0 ${VW} ${MAP.h}`);
 const INLAND = new Set(['Valderrama', 'San Remigio', 'Sibalom']);
-// labels sit in the sea for coastal towns and to the east for inland ones, pushed apart so none overlap
-const labs = towns.map((t, i) => { const east = INLAND.has(t.name), x = t.name === 'Caluya' ? t.x1 + 16 : east ? t.x1 + 26 : t.x0 - 26; return { i, east: east || t.name === 'Caluya', x, y: t.y, ax: east ? t.x1 - 6 : t.name === 'Caluya' ? t.x1 : t.x0 + 6, ay: t.y }; });
-for (const side of [true, false]) { const g = labs.filter(l => l.east === side).sort((a, b) => a.y - b.y); for (let k = 1; k < g.length; k++) if (g[k].y - g[k - 1].y < 19) g[k].y = g[k - 1].y + 19; }
+// labels sit in the sea for coastal towns and to the east for inland ones; layLabels() below sizes them and pushes them apart
+const labs = towns.map((t, i) => { const east = INLAND.has(t.name), x = t.name === 'Caluya' ? t.x1 + 16 : east ? t.x1 + 14 : t.x0 - 26; return { i, east: east || t.name === 'Caluya', x, y: t.y, ax: east ? t.x1 - 6 : t.name === 'Caluya' ? t.x1 : t.x0 + 6, ay: t.y }; });
 svg.innerHTML = `<defs>
   <pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-8 23 0t23 0" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/></pattern></defs>
-  <rect width="${VW}" height="${MAP.h}" fill="url(#waves)"/>
+  <rect x="-600" width="${VW + 1200}" height="${MAP.h}" fill="url(#waves)"/>
   ${MAP.context.map(c => `<path class="ctx" d="${c.d}"/>`).join('')}
   <text class="seat" x="${MAP.w * .14}" y="${MAP.h * .56}" transform="rotate(-78 ${MAP.w * .14} ${MAP.h * .56})">Sulu Sea</text>
   ${towns.map((t, i) => `<g class="town d-${esc(t.info.district || 'central')}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.name)}"><path d="${t.d}"/></g>`).join('')}
@@ -52,8 +51,18 @@ svg.innerHTML = `<defs>
   <path id="routeLine" d=""/><g id="stops"></g>
   ${labs.map(l => `<path class="leader" d="M${l.ax},${l.ay}L${l.x + (l.east ? -5 : 5)},${l.y - 4}"/><text class="lab" data-i="${l.i}" x="${l.x}" y="${l.y}" text-anchor="${l.east ? 'start' : 'end'}">${esc(towns[l.i].name)}</text>`).join('')}
   <path class="peak" d="M${MAP.peak.x - 7},${MAP.peak.y + 5}l7-12l7,12z"/><text class="peakt" x="${MAP.peak.x + 11}" y="${MAP.peak.y + 4}">${MAP.peak.name}</text>
-  <g transform="translate(${MAP.w - 120},${MAP.h - 34})"><path d="M0 0v6h52.4v-6" fill="none" stroke="#fff" stroke-opacity=".7"/><text class="lab" x="26" y="22" text-anchor="middle">10 km</text></g>`;
-const groups = [...svg.querySelectorAll('.town')], labels = [...svg.querySelectorAll('.lab[data-i]')];
+  <g id="scale" transform="translate(${MAP.w - 120},${MAP.h - 34})"><path d="M0 0v6h52.4v-6" fill="none" stroke="#fff" stroke-opacity=".7"/><text class="lab" x="26" y="22" text-anchor="middle">10 km</text></g>`;
+const groups = [...svg.querySelectorAll('.town')], labels = [...svg.querySelectorAll('.lab[data-i]')], leaders = [...svg.querySelectorAll('.leader')];
+// the names stay about 11px tall on screen however small the map is drawn, and are pushed apart so none overlap
+function layLabels() { const k = svg.getScreenCTM()?.a || 1; let fs = Math.max(14, 11 / k);
+  // on the narrowest screens they shrink a little rather than run past the east edge (4% is kept spare for the bold name of the chosen town)
+  labs.forEach(l => { if (l.east) { const t = labels[l.i], w = t.getComputedTextLength() / parseFloat(getComputedStyle(t).fontSize); if (w > 0) fs = Math.min(fs, (VX + VW - 4 - l.x) / (w * 1.04)); } }); const gap = fs * 1.36;
+  for (const side of [true, false]) labs.filter(l => l.east === side).sort((a, b) => a.ay - b.ay).forEach((l, j, g) => l.y = j && l.ay - g[j - 1].y < gap ? g[j - 1].y + gap : l.ay);
+  labs.forEach(l => { labels[l.i].style.fontSize = fs + 'px'; labels[l.i].setAttribute('y', l.y); leaders[l.i].setAttribute('d', `M${l.ax},${l.ay}L${l.x + (l.east ? -5 : 5)},${l.y - fs * .3}`); });
+  const pk = svg.querySelector('.peakt'), sc = $('#scale'); pk.style.fontSize = fs * .93 + 'px'; pk.setAttribute('y', MAP.peak.y + fs * .3);
+  sc.setAttribute('transform', `translate(${MAP.w - 120},${MAP.h - 20 - fs})`); sc.lastChild.style.fontSize = fs + 'px'; sc.lastChild.setAttribute('y', fs + 10); }
+layLabels(); if (window.ResizeObserver) new ResizeObserver(layLabels).observe(svg); else addEventListener('resize', layLabels);
+document.fonts?.ready.then(layLabels);
 
 const THEMES = [['all', 'Everything'], ['north', 'North'], ['central', 'Central'], ['south', 'South'], ['island', 'Islands'], ['river', 'Rivers and falls'], ['mountain', 'Mountains'], ['heritage', 'Heritage'], ['craft', 'Craft and food']];
 const spotTypes = t => new Set(C.top_spots.filter(s => s.town === t.name).map(s => s.type));
@@ -86,9 +95,9 @@ function panel() {
     ${m.food_or_product ? `<h4>Taste or take home</h4><p>${esc(m.food_or_product)}</p>` : ''}
     <div class="row"><button class="btn" data-trip="${esc(t.name)}">${inTrip ? 'Remove from my trip' : 'Add to my trip'}</button><button class="btn line" data-i="-1">All towns</button></div></div>`;
 }
-function pick(i, scroll) { state.town = i; paint(); panel(); if (scroll && innerWidth < 861) $('#panel').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+function pick(i, scroll) { state.town = i; paint(); panel(); if (scroll && innerWidth < 861) show($('#panel')); }
 groups.forEach((g, i) => { g.onclick = () => pick(i, true); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } }; });
-$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'); if (tr) toggleTrip(tr.dataset.trip); else if (b) pick(+b.dataset.i); };
+$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'); if (tr) toggleTrip(tr.dataset.trip); else if (b) { pick(+b.dataset.i); if (+b.dataset.i < 0) show(innerWidth < 861 ? $('#panel') : $('.mapgrid')); } };
 
 /* ---------- the trip ---------- */
 const R = 6371, rad = d => d * Math.PI / 180;
@@ -101,16 +110,26 @@ function trip() {
   const names = stops.map(t => t.name), pos = names.filter(n => n in C.road).map(n => C.road[n]), sides = names.filter(n => C.side[n]);
   sides.forEach(n => pos.push(C.side[n][0])); let d = pos.length ? Math.max(...pos) - Math.min(...pos) : 0;
   const inland = {}; sides.forEach(n => { const k = C.side[n][0]; inland[k] = Math.max(inland[k] || 0, C.side[n][1]); }); d += Object.values(inland).reduce((a, b) => a + 2 * b, 0);
+  // a side road at either end of the trip is driven once; one in the middle is a detour, there and back
+  if (pos.length) { const lo = Math.min(...pos), hi = Math.max(...pos); d -= inland[lo] || 0; if (hi !== lo) d -= inland[hi] || 0; }
   const land = stops.filter(t => t.name !== 'Caluya'), hrs = d / 40;
-  box.innerHTML = `<h3>My trip</h3><ol>${stops.map(t => `<li><span>${esc(t.name)}</span><button data-rm="${esc(t.name)}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join('')}</ol>
-    ${land.length > 1 && d > 0 ? `<p class="est">About ${Math.round(d)} km of road, roughly ${hrs < .8 ? 'under an hour' : hrs < 1.3 ? 'an hour' : (Math.round(hrs * 2) / 2) + ' hours'} of driving.</p><small>From road distances measured from San Jose de Buenavista, at an easy 40 km an hour. ${land.length < stops.length ? 'Caluya is reached only by boat, so allow much longer.' : 'Mountain roads take longer.'}</small>` : land.length < stops.length ? '<p class="est">Caluya is reached only by boat.</p>' : '<p class="est">Add one more stop to see the distance.</p>'}
-    <div class="row"><button class="btn" id="tripCopy">Copy my route</button><button class="btn line" id="tripClear">Start over</button><a class="btn line" href="#explore">See it on the map</a></div>`;
+  box.innerHTML = `<h3>My trip</h3><small>Stops are listed north to south.</small><ol>${stops.map(t => `<li><span>${esc(t.name)}</span><button data-rm="${esc(t.name)}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join('')}</ol>
+    ${land.length > 1 && d > 0 ? `<p class="est">About ${Math.round(d)} km of road, ${hrs < .8 ? 'under an hour' : 'roughly ' + (hrs < 1.3 ? 'an hour' : (Math.round(hrs * 2) / 2) + ' hours')} of driving.</p><small>From road distances measured from San Jose de Buenavista, at an easy 40 km an hour. ${land.length < stops.length ? 'Caluya is reached only by boat, so allow much longer.' : 'Mountain roads take longer.'}</small>` : land.length < stops.length ? '<p class="est">Caluya is reached only by boat.</p>' : '<p class="est">Add one more stop to see the distance.</p>'}
+    <div class="row"><button class="btn" id="tripCopy">Copy my route</button><button class="btn line" id="tripClear">Start over</button><a class="btn line" href="#mapbox">See it on the map</a></div>`;
 }
 $('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
   if (rm) toggleTrip(rm.dataset.rm);
   else if (e.target.id === 'tripClear') { state.trip = []; save(); paint(); panel(); trip(); spots(); }
-  else if (e.target.id === 'tripCopy') { const names = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i].name), b = e.target;
-    try { await navigator.clipboard.writeText('My Antique route, north to south: ' + names.join(' → ')); b.textContent = 'Copied'; } catch (err) { b.textContent = names.join(' → '); } setTimeout(() => b.textContent = 'Copy my route', 2400); } };
+  else if (e.target.id === 'tripCopy') { const names = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i].name), b = e.target, text = 'My Antique route, north to south: ' + names.join(' → '); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
+      // the clipboard is closed to some embedded views, so try the older way before giving up
+      const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(ta);
+      try { ta.select(); ok = document.execCommand('copy'); } catch (err2) {}
+      ta.remove(); b.focus({ preventScroll: true }); }
+    if (ok) { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy my route', 2400); return; }
+    // neither worked: show the route as text the visitor can copy by hand
+    if (!$('#tripText')) $('#trip').insertAdjacentHTML('beforeend', '<small>Copying is blocked in this view. Select the route below and copy it.</small><input id="tripText" readonly aria-label="My route">');
+    const box = $('#tripText'); box.value = text; box.focus({ preventScroll: true }); box.select(); } };
 
 /* ---------- see and do ---------- */
 const TYPES = [...new Set(C.top_spots.map(s => s.type))]; let spotType = 'all';
@@ -119,11 +138,11 @@ $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!
 const hasPhoto = s => PH.items[PH.spots[s.name]] ? 1 : 0;
 function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
   <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}">${state.trip.includes(s.town) ? 'In my trip' : 'Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
-$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); $('#explore').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (t) toggleTrip(t.dataset.trip, true); };
+$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); show($('.mapgrid')); } else if (t) toggleTrip(t.dataset.trip, true); };
 
 /* ---------- ready-made routes ---------- */
 $('#routeList').innerHTML = C.routes.map((r, i) => `<details class="route"${i ? '' : ' open'}><summary><h3>${esc(r.name)}</h3><span>${r.days} ${r.days === 1 ? 'day' : 'days'}</span></summary><div class="in"><p>${esc(r.for || '')}</p><ol>${r.stops.map(s => `<li><b>${esc(s.town)}.</b> ${esc(s.do)}</li>`).join('')}</ol>${r.notes ? `<p><small>${esc(r.notes)}</small></p>` : ''}<p style="margin-top:.9rem"><button class="btn" data-route="${i}">Use this route</button></p></div></details>`).join('');
-$('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (!b) return; state.trip = [...new Set(C.routes[+b.dataset.route].stops.map(s => s.town).filter(n => idOf(n) >= 0))]; save(); paint(); panel(); trip(); spots(); b.textContent = 'Added to my trip'; setTimeout(() => b.textContent = 'Use this route', 2200); drawRoute(); };
+$('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (!b) return; state.trip = [...new Set([...state.trip, ...C.routes[+b.dataset.route].stops.map(s => s.town).filter(n => idOf(n) >= 0)])]; save(); paint(); panel(); trip(); spots(); b.textContent = 'Added to my trip'; setTimeout(() => b.textContent = 'Use this route', 2200); drawRoute(); };
 
 /* ---------- capital, history, language, made here ---------- */
 $('#capAbout').textContent = C.capital_focus.about; $('#capPhoto').innerHTML = fig(PH.capital);
@@ -132,7 +151,7 @@ $('#timeline').innerHTML = C.history.map(h => `<article><p class="when">${esc(h.
 $('#langAbout').textContent = C.language.about;
 $('#phrases').innerHTML = C.language.phrases.map((p, i) => `<button class="flip" data-p="${i}" aria-pressed="false"><b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span></button>`).join('');
 $('#phrases').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const p = C.language.phrases[+b.dataset.p], on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
-  b.innerHTML = on ? `<b>${esc(p.english)}</b><span>${esc(p.kinaraya)}${p.note ? '. ' + esc(p.note) : ''}</span>` : `<b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span>`; };
+  b.innerHTML = on ? `<b>${esc(p.english)}</b><span>${esc(p.kinaraya)}${p.note ? (/[.!?]$/.test(p.kinaraya) ? ' ' : '. ') + esc(p.note) : ''}</span>` : `<b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span>`; };
 let score = 0, asked = 0;
 function quiz() { const P = C.language.phrases; if (P.length < 4) { $('#quiz').hidden = true; return; }
   const q = P[Math.floor(Math.random() * P.length)], opts = [q, ...P.filter(p => p.english !== q.english).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
@@ -171,21 +190,26 @@ $('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b
 
 /* ---------- motion (GSAP) ---------- */
 const bar = $('#top'); addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight * .7), { passive: true });
-let drawRoute = () => {};
+let drawRoute = () => {}, settle = () => {};
+// jumps to the map or a panel: the page is measured again first, so nothing interrupts the scroll on its way
+const show = el => { settle(); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
 if (window.gsap && !calm) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('.hero-in > *', { y: 40, opacity: 0, duration: 1.1, stagger: .12, ease: 'power3.out', delay: .15 });
   gsap.to('.hero-in', { yPercent: -28, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 35%', scrub: true } });
   gsap.utils.toArray('main h2, .sub, .lead').forEach(el => gsap.from(el, { y: 36, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
   document.querySelectorAll('#stats dd').forEach(dd => { const end = +dd.dataset.n, o = { v: 0 }; gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: dd, start: 'top 90%', once: true }, onUpdate: () => dd.textContent = num(Math.round(o.v)) }); });
-  gsap.from(groups, { opacity: 0, scale: .6, transformOrigin: '50% 50%', duration: .7, ease: 'back.out(1.6)', stagger: .045, scrollTrigger: { trigger: '#map', start: 'top 75%', once: true } });
-  gsap.from('.lab, .leader', { opacity: 0, duration: .6, stagger: .01, delay: .5, scrollTrigger: { trigger: '#map', start: 'top 75%', once: true } });
+  gsap.from(groups, { opacity: 0, scale: .6, transformOrigin: '50% 50%', duration: .7, ease: 'back.out(1.6)', stagger: .045, scrollTrigger: { trigger: '#map', start: 'top 95%', once: true } });
+  gsap.from('.lab, .leader', { opacity: 0, duration: .6, stagger: .01, delay: .5, scrollTrigger: { trigger: '#map', start: 'top 95%', once: true } });
   for (const [sel, trig] of [['.spot', '#spotGrid'], ['.route', '#routeList'], ['.flip', '#phrases'], ['.made li', '#made'], ['.post', '#posts'], ['.walk li', '#walk'], ['.guide details', '#guideList']])
     ScrollTrigger.create({ trigger: trig, start: 'top 82%', once: true, onEnter: () => gsap.from(sel, { y: 40, opacity: 0, scale: .96, duration: .8, ease: 'power3.out', stagger: .06, clearProps: 'all' }) });
   // history: on wide screens the page holds still while the timeline slides past
-  gsap.matchMedia().add('(min-width: 861px)', () => { const rail = $('#timeline'); rail.style.overflowX = 'hidden';
-    const tw = gsap.to(rail, { x: () => -(rail.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.story', start: 'top top', end: () => '+=' + (rail.scrollWidth - innerWidth), pin: true, scrub: .6, invalidateOnRefresh: true } });
-    return () => { tw.scrollTrigger?.kill(); gsap.set(rail, { clearProps: 'all' }); rail.style.overflowX = ''; }; });
+  gsap.matchMedia().add('(min-width: 861px)', () => { const rail = $('#timeline'), story = $('.story'), hint = $('.story .sub'), was = hint.textContent, far = () => rail.scrollWidth - rail.clientWidth;
+    // in a short window the section is taller than the screen, so it is held a little higher: the cards must end above the bottom edge
+    const over = () => Math.max(0, Math.round(rail.getBoundingClientRect().bottom - story.getBoundingClientRect().top - innerHeight));
+    rail.style.overflowX = 'hidden'; rail.style.scrollSnapType = 'none'; rail.scrollLeft = 0; hint.textContent = 'From legend to province. Keep scrolling and the years slide past.';
+    const tw = gsap.to(rail, { scrollLeft: far, ease: 'none', scrollTrigger: { trigger: '.story', start: () => 'top top-=' + over(), end: () => '+=' + far(), pin: true, scrub: .6, invalidateOnRefresh: true } });
+    return () => { tw.scrollTrigger?.kill(); rail.scrollLeft = 0; rail.style.overflowX = ''; rail.style.scrollSnapType = ''; hint.textContent = was; }; });
   drawRoute = () => { const l = $('#routeLine'), len = l.getTotalLength?.() || 0; if (len) gsap.fromTo(l, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', onComplete: () => l.style.strokeDasharray = '1 9' }); };
   // photographs: big ones drift a little against the scroll, and each settles into place as it arrives
   gsap.utils.toArray('.intro .ph img, .capital .ph img, .gallery figure:nth-child(5n+1) .ph img').forEach(im => { gsap.set(im, { scale: 1.16 }); gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
@@ -195,6 +219,7 @@ if (window.gsap && !calm) {
   // panels, filters and accordions change the page's height, so the scroll positions above are measured again when it does
   const main = document.querySelector('main'); let lastH = main.offsetHeight, timer;
   new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => { if (Math.abs(main.offsetHeight - lastH) > 2) { ScrollTrigger.refresh(); lastH = main.offsetHeight; } }, 160); }).observe(main);
+  settle = () => { clearTimeout(timer); ScrollTrigger.refresh(); lastH = main.offsetHeight; };
 }
 
 paint(); panel(); trip(); spots(); quiz(); festivals(); route();

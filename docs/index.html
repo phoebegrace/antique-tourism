@@ -25,7 +25,7 @@
     <p class="kicker">Panay Island, Philippines</p>
     <h1>Antique</h1>
     <p class="tag">Where the mountains meet the sea</p>
-    <div class="hero-cta"><a class="btn" href="#explore">Explore the map</a><a class="btn ghost" href="#routes">Plan a route</a></div>
+    <div class="hero-cta"><a class="btn" href="#mapbox">Explore the map</a><a class="btn ghost" href="#routes">Plan a route</a></div>
   </div>
   <div class="slidebar" id="slidebar"><p id="slideCap"></p><div class="dots" id="dots" aria-hidden="true"></div><button id="slidePause" aria-label="Pause the slideshow">❚❚</button><button id="slidePrev" aria-label="Previous photo">‹</button><button id="slideNext" aria-label="Next photo">›</button></div>
 </section>
@@ -41,7 +41,7 @@
   <section id="explore" class="explore dark">
     <div class="wrap head"><h2>Eighteen towns, one long coast</h2><p class="sub">Choose a town on the map to read its story, or filter by what you love.</p>
       <div class="chips" id="filters" role="group" aria-label="Show towns with"></div></div>
-    <div class="mapgrid wrap">
+    <div class="mapgrid wrap" id="mapbox">
       <div class="mapbox"><svg id="map" role="group" aria-label="Map of the towns of Antique"></svg>
         <p class="maphint" id="maphint">North is up. The sea is to the west.</p></div>
       <div class="panel" id="panel" aria-live="polite"></div>
@@ -69,7 +69,7 @@
   </section>
 
   <section id="story" class="story dark">
-    <div class="wrap"><h2>How Antique came to be</h2><p class="sub">From legend to province. Drag sideways or use the arrow keys.</p></div>
+    <div class="wrap"><h2>How Antique came to be</h2><p class="sub">From legend to province. Swipe or scroll sideways, or use the arrow keys.</p></div>
     <div class="rail" id="timeline" tabindex="0" aria-label="History timeline"></div>
   </section>
 
@@ -106,7 +106,7 @@
   </section>
 </main>
 
-<dialog id="reader" aria-label="Article"><article><button class="close" id="readerClose">Close</button><div id="readerBody"></div></article></dialog>
+<dialog id="reader" aria-label="Article"><article><div class="bar"><button class="close" id="readerClose">Close</button></div><div id="readerBody"></div></article></dialog>
 
 <footer>
   <div class="wrap">
