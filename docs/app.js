@@ -7,26 +7,44 @@ const towns = MAP.towns.map(t => ({ ...t, info: byName[t.name] || { name: t.name
 const idOf = n => towns.findIndex(t => t.name === n);
 const num = n => Number(n).toLocaleString('en-PH');
 const state = { town: -1, filter: 'all', trip: [] };
+// photographs: every one carries its credit, and a place without a checked photo simply shows none
+const PH = Object.assign({ items: {}, hero: [], spots: {}, towns: {}, posts: {}, gallery: [] }, window.PHOTOS || {});
+const by = p => `Photo: ${esc(p.author)}, ${esc(p.licence)}, via Wikimedia Commons`;
+const fig = (key, eager) => { const p = PH.items[key]; return p ? `<div class="ph"><img src="img/${esc(p.src)}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}${eager ? '' : ' loading="lazy"'}><a class="credit" href="${esc(p.source)}">${by(p)}</a></div>` : ''; };
 try { state.trip = (JSON.parse(localStorage.getItem('antique-trip')) || []).filter(n => idOf(n) >= 0); } catch (e) {}
 const save = () => { try { localStorage.setItem('antique-trip', JSON.stringify(state.trip)); } catch (e) {} };
 
+/* ---------- the opening photographs ---------- */
+const slidesEl = $('#slides'), heroKeys = PH.hero.filter(k => PH.items[k]); let slide = 0, slideTimer, playing = !calm;
+slidesEl.innerHTML = heroKeys.map((k, i) => { const p = PH.items[k]; return `<div class="slide${i ? '' : ' on'}"><img ${i ? 'data-src' : 'src'}="img/${esc(p.src)}" alt="${esc(p.alt)}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}${i ? '' : ' fetchpriority="high"'}></div>`; }).join('');
+$('#dots').innerHTML = heroKeys.map(() => '<i></i>').join(''); $('#slidebar').hidden = !heroKeys.length;
+function showSlide(n) { if (!heroKeys.length) return; slide = (n + heroKeys.length) % heroKeys.length; const els = [...slidesEl.children];
+  els.forEach((el, i) => { const im = el.firstChild; if ((i === slide || i === (slide + 1) % els.length) && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } el.classList.toggle('on', i === slide); });
+  const p = PH.items[heroKeys[slide]]; $('#slideCap').innerHTML = `${esc(p.caption)}. <a href="${esc(p.source)}">${by(p)}</a>`;
+  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i === slide));
+  clearInterval(slideTimer); if (playing && heroKeys.length > 1) slideTimer = setInterval(() => { if (!document.hidden) showSlide(slide + 1); }, 6500); }
+function setPlaying(on) { playing = on; const b = $('#slidePause'); b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause the slideshow' : 'Play the slideshow'); showSlide(slide); }
+$('#slidePrev').onclick = () => { playing = false; setPlaying(false); showSlide(slide - 1); }; $('#slideNext').onclick = () => { playing = false; setPlaying(false); showSlide(slide + 1); };
+$('#slidePause').onclick = () => setPlaying(!playing); $('#slidePause').hidden = calm || heroKeys.length < 2; setPlaying(playing);
+$('#home').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showSlide(slide - 1); if (e.key === 'ArrowRight') showSlide(slide + 1); });
+showSlide(0);
+
 /* ---------- opening words and numbers ---------- */
+$('#introPhoto').innerHTML = fig(PH.intro); if (!PH.items[PH.intro]) document.querySelector('.intro').classList.add('solo');
 $('#overview').textContent = C.province.overview_lead; $('#overviewMore').textContent = C.province.overview_rest;
 $('#stats').innerHTML = [[C.province.municipalities_count || 18, 'towns'], [C.province.population_2020, 'people call it home'], [C.province.area_km2, 'square kilometres'], [C.province.highest_m || 2117, 'metres to the top of Mt. Madja-as']]
   .map(s => `<div><dd data-n="${s[0]}">${num(s[0])}</dd><dt>${s[1]}</dt></div>`).join('');
 
 /* ---------- the map ---------- */
-const svg = $('#map'); svg.setAttribute('viewBox', `0 0 ${MAP.w} ${MAP.h}`);
+// the view is a little wider than the land so the labels of the inland towns on the east side stay inside it
+const svg = $('#map'), VW = MAP.w + 48; svg.setAttribute('viewBox', `0 0 ${VW} ${MAP.h}`);
 const INLAND = new Set(['Valderrama', 'San Remigio', 'Sibalom']);
 // labels sit in the sea for coastal towns and to the east for inland ones, pushed apart so none overlap
 const labs = towns.map((t, i) => { const east = INLAND.has(t.name), x = t.name === 'Caluya' ? t.x1 + 16 : east ? t.x1 + 26 : t.x0 - 26; return { i, east: east || t.name === 'Caluya', x, y: t.y, ax: east ? t.x1 - 6 : t.name === 'Caluya' ? t.x1 : t.x0 + 6, ay: t.y }; });
 for (const side of [true, false]) { const g = labs.filter(l => l.east === side).sort((a, b) => a.y - b.y); for (let k = 1; k < g.length; k++) if (g[k].y - g[k - 1].y < 19) g[k].y = g[k - 1].y + 19; }
-const landX0 = Math.min(...towns.filter(t => t.name !== 'Caluya').map(t => t.x0)), landX1 = Math.max(...towns.map(t => t.x1));
 svg.innerHTML = `<defs>
-  <linearGradient id="land" gradientUnits="userSpaceOnUse" x1="${landX0}" x2="${landX1}" y1="0" y2="0"><stop offset="0" stop-color="#ffe59a"/><stop offset=".22" stop-color="#bff28a"/><stop offset=".55" stop-color="#3ddc97"/><stop offset="1" stop-color="#0f8f7a"/></linearGradient>
-  <linearGradient id="sunsetFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd76e"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
-  <pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-8 23 0t23 0" fill="none" stroke="#7ef0ff" stroke-opacity=".16" stroke-width="1.2"/></pattern></defs>
-  <rect width="${MAP.w}" height="${MAP.h}" fill="url(#waves)"/>
+  <pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-8 23 0t23 0" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/></pattern></defs>
+  <rect width="${VW}" height="${MAP.h}" fill="url(#waves)"/>
   ${MAP.context.map(c => `<path class="ctx" d="${c.d}"/>`).join('')}
   <text class="seat" x="${MAP.w * .14}" y="${MAP.h * .56}" transform="rotate(-78 ${MAP.w * .14} ${MAP.h * .56})">Sulu Sea</text>
   ${towns.map((t, i) => `<g class="town d-${esc(t.info.district || 'central')}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.name)}"><path d="${t.d}"/></g>`).join('')}
@@ -54,19 +72,19 @@ function panel() {
   const p = $('#panel');
   if (state.town < 0) {
     const list = towns.filter(t => fits(t, state.filter));
-    p.innerHTML = `<h3>Pick a town</h3><p class="known">${esc(C.province.tagline_line || 'Mountains to the east, the sea to the west, and one road that runs between them.')}</p>
+    p.innerHTML = `<div class="body"><h3>Pick a town</h3><p class="known">${esc(C.province.tagline_line || 'Mountains to the east, the sea to the west, and one road that runs between them.')}</p>
       <p style="margin-top:1rem">${esc(C.province.geography)}</p><h4>${list.length} ${list.length === 1 ? 'town' : 'towns'}, north to south</h4>
-      <div class="townlist">${list.map(t => `<button data-i="${idOf(t.name)}">${esc(t.name)}</button>`).join('')}</div>`;
+      <div class="townlist">${list.map(t => `<button data-i="${idOf(t.name)}">${esc(t.name)}</button>`).join('')}</div></div>`;
     return;
   }
   const t = towns[state.town], m = t.info, inTrip = state.trip.includes(t.name);
-  p.innerHTML = `<h3>${esc(t.name)}</h3><p class="known">${esc(m.known_for || '')}</p>
+  p.innerHTML = `${fig(PH.towns[t.name])}<div class="body"><h3>${esc(t.name)}</h3><p class="known">${esc(m.known_for || '')}</p>
     <div class="facts">${m.population_2020 ? `<span><b>${num(m.population_2020)}</b>people (2020)</span>` : ''}${m.barangays ? `<span><b>${m.barangays}</b>barangays</span>` : ''}<span><b>${num(t.km2)}</b>square km</span></div>
     <p>${esc(m.story || '')}</p>
     ${m.spots?.length ? `<h4>See and do</h4><ul>${m.spots.map(s => `<li><b>${esc(s.name)}</b>${esc(s.what)}</li>`).join('')}</ul>` : ''}
     ${m.festival?.name ? `<h4>Festival</h4><p><b>${esc(m.festival.name)}</b>${m.festival.when ? ', ' + esc(m.festival.when) : ''}. ${esc(m.festival.about || '')}</p>` : ''}
     ${m.food_or_product ? `<h4>Taste or take home</h4><p>${esc(m.food_or_product)}</p>` : ''}
-    <div class="row"><button class="btn" data-trip="${esc(t.name)}">${inTrip ? 'Remove from my trip' : 'Add to my trip'}</button><button class="btn line" data-i="-1">All towns</button></div>`;
+    <div class="row"><button class="btn" data-trip="${esc(t.name)}">${inTrip ? 'Remove from my trip' : 'Add to my trip'}</button><button class="btn line" data-i="-1">All towns</button></div></div>`;
 }
 function pick(i, scroll) { state.town = i; paint(); panel(); if (scroll && innerWidth < 861) $('#panel').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
 groups.forEach((g, i) => { g.onclick = () => pick(i, true); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } }; });
@@ -98,8 +116,9 @@ $('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
 const TYPES = [...new Set(C.top_spots.map(s => s.type))]; let spotType = 'all';
 $('#spotFilters').innerHTML = [['all', 'All']].concat(TYPES.map(t => [t, t[0].toUpperCase() + t.slice(1)])).map(t => `<button data-t="${esc(t[0])}" aria-pressed="${t[0] === 'all'}">${esc(t[1])}</button>`).join('');
 $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; spotType = b.dataset.t; [...$('#spotFilters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); spots(); };
-function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).map(s => `<article class="spot" data-type="${esc(s.type)}"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
-  <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}">${state.trip.includes(s.town) ? 'In my trip' : 'Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></article>`).join(''); }
+const hasPhoto = s => PH.items[PH.spots[s.name]] ? 1 : 0;
+function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
+  <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}">${state.trip.includes(s.town) ? 'In my trip' : 'Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
 $('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); $('#explore').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (t) toggleTrip(t.dataset.trip, true); };
 
 /* ---------- ready-made routes ---------- */
@@ -107,7 +126,7 @@ $('#routeList').innerHTML = C.routes.map((r, i) => `<details class="route"${i ? 
 $('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (!b) return; state.trip = [...new Set(C.routes[+b.dataset.route].stops.map(s => s.town).filter(n => idOf(n) >= 0))]; save(); paint(); panel(); trip(); spots(); b.textContent = 'Added to my trip'; setTimeout(() => b.textContent = 'Use this route', 2200); drawRoute(); };
 
 /* ---------- capital, history, language, made here ---------- */
-$('#capAbout').textContent = C.capital_focus.about;
+$('#capAbout').textContent = C.capital_focus.about; $('#capPhoto').innerHTML = fig(PH.capital);
 $('#walk').innerHTML = C.capital_focus.walk.map(w => `<li><div><b>${esc(w.stop)}</b>${esc(w.what)}</div></li>`).join('');
 $('#timeline').innerHTML = C.history.map(h => `<article><p class="when">${esc(h.when)}</p>${h.is_legend ? '<span class="legend">Legend</span>' : ''}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></article>`).join('');
 $('#langAbout').textContent = C.language.about;
@@ -117,7 +136,7 @@ $('#phrases').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) r
 let score = 0, asked = 0;
 function quiz() { const P = C.language.phrases; if (P.length < 4) { $('#quiz').hidden = true; return; }
   const q = P[Math.floor(Math.random() * P.length)], opts = [q, ...P.filter(p => p.english !== q.english).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
-  $('#quiz').innerHTML = `<p class="type" style="font-weight:600;color:var(--sea)">Quick quiz${asked ? `: ${score} of ${asked} right` : ''}</p><h3>What does “${esc(q.kinaraya)}” mean?</h3><div class="opts">${opts.map(o => `<button data-ok="${o === q}">${esc(o.english)}</button>`).join('')}</div><p id="quizSay">Choose an answer.</p>`;
+  $('#quiz').innerHTML = `<p class="type">Quick quiz${asked ? `: ${score} of ${asked} right` : ''}</p><h3>What does “${esc(q.kinaraya)}” mean?</h3><div class="opts">${opts.map(o => `<button data-ok="${o === q}">${esc(o.english)}</button>`).join('')}</div><p id="quizSay">Choose an answer.</p>`;
   $('#quiz').onclick = e => { const b = e.target.closest('[data-ok]'); if (!b || $('#quiz').dataset.done) return; $('#quiz').dataset.done = 1; asked++; const ok = b.dataset.ok === 'true'; if (ok) score++;
     [...$('#quiz').querySelectorAll('[data-ok]')].forEach(x => x.classList.add(x.dataset.ok === 'true' ? 'right' : x === b ? 'wrong' : 'x'));
     $('#quizSay').innerHTML = `${ok ? 'Husto! That is right.' : 'Not quite. It means “' + esc(q.english) + '”.'} <button class="btn small" id="quizNext" style="margin-left:.6rem">Next one</button>`; $('#quizNext').onclick = ev => { ev.stopPropagation(); delete $('#quiz').dataset.done; quiz(); }; }; }
@@ -136,17 +155,19 @@ $('#months').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { m
 /* ---------- guide, blog, sources ---------- */
 const P = C.practical, G = [['Getting here', C.province.getting_there], ['Getting around', P.transport], ['When to go', [C.province.best_time]], ['Money and signal', [P.money_and_signal]], ['Good manners', P.etiquette], ['Staying safe', P.safety]].filter(g => g[1] && g[1].filter(Boolean).length);
 $('#guideList').innerHTML = G.map((g, i) => `<details${i ? '' : ' open'}><summary>${g[0]}</summary><div>${g[1].length > 1 ? '<ul>' + g[1].map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(g[1][0])}</p>`}</div></details>`).join('');
-$('#posts').innerHTML = C.posts.map((p, i) => `<button class="post${i < 2 ? ' big' : ''}" data-post="${esc(p.slug)}"><span class="meta">${esc(p.kicker)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="more">Read the story</span></button>`).join('');
+$('#posts').innerHTML = C.posts.map((p, i) => `<article class="post${i < 2 ? ' big' : ''}" data-post="${esc(p.slug)}">${fig(PH.posts[p.slug])}<div class="body"><span class="meta">${esc(p.kicker)}, ${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><button class="more">Read the story</button></div></article>`).join('');
+$('#galleryGrid').innerHTML = PH.gallery.filter(k => PH.items[k]).map(k => `<figure>${fig(k)}<figcaption>${esc(PH.items[k].caption)}</figcaption></figure>`).join(''); $('#gallery').hidden = !$('#galleryGrid').children.length;
 const reader = $('#reader');
 function openPost(slug) { const p = C.posts.find(x => x.slug === slug); if (!p) return;
-  $('#readerBody').innerHTML = `<p class="meta">${esc(p.kicker)} · ${esc(p.date)} · ${esc(p.read)}</p><h2>${esc(p.title)}</h2>${p.html}${p.sources?.length ? `<p class="src"><b>Sources:</b> ${p.sources.map(s => esc(s)).join('; ')}</p>` : ''}`;
+  $('#readerBody').innerHTML = `<p class="meta">${esc(p.kicker)}, ${esc(p.date)}, ${esc(p.read)}</p><h2>${esc(p.title)}</h2>${fig(PH.posts[p.slug])}${p.html}${p.sources?.length ? `<p class="src"><b>Sources:</b> ${p.sources.map(s => esc(s)).join('; ')}</p>` : ''}`;
   if (!reader.open) reader.showModal(); reader.scrollTop = 0; if (location.hash !== '#post-' + slug) history.replaceState(null, '', '#post-' + slug); }
-$('#posts').onclick = e => { const b = e.target.closest('[data-post]'); if (b) openPost(b.dataset.post); };
+$('#posts').onclick = e => { const b = e.target.closest('[data-post]'); if (b && !e.target.closest('.credit')) openPost(b.dataset.post); };
 $('#readerClose').onclick = () => reader.close();
 reader.addEventListener('close', () => { if (location.hash.startsWith('#post-')) history.replaceState(null, '', '#blog'); });
 reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
 const route = () => { if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6)); }; addEventListener('hashchange', route);
-$('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b>${esc(k[0].toUpperCase() + k.slice(1))}:</b> ${v.map(u => esc(u)).join('; ')}</p>`).join('');
+$('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b>${esc(k[0].toUpperCase() + k.slice(1))}:</b> ${v.map(u => esc(u)).join('; ')}</p>`).join('')
+  + '<h4>Photographs</h4>' + Object.values(PH.items).map(p => `<p><b>${esc(p.caption)}.</b> “${esc(p.file)}” by ${esc(p.author)}, ${esc(p.licence)}${p.licence_url ? ' (' + esc(p.licence_url) + ')' : ''}, via Wikimedia Commons. ${p.changed ? 'Cropped and resized.' : 'Resized.'} ${esc(p.source)}</p>`).join('');
 
 /* ---------- motion (GSAP) ---------- */
 const bar = $('#top'); addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight * .7), { passive: true });
@@ -166,7 +187,10 @@ if (window.gsap && !calm) {
     const tw = gsap.to(rail, { x: () => -(rail.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.story', start: 'top top', end: () => '+=' + (rail.scrollWidth - innerWidth), pin: true, scrub: .6, invalidateOnRefresh: true } });
     return () => { tw.scrollTrigger?.kill(); gsap.set(rail, { clearProps: 'all' }); rail.style.overflowX = ''; }; });
   drawRoute = () => { const l = $('#routeLine'), len = l.getTotalLength?.() || 0; if (len) gsap.fromTo(l, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', onComplete: () => l.style.strokeDasharray = '1 9' }); };
-  gsap.to('.aurora i', { yPercent: i => [-30, 24, -18, 30][i], xPercent: i => [10, -14, 16, -8][i], ease: 'none', scrollTrigger: { trigger: 'main', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+  // photographs: big ones drift a little against the scroll, and each settles into place as it arrives
+  gsap.utils.toArray('.intro .ph img, .capital .ph img, .gallery figure:nth-child(5n+1) .ph img').forEach(im => { gsap.set(im, { scale: 1.16 }); gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  gsap.utils.toArray('.gallery figure, .intro .ph, .capital .ph').forEach(el => gsap.from(el, { clipPath: 'inset(14% 0% 14% 0%)', opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  gsap.to('.slides', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   addEventListener('load', () => ScrollTrigger.refresh());
   // panels, filters and accordions change the page's height, so the scroll positions above are measured again when it does
   const main = document.querySelector('main'); let lastH = main.offsetHeight, timer;

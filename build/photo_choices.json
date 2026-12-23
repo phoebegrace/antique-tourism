@@ -1,0 +1,188 @@
+{
+ "note": "Which harvested photographs the site uses and where. The id is the number on the contact sheets made by harvest_photos.py. Every one was looked at before it was listed here; a place with no photo that really shows it has none. credit_as is used only where the file page has no author field: the 1937 archive print, and one photo whose uploader states they hold the copyright.",
+ "items": {
+  "terraces": {
+   "id": 0,
+   "width": 1280,
+   "caption": "Rice terraces in the hills of Tibiao",
+   "alt": "Curved rice terraces in a green mountain valley in Tibiao"
+  },
+  "madjaas": {
+   "id": 1,
+   "width": 1280,
+   "caption": "Mt. Madja-as rising behind the rice fields",
+   "alt": "Mt. Madja-as with cloud around its summit, seen across bright green rice fields"
+  },
+  "mararison": {
+   "id": 2,
+   "width": 1200,
+   "crop": [
+    0,
+    0,
+    1,
+    0.74
+   ],
+   "caption": "Mararison Island, off Culasi",
+   "alt": "The sandbar and green hills of Mararison Island with outrigger boats on the shore"
+  },
+  "malumpati": {
+   "id": 3,
+   "width": 1600,
+   "caption": "Malumpati Cold Spring, Pandan",
+   "alt": "Thatched huts beside the clear turquoise water of Malumpati Cold Spring"
+  },
+  "aniniy-church": {
+   "id": 4,
+   "width": 1600,
+   "pos": "30% 50%",
+   "caption": "Anini-y Church, built of coral stone",
+   "alt": "The old coral stone church of Anini-y with its bell tower"
+  },
+  "aningalan": {
+   "id": 5,
+   "width": 1400,
+   "caption": "The Aningalan highlands, San Remigio",
+   "alt": "Misty green highlands at Aningalan in San Remigio"
+  },
+  "sibalom": {
+   "id": 7,
+   "width": 1100,
+   "caption": "A sugarcane field in Sibalom",
+   "alt": "A field and trees in Sibalom with hills behind"
+  },
+  "capitol": {
+   "id": 10,
+   "width": 1200,
+   "caption": "The Provincial Capitol and its plaza, San Jose de Buenavista",
+   "alt": "The Antique Provincial Capitol behind its wide brick plaza"
+  },
+  "old-capitol": {
+   "id": 11,
+   "width": 1400,
+   "caption": "The old Provincial Capitol, San Jose de Buenavista",
+   "alt": "The white columned front of the old Antique Provincial Capitol"
+  },
+  "town-proper": {
+   "id": 12,
+   "width": 1100,
+   "caption": "The town proper of San Jose de Buenavista",
+   "alt": "A main street in the town proper of San Jose de Buenavista"
+  },
+  "javier": {
+   "id": 13,
+   "width": 1100,
+   "caption": "The Evelio B. Javier monument by the Provincial Capitol",
+   "alt": "The statue of Evelio B. Javier among trees and flower beds"
+  },
+  "sanjose-1937": {
+   "id": 15,
+   "width": 1300,
+   "credit_as": "photographer not recorded, U.S. National Archives",
+   "crop": [
+    0.15,
+    0.155,
+    0.862,
+    0.872
+   ],
+   "caption": "San Jose de Buenavista from the air, 1937",
+   "alt": "A 1937 black and white aerial photograph of San Jose de Buenavista and its coast"
+  },
+  "hamtic-chapel": {
+   "id": 18,
+   "width": 1200,
+   "caption": "The cemetery chapel in Hamtic",
+   "alt": "A small old stone chapel with a cross in Hamtic"
+  },
+  "patnongon": {
+   "id": 20,
+   "width": 1200,
+   "caption": "The ruins of the old church at Patnongon",
+   "alt": "The old stone walls and belfry of the ruined church at Patnongon, beside the road"
+  },
+  "bugasong": {
+   "id": 21,
+   "width": 1280,
+   "caption": "The shore at Bugasong",
+   "alt": "An outrigger boat on a dark pebble beach at Bugasong with mountains across the water"
+  },
+  "valderrama": {
+   "id": 23,
+   "width": 1100,
+   "caption": "Valderrama and its river valley from the air",
+   "alt": "Bare ridges and a braided river in Valderrama seen from an aeroplane"
+  },
+  "nogas": {
+   "id": 32,
+   "width": 1200,
+   "caption": "Nogas Island, off Anini-y",
+   "alt": "Low, wooded Nogas Island seen across the sea"
+  },
+  "binirayan": {
+   "id": 33,
+   "width": 1600,
+   "caption": "Dancers at the Binirayan Festival",
+   "alt": "Street dancers in red and yellow costumes with large fan headdresses at the Binirayan Festival"
+  },
+  "patadyong": {
+   "id": 35,
+   "width": 1000,
+   "caption": "Patadyong cloth by the Bagtason weavers of Bugasong",
+   "alt": "Checked handwoven patadyong cloths made by the Bagtason weavers of Bugasong",
+   "credit_as": "Valenzuela400"
+  },
+  "airport": {
+   "id": 36,
+   "width": 1200,
+   "caption": "The airport terminal at San Jose de Buenavista",
+   "alt": "The glass front of the Antique Airport terminal"
+  }
+ },
+ "hero": [
+  "terraces",
+  "madjaas",
+  "binirayan",
+  "malumpati",
+  "aniniy-church"
+ ],
+ "intro": "aningalan",
+ "capital": "old-capitol",
+ "spots": {
+  "Mararison (Malalison) Island": "mararison",
+  "Mt. Madja-as": "madjaas",
+  "Malumpati Cold Spring": "malumpati",
+  "Aningalan Highlands": "aningalan",
+  "Nogas Island": "nogas",
+  "Anini-y Church": "aniniy-church",
+  "Evelio B. Javier Freedom Park": "javier",
+  "Bagtason patadyong weavers": "patadyong"
+ },
+ "towns": {
+  "San Jose de Buenavista": "town-proper",
+  "Hamtic": "hamtic-chapel",
+  "Anini-y": "aniniy-church",
+  "Sibalom": "sibalom",
+  "San Remigio": "aningalan",
+  "Patnongon": "patnongon",
+  "Bugasong": "bugasong",
+  "Valderrama": "valderrama",
+  "Tibiao": "terraces",
+  "Culasi": "mararison",
+  "Pandan": "malumpati"
+ },
+ "posts": {
+  "lin-ay-kang-antique": "capitol",
+  "binirayan-2026": "binirayan",
+  "dot-video-mana": "madjaas",
+  "three-days-north": "malumpati",
+  "getting-to-antique": "airport"
+ },
+ "gallery": [
+  "malumpati",
+  "aniniy-church",
+  "hamtic-chapel",
+  "bugasong",
+  "sanjose-1937",
+  "terraces",
+  "patnongon"
+ ]
+}
