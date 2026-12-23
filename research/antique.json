@@ -1,0 +1,1448 @@
+{
+ "province": {
+  "overview": "Antique is a long, narrow province on the western side of Panay Island in Western Visayas, with the Central Panay mountain range at its back and the Sulu Sea in front, which is why it is called the place 'where the mountains meet the sea'. It has 18 municipalities and 590 barangays, with San Jose de Buenavista as its capital and largest town, and 612,974 residents in the 2020 census. Most Antiqueños speak Kinaray-a. The province is known for river and mountain adventures in the north, quiet islands, heritage sites in the south, loom-woven patadyong and muscovado sugar.",
+  "capital": "San Jose de Buenavista",
+  "area_km2": 2729.17,
+  "population_2020": 612974,
+  "population_2024": 643173,
+  "municipalities_count": 18,
+  "barangays_count": 590,
+  "founded": "Organised by Spain as a politico-military province in 1790, with the town of Antique (today's Hamtic) as first capital; the capital later moved to Bugasong and then, in 1802, to San Jose de Buenavista. (Wikipedia's infobox lists 10 March 1917 as the founding date of the present province.)",
+  "geography": "Mountains: the Central Panay range runs the length of the province. Mt. Madja-as in Culasi (2,117 m) is the highest peak on Panay, known for its mossy forest, sea of clouds and 14 waterfalls; Mt. Nangtud in Barbaza (2,074 m) is the island's second highest; Mt. Baloy (about 1,960 m) rises behind Valderrama. Rivers: the Sibalom, Cangaranan (Valderrama), Dalanas (Barbaza), Tibiao and Bugang (Pandan) rivers run short and fast from the range to the sea. Coast and islands: one long west-facing coastline on the Sulu Sea, with Nogas Island off Anini-y, Mararison, Batbatan and Maniguin off Culasi, Seco Island off Tibiao, and the Caluya island group (Semirara, Sibay, Caluya, Sibolo, Sibato) far to the north-west between Panay and Mindoro.",
+  "getting_there": [
+   "By air: the dependable gateways are Iloilo International Airport (south) and the Kalibo and Caticlan airports in Aklan (north). Antique's own Evelio B. Javier Airport in San Jose de Buenavista was inaugurated after a major upgrade on 19 January 2026, but GMA Regional TV reported in February 2026 that the lone Manila-Antique service was to end on 29 March 2026; we found no report of flights resuming, so treat Antique flights as unavailable unless an airline confirms otherwise.",
+   "By land from Iloilo: San Jose de Buenavista is about 97 km from Iloilo City. Ceres buses and UV Express vans run the coastal highway via Miag-ao and San Joaquin to Hamtic and San Jose; vans take about 2 hours, buses a little longer. Buses and vans arrive around the Tradetown area, about 1 km from the town centre.",
+   "From Caticlan/Kalibo: northern Antique is closest to Aklan. Pandan is about 55 km from Kalibo and about 35 km from Boracay; buses and vans on the Kalibo/Caticlan to San Jose/Iloilo route pass Pandan, Sebaste, Culasi and Tibiao on the way south."
+  ],
+  "best_time": "The drier months, roughly December to May, are the easiest for islands, rivers and mountain roads; June to November is the rainy and typhoon-prone season. Come in December for the Binirayan Festival in San Jose de Buenavista.",
+  "tagline_note": "'Where the mountains meet the sea' is the province's widely used nickname: it is listed as Antique's nickname in its Wikipedia infobox and is used as a headline by national media and travel writers. The phrase describes how close the Central Panay range runs to the coast. We could not open antique.gov.ph (the site blocks automated readers) to confirm the exact wording the provincial government uses today."
+ },
+ "history": [
+  {
+   "when": "13th century (legend)",
+   "title": "The ten datus land at Malandog",
+   "text": "According to the Maragtas legend, ten datus fleeing Borneo sailed to Panay and bartered the lowlands from the Ati. Datu Sumakwel is said to have founded the settlement of Malandog in what is now Hamtic, remembered locally as the first Malay settlement. Historians treat the Maragtas as folklore rather than a verified record, and the dating varies from the 12th to the 13th century depending on the telling.",
+   "is_legend": true
+  },
+  {
+   "when": "1569-1581",
+   "title": "Spain reaches 'Hantique'",
+   "text": "Spanish records name the area Hantique in 1569, after the hamtik, large ants found there. Augustinian friars followed in 1581 and the old town of Antique (now Hamtic) became the base of the mission.",
+   "is_legend": false
+  },
+  {
+   "when": "1790",
+   "title": "A politico-military province",
+   "text": "Antique was organised as a politico-military province in 1790 with the town of Antique (Hamtic) as its first capital. The seat later moved to Bugasong before settling further south.",
+   "is_legend": false
+  },
+  {
+   "when": "1802",
+   "title": "San Jose de Buenavista becomes capital",
+   "text": "San Jose, originally a settlement called Tubigon and renamed San José in 1733, became the provincial capital in 1802. It has remained the centre of government, trade and church life ever since.",
+   "is_legend": false
+  },
+  {
+   "when": "1898",
+   "title": "The Revolution reaches Antique",
+   "text": "General Leandro Fullon, born in Hamtic in 1874, sailed from Cavite with an expeditionary force and landed at Inayawan, then part of Pandan and now in Libertad, on 21 September 1898. He set up a revolutionary government in the north and marched south; San Jose de Buenavista fell to his forces in late November 1898 (sources give dates between 22 and 25 November).",
+   "is_legend": false
+  },
+  {
+   "when": "1942-1945",
+   "title": "Occupation and liberation",
+   "text": "The Imperial Japanese Army landed in Antique in 1942. Philippine Commonwealth troops, the Constabulary and local guerrillas liberated the province between 1944 and 1945.",
+   "is_legend": false
+  },
+  {
+   "when": "1954-1961",
+   "title": "The map takes its present shape",
+   "text": "Hamtic, which had been absorbed by San Jose de Buenavista, was re-created as a separate town in January 1954. Belison, once a barangay of Patnongon, followed in 1961 as the youngest and smallest of Antique's 18 municipalities.",
+   "is_legend": false
+  },
+  {
+   "when": "1971-1974",
+   "title": "Evelio Javier and the first Binirayan",
+   "text": "Evelio B. Javier of Hamtic was elected governor in 1971 at the age of 28, then the youngest governor in the country. He launched the Binirayan Festival on 11-13 January 1974 to retell the story of the ten datus and give Antiqueños a festival of their own; it is now held every December.",
+   "is_legend": false
+  },
+  {
+   "when": "11 February 1986",
+   "title": "Evelio Javier is assassinated",
+   "text": "Evelio B. Javier, who led Corazon Aquino's snap-election campaign in Antique, was gunned down outside the provincial capitol in San Jose de Buenavista on the morning of 11 February 1986. His killing fed the outrage that led to the People Power uprising later that month. The plaza is now the Evelio B. Javier Freedom Park, and since 1992 the date has been Governor Evelio B. Javier Day, a special non-working holiday in Antique, Aklan, Capiz and Iloilo.",
+   "is_legend": false
+  },
+  {
+   "when": "2000-2002",
+   "title": "A park and a giant flower",
+   "text": "Sibalom Natural Park was declared a protected natural park on 23 April 2000. In 2002 Rafflesia speciosa, one of the giant Rafflesia flowers, was discovered on Mt. Porras inside the park.",
+   "is_legend": false
+  },
+  {
+   "when": "Today",
+   "title": "Antique now",
+   "text": "The 2020 census counted 612,974 residents, rising to 643,173 in the 2024 census. Binirayan marked its 50th edition in December 2024, its 51st in 2025 and ran again in December 2026, while tourism centres on river, island and mountain trips in the north and heritage in the south.",
+   "is_legend": false
+  }
+ ],
+ "language": {
+  "name": "Kinaray-a",
+  "about": "Kinaray-a (also Karay-a) is a Western Bisayan language of the Austronesian family, with about 1.1 million native speakers (2023 estimate). It is the main language of Antique and is also spoken in southern and central Iloilo, southern Guimaras, southern Aklan and western Capiz. It is a separate language, not a dialect of Hiligaynon, though most speakers also understand Hiligaynon; one easy tell is the 'r' where Hiligaynon has 'l' (wara vs. wala, 'none'). In Antique the northern towns of Pandan and Libertad speak a variety closer to Aklanon, and Caluya has its own language, Caluyanon.",
+  "phrases": [
+   {
+    "kinaraya": "Kruhay!",
+    "english": "Welcome! / Long live!",
+    "note": "Antique's signature greeting, used the way Tagalog uses 'Mabuhay'. Some writers trace it to an older ritual chant calling on nature spirits."
+   },
+   {
+    "kinaraya": "Mayad nga aga",
+    "english": "Good morning",
+    "note": ""
+   },
+   {
+    "kinaraya": "Mayad nga hapon",
+    "english": "Good afternoon",
+    "note": ""
+   },
+   {
+    "kinaraya": "Mayad nga gabi-i",
+    "english": "Good evening",
+    "note": ""
+   },
+   {
+    "kinaraya": "Kumusta kaw?",
+    "english": "How are you?",
+    "note": "Wikivoyage gives the fuller form 'Kumusta kaw rën?'"
+   },
+   {
+    "kinaraya": "Ano ang ngaran mo?",
+    "english": "What is your name?",
+    "note": ""
+   },
+   {
+    "kinaraya": "Salamat",
+    "english": "Thank you",
+    "note": ""
+   },
+   {
+    "kinaraya": "Tag pira?",
+    "english": "How much?",
+    "note": "Add 'dya' for 'this': 'Tag pira dya?'"
+   },
+   {
+    "kinaraya": "Wara ti anoman",
+    "english": "You're welcome",
+    "note": "Literally 'it is nothing'."
+   },
+   {
+    "kinaraya": "Hë-ëd",
+    "english": "Yes",
+    "note": "The vowel ë is a short, neutral sound; older texts write it hə-əd."
+   },
+   {
+    "kinaraya": "Indi",
+    "english": "No",
+    "note": "'Bëkët' (also written bukut) is another word for no/not."
+   },
+   {
+    "kinaraya": "Palihug",
+    "english": "Please",
+    "note": ""
+   },
+   {
+    "kinaraya": "Maagi ako",
+    "english": "Excuse me (may I pass)",
+    "note": ""
+   },
+   {
+    "kinaraya": "Patawara ako",
+    "english": "I'm sorry",
+    "note": ""
+   },
+   {
+    "kinaraya": "Diin ang kasilyas?",
+    "english": "Where is the toilet?",
+    "note": ""
+   },
+   {
+    "kinaraya": "Andam kamo",
+    "english": "Goodbye / take care (to more than one person)",
+    "note": ""
+   },
+   {
+    "kinaraya": "Ginagugma ta ikaw",
+    "english": "I love you",
+    "note": ""
+   },
+   {
+    "kinaraya": "Isara, darwa, tatlo, apat, lima",
+    "english": "One, two, three, four, five",
+    "note": "Six to ten: anëm, pito, walo, siyam, pulo."
+   }
+  ]
+ },
+ "municipalities": [
+  {
+   "name": "San Jose de Buenavista",
+   "district": "south",
+   "population_2020": 65140,
+   "barangays": 28,
+   "lat": 10.7436,
+   "lon": 121.9411,
+   "known_for": "Provincial capital, trade centre and home of the Binirayan Festival",
+   "story": "The town began as a settlement called Tubigon and was renamed San José in 1733. It was organised as a town in 1790 and became the capital of Antique in 1802. Philippine revolutionary forces under General Leandro Fullon took it in late November 1898, and it remains the seat of the capitol, the cathedral and the province's only commercial airport. It is about 97 km from Iloilo City.",
+   "spots": [
+    {
+     "name": "Evelio B. Javier Freedom Park",
+     "what": "The plaza in front of the provincial capitol, with a marker on the spot where Governor Evelio Javier was shot in 1986. It is the main venue of the Binirayan Festival and its Pasundayag exhibit booths."
+    },
+    {
+     "name": "Museo Antiqueño (Old Capitol)",
+     "what": "The old American-era provincial capitol beside the park, now a museum run by the Binirayan Foundation."
+    },
+    {
+     "name": "St. Joseph Cathedral",
+     "what": "The cathedral of the Diocese of San Jose de Antique; the parish dates from 1733."
+    },
+    {
+     "name": "San Jose Esplanade",
+     "what": "A seaside promenade on the coastal road between Barangays Comon and San Pedro, facing the Sulu Sea; the place for a walk, a bike ride or the sunset."
+    },
+    {
+     "name": "Balay nga Bato (Casa Gella-Azurin)",
+     "what": "A 'house of stone' built between 1860 and 1865, now a museum of old Antique life."
+    },
+    {
+     "name": "Old San Pedro Church ruins",
+     "what": "Unrestored ruins of a Spanish-era church built by Augustinian friars, known locally as the Lumang Simbahan."
+    },
+    {
+     "name": "La Granja and Binirayan Hills",
+     "what": "Hills on the edge of town listed among San Jose's landmarks."
+    },
+    {
+     "name": "Evelio B. Javier Airport",
+     "what": "The province's only commercial airport, named after the late governor; an upgraded terminal was inaugurated on 19 January 2026."
+    }
+   ],
+   "festival": {
+    "name": "Tiringbanay Festival",
+    "when": "Late April to 1 May",
+    "about": "The capital's thanksgiving festival, ending on the 1 May feast of its patron, St. Joseph the Worker. It was suspended during the pandemic and revived with a 15 April to 1 May run."
+   },
+   "food_or_product": "Pasalubong from all 18 towns at the Pasundayag booths in December; malls and shops around the town centre"
+  },
+  {
+   "name": "Hamtic",
+   "district": "south",
+   "population_2020": 52685,
+   "barangays": 47,
+   "lat": 10.7006,
+   "lon": 121.9811,
+   "known_for": "Antique's oldest town and first capital, where the ten datus are said to have landed",
+   "story": "Hamtic takes its name from hamtik, the large ants once common here, and the Spanish form 'Antique' became the name of the whole province. It was the first provincial capital until the seat moved to San Jose de Buenavista in 1802; the present municipality was re-created from San Jose by Executive Order No. 3 in January 1954. Barangay Malandog is honoured as the landing place of the Bornean datus of the Maragtas legend, and revolutionary general Leandro Fullon (1874-1904) was born here. It lies 7 km south of the capital.",
+   "spots": [
+    {
+     "name": "Malandog landing site and the ten datu statues",
+     "what": "The shoreline honoured as the landing place of the ten Bornean datus, with ten giant datu statues by sculptor John Alaban, each 15 feet tall. The Binirayan Festival re-enacts the landing here each December."
+    },
+    {
+     "name": "Hamtic Cemetery Church",
+     "what": "A Baroque-style stone church standing in the middle of the old cemetery, about a kilometre from the town proper; it is recognised as a historical landmark and cultural property."
+    }
+   ],
+   "festival": {
+    "name": "Sumakwelan Festival",
+    "when": "",
+    "about": "The town's yearly festival honouring Datu Sumakwel and the first settlers said to have landed at Malandog, with street dances and re-enactments. The provincial Binirayan Festival also opens its historical programme at Malandog each December (15 December in 2025)."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Tobias Fornier",
+   "district": "south",
+   "population_2020": 33816,
+   "barangays": 50,
+   "lat": 10.5161,
+   "lon": 121.945,
+   "known_for": "The former town of Dao: quiet southern coast, reefs and a rain-and-harvest festival",
+   "story": "The town was called Dao until 1978, when Batas Pambansa Blg. 10 renamed it after Tobias Fornier (1902-1964), a Dao-born lawyer who served as governor of Antique and as the province's congressman. Many residents still call it Dao. It sits between Hamtic and Anini-y on the southern coastal road.",
+   "spots": [
+    {
+     "name": "Kalaparan Marine Sanctuary and Fatima Reef",
+     "what": "Protected reef areas listed by the municipal tourism office; the town's shore is also a sea-turtle nesting ground."
+    },
+    {
+     "name": "Punta Hagdan",
+     "what": "A rocky point with caves and a beach resort (Coves Point, formerly Punta Hagdan) offering kayaking."
+    }
+   ],
+   "festival": {
+    "name": "Panaet Tarambayaw",
+    "when": "Last week of February",
+    "about": "A histo-cultural festival rooted in a rite to pray for rain and give thanks for a good harvest."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Anini-y",
+   "district": "south",
+   "population_2020": 22018,
+   "barangays": 23,
+   "lat": 10.4311,
+   "lon": 121.9267,
+   "known_for": "Southern tip of Panay: a coral-stone church, a seaside hot spring and Nogas Island",
+   "story": "Anini-y was already a town in Spanish times, built around its coral-stone church. In 1903 it was merged with Dao (now Tobias Fornier) and it regained its own municipal government on 5 August 1949. A local legend says Nogas Island was formed after two lovers, Anini and Nogas, broke their promise to a fairy and were capsized by the waves she sent. The town is 40 km south of San Jose de Buenavista, at the southern tip of Antique.",
+   "spots": [
+    {
+     "name": "San Juan Nepomuceno Church (Anini-y Church)",
+     "what": "A 19th-century Spanish-era church built by townsfolk from blocks of coral stone, said to have been bound with a mortar that used egg."
+    },
+    {
+     "name": "Sira-an Hot Spring",
+     "what": "A seaside resort with sulphur-rich hot-spring pools on a rocky shore facing Nogas Island; boats to the island leave from here."
+    },
+    {
+     "name": "Nogas Island",
+     "what": "A small island and DENR-declared marine sanctuary with a Coast Guard lighthouse, 10 to 15 minutes by hired boat from Sira-an. It is a day-trip only: the lighthouse is the sole permanent structure and visitors leave by 5 p.m."
+    },
+    {
+     "name": "Cresta de Gallo",
+     "what": "A ridge whose outline looks like a rooster's comb."
+    }
+   ],
+   "festival": {
+    "name": "Urukay Festival",
+    "when": "",
+    "about": "The town's local festival."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Sibalom",
+   "district": "south",
+   "population_2020": 63833,
+   "barangays": 76,
+   "lat": 10.7889,
+   "lon": 122.0175,
+   "known_for": "The 'rice bowl of Antique' and gateway to Sibalom Natural Park",
+   "story": "Sibalom is an inland farming town 11 km from the capital, nicknamed the rice bowl of Antique. Spain's 1818 census already counted 4,665 native families here. It is home to the main campus of the University of Antique and to Sibalom Natural Park, one of the last patches of lowland forest on Panay.",
+   "spots": [
+    {
+     "name": "Sibalom Natural Park",
+     "what": "About 5,000 hectares of forest from Mt. Porras to Mt. Igmatindog, declared a natural park on 23 April 2000. It covers the Sibalom, Mau-it and Tipulu-an river areas and is one of the last patches of lowland forest on Panay."
+    },
+    {
+     "name": "Rafflesia speciosa sites, Mt. Porras",
+     "what": "The giant Rafflesia speciosa flower was discovered here in 2002; blooms are seasonal and visits need a local guide."
+    },
+    {
+     "name": "Mau-it River gemstones",
+     "what": "The park's rivers are known for gemstones found among the river boulders."
+    }
+   ],
+   "festival": {
+    "name": "Buruyloganay Festival",
+    "when": "December (17-19 December in one listing)",
+    "about": "The town's festival."
+   },
+   "food_or_product": "Rice; clay pots from the town's pottery makers"
+  },
+  {
+   "name": "San Remigio",
+   "district": "south",
+   "population_2020": 34045,
+   "barangays": 45,
+   "lat": 10.8311,
+   "lon": 122.0883,
+   "known_for": "Cool highlands with caves, waterfalls and rice terraces",
+   "story": "Named after Saint Remigius and founded on 1 July 1864, San Remigio is the largest town in Antique by land area and climbs from the Sibalom plain into the mountains. Every April thousands of pilgrims visit the Diocesan Shrine of St. Vincent Ferrer in Barangay Baladjay. Its uplands are also home to Iraynon-Bukidnon farming communities and their rice terraces. It is 21 km from the capital.",
+   "spots": [
+    {
+     "name": "Aningalan Highlands",
+     "what": "The cool upland area of San Remigio, the usual base for visiting the town's caves, falls and mountain views."
+    },
+    {
+     "name": "Igbaclag Cave",
+     "what": "The best known of the town's caves; others include Bato Cueva, Kanyugan and Magpungay."
+    },
+    {
+     "name": "Pula Falls",
+     "what": "One of San Remigio's waterfalls, along with Timbaban and Batuan falls."
+    },
+    {
+     "name": "Lakes Danao and Maylumboy",
+     "what": "Two small mountain lakes listed among the town's natural sites."
+    },
+    {
+     "name": "Antique Rice Terraces, Barangay General Fullon",
+     "what": "About 600 hectares of terraces kept by the Iraynon-Bukidnon."
+    }
+   ],
+   "festival": {
+    "name": "St. Vincent Ferrer pilgrimage, Baladjay",
+    "when": "April (masses from 1 April to the last Sunday of April)",
+    "about": "A month of daily masses at the diocesan shrine ending on the feast day."
+   },
+   "food_or_product": "Rice (palay)"
+  },
+  {
+   "name": "Belison",
+   "district": "central",
+   "population_2020": 14129,
+   "barangays": 11,
+   "lat": 10.8375,
+   "lon": 121.9622,
+   "known_for": "The youngest and smallest town in Antique",
+   "story": "Belison (Bilisong in Kinaray-a) was a barangay of Patnongon until local leaders and Manila-based residents petitioned for independence. Executive Order No. 421, signed by President Carlos P. Garcia in 1961, made it a municipality, the youngest and smallest in the province with just 11 barangays. It is about 15 km north of San Jose de Buenavista.",
+   "spots": [
+    {
+     "name": "Guinobatan Cave, Barangay Buenavista",
+     "what": "A cave where families sheltered during Japanese air raids in World War II."
+    }
+   ],
+   "festival": {
+    "name": "",
+    "when": "",
+    "about": ""
+   },
+   "food_or_product": "Rice, peanuts and muscovado sugar"
+  },
+  {
+   "name": "Patnongon",
+   "district": "central",
+   "population_2020": 38329,
+   "barangays": 36,
+   "lat": 10.9133,
+   "lon": 121.995,
+   "known_for": "Beach resorts, an old Spanish convent and the Udyakan Festival",
+   "story": "Patnongon grew from settlements that pre-date Spanish contact; the 1818 Spanish census counted 2,097 native families. Its Spanish-era church would likely have been the largest in Antique had it not been bombed in World War II; the old convent survives as a building of Saint Augustine's Academy. The town is 25 km from the capital.",
+   "spots": [
+    {
+     "name": "Old Spanish convent (Saint Augustine's Academy)",
+     "what": "The surviving convent of the town's bombed Spanish-era church, now a school building, near the old Spanish-built municipal building."
+    },
+    {
+     "name": "Patnongon beach resorts",
+     "what": "A string of beach resorts in barangays such as Amparo, Igbarawan and Padang."
+    },
+    {
+     "name": "Linaw-Balud Falls, Igburi",
+     "what": "A waterfall in the town's interior."
+    }
+   ],
+   "festival": {
+    "name": "Udyakan Festival",
+    "when": "Last Monday of February",
+    "about": "Street dancing, fire dance shows and the Parada kang Karusa, in which each barangay builds a float showing its livelihood."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Bugasong",
+   "district": "central",
+   "population_2020": 34676,
+   "barangays": 27,
+   "lat": 11.0442,
+   "lon": 122.0647,
+   "known_for": "Home of the handwoven patadyong",
+   "story": "Bugasong is one of Antique's old towns, with a listed founding year of 1591, and it served for a time as the provincial capital before the seat moved to San Jose de Buenavista. Its barangay of Bagtason keeps alive the weaving of patadyong, the checked wrap-around cloth of Panay. The town is 43 km north of the capital.",
+   "spots": [
+    {
+     "name": "Bagtason Loom Weavers Association",
+     "what": "A weavers' cooperative where visitors can watch patadyong being woven on wooden looms; the group also keeps a demonstration farm for natural indigo dye."
+    },
+    {
+     "name": "Estaca Hills",
+     "what": "A former watch-tower site that is now a short hike with a view over the whole town."
+    }
+   ],
+   "festival": {
+    "name": "Bugas sa Lusong Festival and Santo Niño fiesta",
+    "when": "January (opening salvo 10-12 January; fiesta 18 January)",
+    "about": "The town festival is held together with the 18 January fiesta of the Santo Niño."
+   },
+   "food_or_product": "Patadyong (handwoven cloth)"
+  },
+  {
+   "name": "Valderrama",
+   "district": "central",
+   "population_2020": 19971,
+   "barangays": 22,
+   "lat": 11.0017,
+   "lon": 122.1294,
+   "known_for": "Mountain town of rice terraces on the Cangaranan River",
+   "story": "Valderrama is named after Manuel Blanco Valderrama, a Spanish official who later served as interim governor-general; it became a separate town in 1865. It is a landlocked upland town, 53 km from the capital, whose Iraynon-Bukidnon communities built rice terraces high in the Central Panay range. Mt. Baloy, at about 1,960 m, is its highest point.",
+   "spots": [
+    {
+     "name": "Lublub, Baking and San Agustin rice terraces",
+     "what": "Terraces of the Iraynon-Bukidnon studied by the NCCA and University of the Philippines scholars. They are remote and need a guide and local permission."
+    },
+    {
+     "name": "Cangaranan River",
+     "what": "The wide river valley that leads into town."
+    },
+    {
+     "name": "Mt. Baloy",
+     "what": "At about 1,960 m, the highest peak in Valderrama and a serious multi-day climb."
+    }
+   ],
+   "festival": {
+    "name": "Panubason Festival",
+    "when": "",
+    "about": "A celebration of the local harvest and traditions."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Laua-an",
+   "district": "central",
+   "population_2020": 26580,
+   "barangays": 40,
+   "lat": 11.1428,
+   "lon": 122.0417,
+   "known_for": "Antique's muscovado sugar town",
+   "story": "Once known as Nalupa Nuevo, Laua-an was already a pueblo before the Philippine-American War and for a time hosted the government of neighbouring Barbaza. It regained separate municipal status on 1 January 1915 and marked its centennial in January 2015. The town, 56 km from the capital, is known for muscovado sugar made in small mills.",
+   "spots": [
+    {
+     "name": "Muscovado mills",
+     "what": "Small sugar mills where cane juice is boiled down into dark, unrefined muscovado."
+    },
+    {
+     "name": "Maybunga Waterfalls",
+     "what": "A waterfall in Barangay Maybunga."
+    },
+    {
+     "name": "Estaka Hill",
+     "what": "A hill in the poblacion with views of the town and the Sulu Sea."
+    }
+   ],
+   "festival": {
+    "name": "Pahinis Festival",
+    "when": "Third week of January",
+    "about": "A harvest celebration honouring the muscovado sugar industry and giving thanks for a good sugarcane harvest."
+   },
+   "food_or_product": "Muscovado sugar, butong-butong (pulled muscovado candy) and bandi (peanut-muscovado brittle)"
+  },
+  {
+   "name": "Barbaza",
+   "district": "central",
+   "population_2020": 23359,
+   "barangays": 39,
+   "lat": 11.1958,
+   "lon": 122.0389,
+   "known_for": "Waterfalls, coral reefs and Mt. Nangtud",
+   "story": "The town was named Barboza after Enrique Barboza, a Spanish governor of Antique, and the spelling later softened to Barbaza. Its people moved several times to escape Moro raids and the floods of the Dalanas River before the town separated from Laua-an around 1886. It is 62 km north of the capital.",
+   "spots": [
+    {
+     "name": "Mt. Nangtud",
+     "what": "At 2,074 m, the second-highest peak on Panay, with mossy forest; considered a hard climb."
+    },
+    {
+     "name": "Macalbag Waterfalls",
+     "what": "A waterfall about 50 feet high."
+    },
+    {
+     "name": "Cadiao Falls",
+     "what": "A waterfall in Barangay Cadiao."
+    },
+    {
+     "name": "Batabat and Punta coral reefs",
+     "what": "Offshore reefs with tropical fish and coral."
+    }
+   ],
+   "festival": {
+    "name": "Batabat Festival",
+    "when": "Third week of March",
+    "about": "A Mardi Gras-style parade of costumes and dances inspired by a local legend; the fiesta of St. Anthony of Padua follows on 13 June."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Tibiao",
+   "district": "north",
+   "population_2020": 28703,
+   "barangays": 21,
+   "lat": 11.2886,
+   "lon": 122.0342,
+   "known_for": "River adventures, kawa hot baths and Seco Island",
+   "story": "A local legend says Spanish soldiers pointed at a field of tall reeds and asked the name of the place; the farmers answered 'tigbao', the name of the reeds, and the word became Tibiao. Once a visita of Nalupa, it became a town of its own on 1 January 1818. Today it is Antique's adventure town, 75 km north of the capital, where the Tibiao River tumbles out of the mountains: visitors come to kayak and tube the river, trek to Bugtong Bato Falls and soak in a kawa hot bath.",
+   "spots": [
+    {
+     "name": "Tibiao River",
+     "what": "Whitewater kayaking and river tubing."
+    },
+    {
+     "name": "Bugtong Bato Falls",
+     "what": "The waterfall trek of Tibiao, usually combined with river kayaking and a kawa hot bath."
+    },
+    {
+     "name": "Kawa hot bath",
+     "what": "A soak in a kawa, a giant cast-iron cauldron once used to cook muscovado sugar and salvaged from old sugar mills, filled with spring water and heated from below by a wood fire. Riverside inns near the Tibiao River and Bugtong Bato Falls offer it."
+    },
+    {
+     "name": "Seco Island",
+     "what": "A 1.5 km sandbar more than 21 nautical miles offshore."
+    }
+   ],
+   "festival": {
+    "name": "Maninihon Festival",
+    "when": "Mid-February (around 17-20 February)",
+    "about": "Celebrates the town's pottery tradition with dances and sales of clay products."
+   },
+   "food_or_product": "Pottery (clay products)"
+  },
+  {
+   "name": "Culasi",
+   "district": "north",
+   "population_2020": 44494,
+   "barangays": 44,
+   "lat": 11.4258,
+   "lon": 122.0561,
+   "known_for": "Mararison Island and Mt. Madja-as",
+   "story": "Culasi takes its name from kulasi, the local word for a mangrove (Lumnitzera racemosa) that grew thickly near the river mouth; in Spanish times the town was known as Bacong. The 1905 census found it had the largest Chinese community in Antique. Behind it rises Mt. Madja-as and in front lie the islands of Mararison, Batbatan and Maniguin. It is about 92 km north of the capital.",
+   "spots": [
+    {
+     "name": "Mararison (Malalison) Island",
+     "what": "A small island barangay with a white sandbar and grassy hills, 10 to 15 minutes by boat from Culasi. Locals call it Mararison; 'Malalison' is the spelling many visitors use."
+    },
+    {
+     "name": "Mt. Madja-as",
+     "what": "At 2,117 m the highest peak on Panay, with mossy forest, a sea of clouds and 14 waterfalls."
+    },
+    {
+     "name": "Batbatan and Maniguin islands",
+     "what": "Two farther islands for reefs and diving."
+    }
+   ],
+   "festival": {
+    "name": "Madja-as Festival",
+    "when": "Early March",
+    "about": "Celebrates Mt. Madja-as with parades and the search for the Diwata ng Madia-as."
+   },
+   "food_or_product": "The cool upland barangays of Flores and Osorio are suited to coffee growing"
+  },
+  {
+   "name": "Sebaste",
+   "district": "north",
+   "population_2020": 18816,
+   "barangays": 10,
+   "lat": 11.59,
+   "lon": 122.0953,
+   "known_for": "The pilgrim town of St. Blaise and Igpasungaw Falls",
+   "story": "Sebaste was once called Ipayo, after the river that runs through it. When St. Blaise was made its patron the place was renamed Sebaste, after the saint's see of Sebastea in what is now Turkey. The parish dates from 1897, and every 3 February the town of just 10 barangays fills with pilgrims who come to the shrine of Señor San Blas. It is 112 km north of the capital.",
+   "spots": [
+    {
+     "name": "St. Blaise Church",
+     "what": "A popular pilgrimage church; devotees come to the image of Señor San Blas for healing, above all on the 3 February feast."
+    },
+    {
+     "name": "Igpasungaw Falls",
+     "what": "The town's main natural attraction, reached by a guided trek through the hills."
+    }
+   ],
+   "festival": {
+    "name": "Patuyaw Festival and the Feast of St. Blaise",
+    "when": "Late January to 3 February",
+    "about": "Patuyaw celebrates the town's freshwater shrimp with parades and booths in the days before the 3 February feast of St. Blaise."
+   },
+   "food_or_product": "Patuyaw (freshwater shrimp)"
+  },
+  {
+   "name": "Pandan",
+   "district": "north",
+   "population_2020": 35965,
+   "barangays": 34,
+   "lat": 11.7197,
+   "lon": 122.0944,
+   "known_for": "Bugang River and Malumpati Cold Spring",
+   "story": "Pandan was formally established in 1752 and is the main town of northern Antique, 127 km from San Jose de Buenavista but only 55 km from Kalibo and about 35 km from Boracay. Its people speak a Kinaray-a close to Aklanon. The Bugang River, which has several times been named the cleanest inland body of water in the country, runs past Malumpati Cold Spring to Pandan Bay.",
+   "spots": [
+    {
+     "name": "Malumpati Cold Spring",
+     "what": "A cold spring resort on the upper Bugang River, with the Pandan Arboretum nearby."
+    },
+    {
+     "name": "Bugang River",
+     "what": "A clear river that has several times been named the country's cleanest inland body of water."
+    },
+    {
+     "name": "Pandan Bay beaches",
+     "what": "Beaches such as Duyong and Mag-aba, known for sunsets."
+    }
+   ],
+   "festival": {
+    "name": "Tugbong Festival",
+    "when": "21-25 April",
+    "about": "The town fiesta honouring St. Vincent Ferrer, with an agro-industrial fair, a boat-rowing race (Dasigay Bugsay), a marathon and street dancing."
+   },
+   "food_or_product": ""
+  },
+  {
+   "name": "Libertad",
+   "district": "north",
+   "population_2020": 17507,
+   "barangays": 19,
+   "lat": 11.7697,
+   "lon": 121.9186,
+   "known_for": "Banig mats woven from bariw leaves",
+   "story": "Libertad is the northernmost town on the Antique mainland, 150 km from the capital, created on 5 August 1949 from part of Pandan. Its shore at Inayawan is where General Leandro Fullon's revolutionary expedition landed on 21 September 1898. Kinaray-a is the main language, with Aklanon also used because Aklan is next door, and the town is known for banig, mats woven from bariw leaves.",
+   "spots": [
+    {
+     "name": "Banig weaving communities",
+     "what": "Households that dry, flatten and weave bariw leaves into mats, bags and hats."
+    }
+   ],
+   "festival": {
+    "name": "Banigan Festival",
+    "when": "Mid-March",
+    "about": "Celebrates banig weaving with parades, dances and competitions."
+   },
+   "food_or_product": "Banig (bariw mats) and woven bags and hats"
+  },
+  {
+   "name": "Caluya",
+   "district": "island",
+   "population_2020": 38908,
+   "barangays": 18,
+   "lat": 11.9325,
+   "lon": 121.5475,
+   "known_for": "An island municipality between Panay and Mindoro",
+   "story": "Caluya is Antique's only island municipality, a group that includes Semirara, Sibay, Caluya, Sibolo and Sibato. Local tradition says the island was once called Polo Pandan; a Spanish settlement was set up around 1850 and it is believed to have become a town in 1893. Semirara Island has a large coal mine, the municipality was declared a marine turtle sanctuary in 1982, and islanders speak Caluyanon.",
+   "spots": [
+    {
+     "name": "The Caluya islands",
+     "what": "Five main islands: Semirara, Sibay, Caluya, Sibolo and Sibato. The area is promoted for diving, and the whole municipality was declared a marine turtle sanctuary in 1982."
+    },
+    {
+     "name": "Sibay Island",
+     "what": "The second-largest island of the group after Semirara."
+    }
+   ],
+   "festival": {
+    "name": "Tatusan Festival",
+    "when": "April (9-11 April in one listing)",
+    "about": "Named after the tatus, the coconut crab found on the islands, with float parades and street dancing."
+   },
+   "food_or_product": "Seafood from the surrounding waters"
+  }
+ ],
+ "capital_focus": {
+  "about": "San Jose de Buenavista is a compact coastal capital. Its civic heart is the Evelio B. Javier Freedom Park, the plaza in front of the provincial capitol where Governor Evelio Javier was shot in 1986. Around it stand the old American-era capitol, now the Museo Antiqueño, the present capitol with its Evelio B. Javier memorabilia, and St. Joseph Cathedral, seat of the Diocese of San Jose de Antique. A short ride away are the Balay nga Bato heritage house, the ruins of the old San Pedro church and the seaside San Jose Esplanade. During the Binirayan Festival the park fills with the Pasundayag booths of all 18 municipalities, a food festival and a night market.",
+  "walk": [
+   {
+    "stop": "Evelio B. Javier Freedom Park",
+    "what": "Start at the plaza and find the marker where Evelio Javier was shot on 11 February 1986."
+   },
+   {
+    "stop": "Museo Antiqueño (Old Capitol)",
+    "what": "The old American-era capitol beside the park, now a museum run by the Binirayan Foundation."
+   },
+   {
+    "stop": "New Capitol and Evelio B. Javier memorabilia",
+    "what": "The present capitol keeps a display on the late governor."
+   },
+   {
+    "stop": "St. Joseph Cathedral",
+    "what": "The cathedral of the diocese, with a parish dating from 1733; the town fiesta is 1 May, feast of St. Joseph the Worker."
+   },
+   {
+    "stop": "Balay nga Bato",
+    "what": "The 1860s 'house of stone', now a small museum of life in old Antique."
+   },
+   {
+    "stop": "Old San Pedro Church ruins",
+    "what": "The unrestored ruins of an Augustinian-built Spanish-era church, the Lumang Simbahan."
+   },
+   {
+    "stop": "San Jose Esplanade",
+    "what": "End at the seaside promenade between Comon and San Pedro for sunset over the Sulu Sea."
+   },
+   {
+    "stop": "Pasundayag booths (December only)",
+    "what": "During Binirayan each of the 18 towns sets up a booth in the Freedom Park selling its products, beside the food festival and night market."
+   }
+  ]
+ },
+ "top_spots": [
+  {
+   "name": "Mararison (Malalison) Island",
+   "town": "Culasi",
+   "type": "island",
+   "what": "A small island barangay with a white sandbar and rolling grassy hills facing Mt. Madja-as. It is only 10 to 15 minutes by boat from Culasi.",
+   "tip": "Arrange the boat at the Culasi tourism office by the port; go early for calm water."
+  },
+  {
+   "name": "Mt. Madja-as",
+   "town": "Culasi",
+   "type": "mountain",
+   "what": "The highest peak on Panay at 2,117 m, with mossy forest, a sea of clouds and 14 waterfalls. It is a demanding multi-day climb.",
+   "tip": "Arrange guides locally in Culasi before you climb."
+  },
+  {
+   "name": "Tibiao River",
+   "town": "Tibiao",
+   "type": "river",
+   "what": "Antique's adventure river, with whitewater kayaking and river tubing. Resorts along the river also offer kawa hot baths.",
+   "tip": "Book kayaking or tubing through a riverside inn or local outfitter."
+  },
+  {
+   "name": "Kawa hot bath",
+   "town": "Tibiao",
+   "type": "spring",
+   "what": "A soak in a giant cast-iron cauldron (kawa) once used to cook muscovado sugar, filled with spring water and heated over a wood fire. It began in Tibiao and has become the signature Antique experience.",
+   "tip": "20 to 30 minutes is plenty; book it for late afternoon after the river."
+  },
+  {
+   "name": "Bugtong Bato Falls",
+   "town": "Tibiao",
+   "type": "falls",
+   "what": "The waterfall trek of Tibiao, reached on foot from the river area. It is usually paired with kayaking and a kawa bath.",
+   "tip": "Wear shoes with grip."
+  },
+  {
+   "name": "Seco Island",
+   "town": "Tibiao",
+   "type": "island",
+   "what": "A 1.5 km sandbar more than 21 nautical miles off the coast of Tibiao. It is also listed among Antique's dive spots.",
+   "tip": "The crossing is long and weather-dependent; go only with a licensed boat."
+  },
+  {
+   "name": "Malumpati Cold Spring",
+   "town": "Pandan",
+   "type": "spring",
+   "what": "A cold spring resort on the Bugang River in Pandan. It is the easiest swim stop in northern Antique.",
+   "tip": ""
+  },
+  {
+   "name": "Bugang River",
+   "town": "Pandan",
+   "type": "river",
+   "what": "A clear river that has been named the cleanest inland body of water in the country several times. Malumpati Cold Spring is the usual place to get in.",
+   "tip": "Ask about river tubing at Malumpati."
+  },
+  {
+   "name": "Sibalom Natural Park",
+   "town": "Sibalom",
+   "type": "mountain",
+   "what": "About 5,000 hectares of lowland forest declared a natural park in 2000. Rafflesia speciosa was discovered here on Mt. Porras in 2002.",
+   "tip": "Blooms are seasonal; arrange a guide in Sibalom."
+  },
+  {
+   "name": "Aningalan Highlands",
+   "town": "San Remigio",
+   "type": "mountain",
+   "what": "The cool uplands of San Remigio, base for Igbaclag Cave, Pula Falls and the town's other caves, falls and mountain lakes. Rafflesia has also been recorded in San Remigio's upland barangays.",
+   "tip": "Roads are steep; go with a local driver or guide."
+  },
+  {
+   "name": "Antique Rice Terraces",
+   "town": "San Remigio",
+   "type": "heritage",
+   "what": "About 600 hectares of rice terraces kept by the Iraynon-Bukidnon in Barangay General Fullon. More terraces lie in Valderrama (Lublub, Baking, San Agustin).",
+   "tip": "Go with a local guide and ask permission before photographing people."
+  },
+  {
+   "name": "Nogas Island",
+   "town": "Anini-y",
+   "type": "island",
+   "what": "A small island and marine sanctuary off the southern tip of Panay, with a lighthouse visitors can climb and about 74% live coral cover. Legend ties it to the lovers Anini and Nogas.",
+   "tip": "Boats leave from Sira-an Hot Spring (10 to 15 minutes); day visits only, back by 5 p.m."
+  },
+  {
+   "name": "Sira-an Hot Spring",
+   "town": "Anini-y",
+   "type": "spring",
+   "what": "A seaside resort with sulphur-rich hot-spring pools on the rocks, directly facing Nogas Island. Visitors bathe in the small pools in the early morning.",
+   "tip": "Combine with Anini-y Church and Nogas."
+  },
+  {
+   "name": "Anini-y Church",
+   "town": "Anini-y",
+   "type": "heritage",
+   "what": "The Church of San Juan Nepomuceno, a 19th-century Spanish-era church built from coral stone. It stands in the town centre.",
+   "tip": ""
+  },
+  {
+   "name": "Malandog landing site and datu statues",
+   "town": "Hamtic",
+   "type": "heritage",
+   "what": "The shoreline honoured as the landing place of the ten Bornean datus, with ten 15-foot statues. Binirayan re-enacts the landing here every December.",
+   "tip": "Visit on the December re-enactment day for the fluvial and torch parade."
+  },
+  {
+   "name": "Evelio B. Javier Freedom Park",
+   "town": "San Jose de Buenavista",
+   "type": "heritage",
+   "what": "The capital's plaza and the site where Governor Evelio Javier was assassinated in 1986. It hosts Binirayan's booths and night events.",
+   "tip": "11 February is Evelio B. Javier Day, a special holiday in Antique."
+  },
+  {
+   "name": "Bagtason patadyong weavers",
+   "town": "Bugasong",
+   "type": "craft",
+   "what": "The Bagtason Loom Weavers Association weaves patadyong, the checked wrap cloth of Panay, on wooden looms. Visitors can watch and buy direct.",
+   "tip": "Buy by the piece; ask about naturally dyed indigo."
+  },
+  {
+   "name": "Muscovado mills of Laua-an",
+   "town": "Laua-an",
+   "type": "food",
+   "what": "Small mills boil cane juice in big iron vats (kawa) into muscovado, the dark unrefined sugar Antique is known for. Butong-butong candy and bandi are made from the same sugar.",
+   "tip": "Milling is seasonal; ask locally which mills are working."
+  },
+  {
+   "name": "Mt. Nangtud",
+   "town": "Barbaza",
+   "type": "mountain",
+   "what": "The second-highest peak on Panay at 2,074 m, with mossy forest. It is regarded as one of the island's hardest climbs.",
+   "tip": "For experienced hikers with local guides only."
+  },
+  {
+   "name": "Libertad banig weavers",
+   "town": "Libertad",
+   "type": "craft",
+   "what": "Weavers turn dried bariw leaves into banig mats, bags and hats. The craft is celebrated in the Banigan Festival.",
+   "tip": ""
+  }
+ ],
+ "routes": [
+  {
+   "name": "Southern heritage loop",
+   "days": 1,
+   "for": "First-timers based in San Jose or coming from Iloilo; history lovers",
+   "stops": [
+    {
+     "town": "San Jose de Buenavista",
+     "do": "Evelio B. Javier Freedom Park, Museo Antiqueño in the old capitol, the cathedral and Balay nga Bato; sunset on the Esplanade."
+    },
+    {
+     "town": "Hamtic",
+     "do": "Malandog and the ten datu statues; the stone church inside the old cemetery."
+    },
+    {
+     "town": "Tobias Fornier",
+     "do": "A quiet beach stop at Punta Hagdan on the way south."
+    },
+    {
+     "town": "Anini-y",
+     "do": "Coral-stone church, Sira-an Hot Spring, boat to Nogas Island."
+    }
+   ],
+   "notes": "All on the southern coastal road: Hamtic is 7 km and Anini-y 40 km from San Jose, with Tobias Fornier in between. Boats to Nogas leave from Sira-an (10 to 15 minutes) and the island closes to visitors at 5 p.m."
+  },
+  {
+   "name": "Highlands and forest",
+   "days": 2,
+   "for": "Hikers and nature lovers",
+   "stops": [
+    {
+     "town": "Sibalom",
+     "do": "Sibalom Natural Park with a guide; ask about Rafflesia blooms."
+    },
+    {
+     "town": "San Remigio",
+     "do": "Aningalan Highlands, Igbaclag Cave and Pula Falls; allow a full day for the uplands."
+    }
+   ],
+   "notes": "Sibalom is 11 km and San Remigio 21 km from San Jose; the Aningalan road is steep and best done by habal-habal or a sturdy vehicle."
+  },
+  {
+   "name": "Crafts and sugar road",
+   "days": 1,
+   "for": "Slow travellers, food and craft lovers",
+   "stops": [
+    {
+     "town": "Patnongon",
+     "do": "Old Spanish convent and a beach lunch."
+    },
+    {
+     "town": "Bugasong",
+     "do": "Watch patadyong weaving in Bagtason; short hike up Estaca Hills."
+    },
+    {
+     "town": "Laua-an",
+     "do": "Muscovado mill visit; buy muscovado and butong-butong."
+    }
+   ],
+   "notes": "All along the national highway north of San Jose: Patnongon 25 km, Bugasong 43 km, Laua-an 56 km."
+  },
+  {
+   "name": "The northern adventure run",
+   "days": 3,
+   "for": "Adventure travellers; also the natural route for anyone arriving from Boracay, Caticlan or Kalibo",
+   "stops": [
+    {
+     "town": "Tibiao",
+     "do": "Kayak or tube the Tibiao River, trek to Bugtong Bato Falls, end with a kawa hot bath."
+    },
+    {
+     "town": "Culasi",
+     "do": "Boat to Mararison Island for the sandbar and hill walk; stay overnight on the island or in Culasi."
+    },
+    {
+     "town": "Pandan",
+     "do": "Malumpati Cold Spring and the Bugang River; sunset on Pandan Bay."
+    }
+   ],
+   "notes": "Tibiao is 75 km, Culasi about 92 km and Pandan 127 km from San Jose on one highway. Mararison is 10 to 15 minutes by boat from Culasi. Pandan is about 55 km from Kalibo, so the route works just as well in reverse for travellers coming from Boracay, Caticlan or Kalibo."
+  },
+  {
+   "name": "Island time in Caluya",
+   "days": 4,
+   "for": "Unhurried island travellers comfortable with basic facilities",
+   "stops": [
+    {
+     "town": "Libertad",
+     "do": "See banig weaving before or after the crossing."
+    },
+    {
+     "town": "Caluya",
+     "do": "Island-hop around Caluya, Sibato and Sibolo; ask about the turtle sanctuary."
+    }
+   ],
+   "notes": "Caluya is reached only by sea. Travellers have long used a ferry from Libertad to Caluya (several hours), but schedules change with the season and weather, so confirm boats with the Caluya or Libertad municipal tourism office before fixing dates."
+  }
+ ],
+ "distances": "Road distances from San Jose de Buenavista (Wikipedia municipality articles): Hamtic 7 km; Sibalom 11 km; Belison about 15 km; San Remigio 21 km; Patnongon 25 km; Anini-y 40 km; Bugasong 43 km; Valderrama 53 km; Laua-an 56 km; Barbaza 62 km; Tibiao 75 km; Culasi about 92 km; Sebaste 112 km; Pandan 127 km; Libertad 150 km. Iloilo City to San Jose de Buenavista: 97 km (about 2 to 2.5 hours by bus or van). Pandan to Kalibo: 55 km; Pandan is about 35 km from Boracay (Caticlan is the Boracay jetty town). Caluya is an island group reached only by boat.",
+ "food_and_crafts": [
+  {
+   "name": "Muscovado sugar",
+   "town": "Laua-an (also made in other central towns)",
+   "what": "Dark, unrefined cane sugar boiled down in small mills; Laua-an's Pahinis Festival honours the industry."
+  },
+  {
+   "name": "Butong-butong",
+   "town": "Laua-an",
+   "what": "A chewy candy made by melting muscovado with whole calamansi and pulling the syrup until it turns pale; 'butong' means to pull. It is Antique's version of tira-tira."
+  },
+  {
+   "name": "Bandi",
+   "town": "Laua-an and province-wide",
+   "what": "Whole peanuts set in muscovado sugar, a peanut brittle known as panutsa in Luzon."
+  },
+  {
+   "name": "Patadyong",
+   "town": "Bugasong (Barangay Bagtason)",
+   "what": "Handwoven checked wrap-around cloth; the Bagtason Loom Weavers Association is known for its 'sampaguita' design and natural indigo dye."
+  },
+  {
+   "name": "Banig",
+   "town": "Libertad",
+   "what": "Mats, bags and hats woven from dried bariw leaves."
+  },
+  {
+   "name": "Clay pots",
+   "town": "Sibalom",
+   "what": "Traditional clay-pot making, demonstrated at the Binirayan Festival's skills demonstrations."
+  },
+  {
+   "name": "Coffee",
+   "town": "Culasi",
+   "what": "Culasi's cool upland barangays of Flores and Osorio are suited to coffee growing."
+  }
+ ],
+ "festivals": [
+  {
+   "name": "Binirayan Festival",
+   "town": "San Jose de Buenavista and Hamtic (province-wide)",
+   "when": "December",
+   "about": "Antique's provincial festival, retelling the landing of the ten Bornean datus at Malandog. All 18 towns join the Pasundayag exhibits and the Malay-Ati tribe competition."
+  },
+  {
+   "name": "Tiringbanay Festival",
+   "town": "San Jose de Buenavista",
+   "when": "Late April to 1 May",
+   "about": "The capital's thanksgiving festival and fiesta of St. Joseph the Worker."
+  },
+  {
+   "name": "Evelio B. Javier Day",
+   "town": "San Jose de Buenavista",
+   "when": "11 February",
+   "about": "Commemoration of the 1986 assassination of Governor Evelio Javier; a special non-working holiday in Antique, Aklan, Capiz and Iloilo."
+  },
+  {
+   "name": "Pahinis Festival",
+   "town": "Laua-an",
+   "when": "Third week of January",
+   "about": "Harvest thanksgiving for the muscovado sugar industry."
+  },
+  {
+   "name": "Bugas sa Lusong Festival",
+   "town": "Bugasong",
+   "when": "January (fiesta 18 January)",
+   "about": "Town festival held with the Santo Niño fiesta."
+  },
+  {
+   "name": "Patuyaw Festival and Feast of St. Blaise",
+   "town": "Sebaste",
+   "when": "Late January to 3 February",
+   "about": "Freshwater-shrimp festival leading up to the pilgrimage feast of the town's patron saint."
+  },
+  {
+   "name": "Udyakan Festival",
+   "town": "Patnongon",
+   "when": "Last Monday of February",
+   "about": "Street dancing, fire dance and a parade of barangay floats."
+  },
+  {
+   "name": "Batabat Festival",
+   "town": "Barbaza",
+   "when": "Third week of March",
+   "about": "Mardi Gras-style costume parade and dances."
+  },
+  {
+   "name": "St. Vincent Ferrer pilgrimage",
+   "town": "San Remigio (Baladjay)",
+   "when": "April",
+   "about": "A month of masses at the diocesan shrine ending on the last Sunday of April."
+  },
+  {
+   "name": "Tugbong Festival",
+   "town": "Pandan",
+   "when": "21-25 April",
+   "about": "Fiesta of St. Vincent Ferrer with fair, boat-rowing race and street dancing."
+  },
+  {
+   "name": "Banigan Festival",
+   "town": "Libertad",
+   "when": "Mid-March",
+   "about": "Celebrates banig mat weaving with parades, dances and competitions."
+  },
+  {
+   "name": "Tatusan Festival",
+   "town": "Caluya",
+   "when": "April",
+   "about": "Celebrates the tatus or coconut crab with float parades and street dancing."
+  },
+  {
+   "name": "Urukay Festival",
+   "town": "Anini-y",
+   "when": "",
+   "about": "Anini-y's local festival."
+  },
+  {
+   "name": "Panubason Festival",
+   "town": "Valderrama",
+   "when": "",
+   "about": "Celebrates the upland harvest and traditions."
+  },
+  {
+   "name": "Maninihon Festival",
+   "town": "Tibiao",
+   "when": "Mid-February",
+   "about": "Celebrates Tibiao's pottery tradition."
+  },
+  {
+   "name": "Madja-as Festival",
+   "town": "Culasi",
+   "when": "Early March",
+   "about": "Celebrates Mt. Madja-as, with the search for the Diwata ng Madia-as."
+  },
+  {
+   "name": "Buruyloganay Festival",
+   "town": "Sibalom",
+   "when": "December",
+   "about": "Sibalom's town festival."
+  },
+  {
+   "name": "Panaet Tarambayaw",
+   "town": "Tobias Fornier",
+   "when": "Last week of February",
+   "about": "Histo-cultural festival rooted in a rite for rain and a good harvest."
+  },
+  {
+   "name": "Sumakwelan Festival",
+   "town": "Hamtic",
+   "when": "",
+   "about": "Honours Datu Sumakwel and the Malandog landing with street dances and re-enactments."
+  }
+ ],
+ "binirayan": {
+  "about": "Binirayan is Antique's provincial festival. The name comes from biray, the Kinaray-a word for sailboat, and means 'where they sailed to'; it recalls the legend of the ten Bornean datus who landed at Malandog, Hamtic. Its permanent theme is 'Retracing Roots, Celebrating Culture and Greatness'. Regular features are the re-enactment of the landing at Malandog, the Pasundayag exhibit booths of all 18 municipalities at the Evelio B. Javier Freedom Park, the Malay-Ati tribe competition and the search for Lin-ay kang Antique.",
+  "history": "Governor Evelio B. Javier conceived the festival and it was first held on 11-13 January 1974; he is called the Father of the Binirayan Festival. It moved to April in 1975, later to December, back to April from 1981, and was not held in 1980, 1984-1987 and 1995. A 2002 provincial board resolution fixed it in April, but since 2011 it has been celebrated every December. The 50th edition was held in December 2024 and the 51st in December 2025.",
+  "latest_edition": {
+   "year": 2026,
+   "dates": "Opened 1 December 2026 at the Evelio B. Javier Freedom Park, San Jose de Buenavista; main activities 13-23 December 2026 (shortened as an austerity measure); historical highlight on 15 December.",
+   "theme": "No 2026-specific theme was found in news reports. Organisers centred the edition on the Confederation of Madja-as; the festival's permanent theme is 'Retracing Roots, Celebrating Culture and Greatness'.",
+   "highlights": [
+    "Official opening on 1 December 2026 at the Evelio B. Javier Freedom Park with the switching-on of Christmas lights, fireworks and a food festival.",
+    "A new re-enactment tableau of the Confederation of Madja-as on 15 December, with a symbolic torch lighting by provincial officials.",
+    "'Liki', a new event showcasing folk dances that depict local culture and ways of living; Politiko reported Vice Governor Genevive Lim-Reyes attending 'Liki sa Binirayan 2026' (report dated 18 December 2026).",
+    "The first Bamboo Summit, showing baskets, furniture and other bamboo products made in the province.",
+    "Pasundayag exhibits of all 18 municipalities, and a search for the Datu and Lin-ay of Antique.",
+    "Malay-Ati tribes competition; organisers said the winner would join Iloilo's Dinagyang Festival as a non-competing tribe.",
+    "Budget of PHP 17 million plus PHP 5.4 million in subsidies for the 18 municipalities; 633 police and other personnel were deployed, with more than 6,000 visitors expected.",
+    "Lin-ay kang Antique 2026 was won by Hamtic's candidate, Junalyn L. Escalante, according to the pageant site Critical Beauty Philippines (20 December 2026)."
+   ],
+   "note": "Dates, budget and programme are from Philippine News Agency reports published before and at the start of the festival (14 September, 17 November and 2 December 2026). Results of the Malay-Ati competition had not been published in news outlets when this was researched on 23 December 2026, the festival's last scheduled day.",
+   "seen_in_visitor_videos": "Titles of visitor videos uploaded to YouTube during the festival show a 'Parada ng Lahi' parade on 19 December 2026, the Malay-Ati competition, a fluvial parade with fireworks and a Datu kang Antique 2026 contest. These confirm the events took place but are not news reports; no winners are given."
+  },
+  "previous_edition": {
+   "year": 2025,
+   "dates": "Lights and night market from 1 December 2025; formal opening 15 December at Malandog, Hamtic; Malay-Ati 'Battle of Festivals' 20 December; closing Karsadyahan 29 December 2025.",
+   "theme": "Live the Legacy: Antiqueño Spirit Shines in Binirayan Festival 2025",
+   "highlights": [
+    "51st edition, dedicated to festival founder Evelio B. Javier.",
+    "Panguyang offering ritual, re-enactment of the first Malay settlement, and a fluvial and torch parade at Malandog.",
+    "Film festival of Antiqueño-made films on 13-14 December.",
+    "Pasundayag trade fair with all 18 towns; reported sales of PHP 2.5 million as of 29 December."
+   ]
+  },
+  "sources": [
+   "https://www.pna.gov.ph/article/all-set-for-antiques-binirayan-festival-2026",
+   "https://pageone.ph/binirayan-fest-to-feature-tableau-on-confederation-of-madja-as/",
+   "https://pageone.ph/over-600-police-force-multipliers-to-secure-binirayan-festival-2026/",
+   "https://visayas.politiko.com.ph/2026/12/18/vice-gov-genevive-lim-reyes-celebrates-antiques-rich-cultural-heritage-at-binirayan-2026/social-snitch/",
+   "https://www.dailyguardian.com.ph/blog/51st-binirayan-festival-opens-honors-antiques-heritage",
+   "https://pageone.ph/binirayan-festival-to-showcase-antiques-culture-history/",
+   "https://society.com.ph/binirayan-fest-boosts-antiques-tourism-economy/",
+   "https://en.wikipedia.org/wiki/Binirayan_festival",
+   "http://www.criticalbeautyph.com/2026/12/lin-ay-kang-antique-2026.html",
+   "https://youtu.be/Ijs20SS90AI",
+   "https://youtu.be/OjZIQgfZ2ss"
+  ]
+ },
+ "lin_ay_kang_antique": {
+  "about": "Lin-ay kang Antique is the province-wide search for Antique's ambassadress of goodwill, held as part of the Binirayan Festival with candidates representing the municipalities ('lin-ay' is the local word for a young lady or muse). It began with the first Binirayan in 1974 as Miss Antique, was later called Miss Binirayan, and eventually took its Kinaray-a name. It was conceived to choose a model and goodwill ambassador for the province rather than a candidate for national pageants. Past titleholders are organised as Lin-ay Kang Antique, Inc., a non-stock, non-profit group.",
+  "latest_edition": {
+   "year": 2026,
+   "winner_and_town": "Junalyn L. Escalante, Lin-ay kang Hamtic",
+   "date": "Reported on 20 December 2026 during the Binirayan Festival in San Jose de Buenavista (exact coronation date and venue not stated in the report)",
+   "runners_up": [
+    "1st runner-up: Jenny Mae A. Lozada (San Jose de Buenavista)",
+    "2nd runner-up: Aliyaah Juzel May R. Letrodo (Sebaste)",
+    "3rd runner-up: Yesha Reese P. Abat (Belison)",
+    "4th runner-up: Shane Carla T. Blasé (Bugasong)"
+   ],
+   "source": "http://www.criticalbeautyph.com/2026/12/lin-ay-kang-antique-2026.html",
+   "source_note": "Single source: the pageant-results site Critical Beauty Philippines (post dated 20 December 2026, photo credited to Buenavista Cable TV Inc.). No news-outlet or official report had been indexed when this was researched on 23 December 2026, so confirm names and spellings with the provincial tourism office before publishing."
+  },
+  "previous_editions": [
+   {
+    "year": 2025,
+    "winner_and_town": "Brittney Angel Rubino, Lin-ay kang Caluya",
+    "date": "Late December 2025 (results posted 28 December 2025)",
+    "runners_up": [
+     "1st: Kristel Kate A. Palomata (Patnongon)",
+     "2nd: Rodeth Nicole Moscoso (San Jose de Buenavista)",
+     "3rd: Sheiney Jage Mationg (Pandan)",
+     "4th: Janna Ysabel M. Belarmino (Valderrama)"
+    ],
+    "source": "http://www.criticalbeautyph.com/2025/12/lin-ay-kang-antique-2025.html"
+   },
+   {
+    "year": 2024,
+    "winner_and_town": "Venisse Julianne Oaing, Valderrama - the 50th Lin-ay kang Antique and the first winner from Valderrama (her first name is spelled 'Venusse' in the same site's Threads post)",
+    "date": "Grand coronation held 18 December 2024",
+    "runners_up": [
+     "1st: Rica Jesamel Pisquera (Caluya)",
+     "2nd: April Grace Pactao-in (Bugasong)",
+     "3rd: Airene Joy Sabay (Hamtic)",
+     "4th: Micca Jane Matedios (Pandan)"
+    ],
+    "source": "http://www.criticalbeautyph.com/2024/12/lin-ay-kang-antique-2024.html"
+   }
+  ],
+  "issues": [],
+  "caution": "NO RELIABLE REPORT OF A LIN-AY KANG ANTIQUE CONTROVERSY WAS FOUND, so 'issues' is empty. On 23 December 2026 we searched the Philippine News Agency, Panay News, Daily Guardian, Politiko, Bombo Radyo, Google News, YouTube and the open web and found no report from a reputable outlet or official page of any dispute, protest, complaint or official statement about the pageant (2024, 2025 or 2026). What exists are two unverified leads, listed under 'unverified_leads': viewer videos pointing to a Top 5 announcement mix-up at the 2024 coronation, and one newsletter claim about AI-generated music at the 2025 coronation. Neither is confirmed by a news outlet or an official statement, so do not publish either as fact, do not name anyone in connection with them, and do not guess at causes. All three recent results (2024, 2025, 2026) come from one pageant-results site, Critical Beauty Philippines; the 2026 result was only three days old when researched and had not appeared in news outlets. Older commentary notes long-running feminist criticism of the pageant and a 2012 blog complaint about towns fielding 'imported' candidates; these are opinion pieces, not news. Official pages (antique.gov.ph and the Lin-ay Kang Antique Facebook pages) could not be opened from this environment, so anything that circulated only on Facebook is not covered. If the site owner has a specific incident in mind, get the original post or official statement first. Do not confuse this with the separate, verified December 2026 tourism controversy in 'other_recent_news'.",
+  "sources": [
+   "http://www.criticalbeautyph.com/2026/12/lin-ay-kang-antique-2026.html",
+   "http://www.criticalbeautyph.com/2025/12/lin-ay-kang-antique-2025.html",
+   "http://www.criticalbeautyph.com/2024/12/lin-ay-kang-antique-2024.html",
+   "https://www.threads.com/@criticalbeautyph/post/DDuqaamTY7Z",
+   "https://www.youtube.com/watch?v=mL_-sRG2-pg",
+   "https://www.facebook.com/lin.ay.kang.antique.inc/",
+   "https://www.facebook.com/LinAyKangAntiqueOfficial/",
+   "https://www.puertoparrot.com/articles/binirayan-festival",
+   "https://www.thenewstoday.info/festivals/binirayan/binirayan9.htm",
+   "https://pageone.ph/binirayan-fest-to-feature-tableau-on-confederation-of-madja-as/",
+   "https://www.philstar.com/lifestyle/fashion-and-beauty/2026/06/15/2535405/miss-philippines-earth-2026-delegates-face-judges-bare-face-competition"
+  ],
+  "notes": [
+   "The 2025 crown was reportedly named 'Balud kang Paglaum' and designed to tell the stories of the Maragtas and the ancient datus and dayangs of Antique (from the provincial government's Binirayan 2025 page, seen only as a search-result summary).",
+   "The 2025 festival programme reported by the Philippine News Agency also listed a 'Miss Binirayan and Datu of Antique' presentation and sashing at Malandog on 15 December 2025; the 2024 programme included a search for 'Datu kang Antique 2024'."
+  ],
+  "unverified_leads": [
+   {
+    "about": "2024 coronation night: Top 5 announcement mix-up",
+    "what_we_saw": "Two viewer-uploaded YouTube videos are titled 'Lin-ay Kang Antique 2024 TOP 5 MISTAKE' and 'Lin-ay kang antique 2024 ... Viral Video dahil sa maling Top 5' (viral video because of the wrong Top 5). The titles indicate that an error in announcing the Top 5 at the December 2024 coronation went viral.",
+    "what_we_could_not_confirm": "We could not view the videos, and found no news report, organiser explanation or provincial statement describing what happened, who was affected or how it was resolved.",
+    "links": [
+     "https://youtu.be/EUKZwg1O49Q",
+     "https://youtu.be/_Z9bqfkXnMA"
+    ]
+   },
+   {
+    "about": "2025 coronation night: AI-generated music",
+    "what_we_saw": "A single newsletter-style PDF (not a news outlet) says AI-generated music was used at the 27 December 2025 coronation night and that reactions were split between people excited by the technology and people who wanted tradition protected.",
+    "what_we_could_not_confirm": "No news outlet or official source repeats this.",
+    "links": [
+     "https://cdn.heyzine.com/files/uploaded/3ac1b8b1ab65da8ce8b7932c66936d1fe9ec4e4f.pdf"
+    ]
+   }
+  ]
+ },
+ "practical": {
+  "transport": [
+   "Ceres buses and UV Express vans link Iloilo City with San Jose de Buenavista (about 97 km, around 2 hours by van) and buses continue north along the single coastal highway to Culasi, Pandan and on to Aklan.",
+   "Within towns, tricycles are the usual transport; habal-habal (motorcycle taxis) reach upland barangays such as Aningalan.",
+   "Islands (Mararison, Nogas, Seco, Caluya) are reached by small outrigger boats that depend on the weather.",
+   "Antique's airport in San Jose de Buenavista has had little or no scheduled service since March 2026; plan to arrive by road from Iloilo, Kalibo or Caticlan."
+  ],
+  "money_and_signal": "Banks and ATMs are concentrated in San Jose de Buenavista and the larger towns; carry cash for island, river and upland trips, where card payment and mobile signal can be weak or absent.",
+  "etiquette": [
+   "Greet people with 'Mayad nga aga' or a cheerful 'Kruhay!'.",
+   "Ask before photographing weavers, farmers and Iraynon-Bukidnon communities, and buy direct from them when you can.",
+   "Dress modestly in churches and during fiestas and pilgrimages."
+  ],
+  "safety": [
+   "Sea crossings to Seco Island and Caluya are long and exposed; travel only in good weather with licensed boats and life jackets.",
+   "Mt. Madja-as and Mt. Nangtud are serious climbs that need registration and local guides.",
+   "Rivers rise quickly after heavy rain; follow guides' advice on kayaking and tubing.",
+   "June to November is typhoon season; check weather bulletins before travelling."
+  ]
+ },
+ "sources": {
+  "province": [
+   "https://en.wikipedia.org/wiki/Antique_(province)",
+   "https://www.pna.gov.ph/article/all-set-for-antiques-binirayan-festival-2026",
+   "https://www.gmanetwork.com/regionaltv/news/112808/antique-airport-seen-to-lose-flights-by-end-of-march-2026/story/",
+   "https://www.panaynews.net/legarda-raises-concern-over-lack-of-flights-at-newly-upgraded-antique-airport/",
+   "https://en.wikipedia.org/wiki/Mararison_Island",
+   "https://en.wikivoyage.org/wiki/San_Jose_de_Buenavista"
+  ],
+  "history": [
+   "https://en.wikipedia.org/wiki/Antique_(province)",
+   "https://en.wikipedia.org/wiki/San_Jose_de_Buenavista",
+   "https://en.wikipedia.org/wiki/Hamtic",
+   "https://en.wikipedia.org/wiki/Binirayan_festival",
+   "https://en.wikipedia.org/wiki/Sibalom",
+   "https://en.wikipedia.org/wiki/Leandro_Fullon",
+   "https://en.wikipedia.org/wiki/Battle_of_San_Jose_de_Buenavista",
+   "https://en.wikipedia.org/wiki/Evelio_Javier",
+   "https://en.wikipedia.org/wiki/Tobias_Fornier",
+   "https://mb.com.ph/2026/02/07/antique-marks-40th-death-anniversary-of-evelio-javier"
+  ],
+  "language": [
+   "https://en.wikipedia.org/wiki/Karay-a_language",
+   "https://en.wikivoyage.org/wiki/Kinaray-a_phrasebook",
+   "https://dungugkinaray-a.com/english.html",
+   "https://balaysugidanun.com/2010/11/29/kinaray-a-words-for-the-week-balay-sugidanun-balay-sugidanun/"
+  ],
+  "municipalities": [
+   "https://en.wikipedia.org/wiki/San_Jose_de_Buenavista",
+   "https://en.wikipedia.org/wiki/Hamtic",
+   "https://en.wikipedia.org/wiki/Tobias_Fornier",
+   "https://en.wikipedia.org/wiki/Anini-y",
+   "https://en.wikipedia.org/wiki/Sibalom",
+   "https://en.wikipedia.org/wiki/San_Remigio,_Antique",
+   "https://en.wikipedia.org/wiki/Belison",
+   "https://en.wikipedia.org/wiki/Patnongon",
+   "https://en.wikipedia.org/wiki/Bugasong",
+   "https://en.wikipedia.org/wiki/Valderrama,_Antique",
+   "https://en.wikipedia.org/wiki/Laua-an",
+   "https://en.wikipedia.org/wiki/Barbaza",
+   "https://en.wikipedia.org/wiki/Tibiao",
+   "https://en.wikipedia.org/wiki/Culasi",
+   "https://en.wikipedia.org/wiki/Sebaste,_Antique",
+   "https://en.wikipedia.org/wiki/Pandan,_Antique",
+   "https://en.wikipedia.org/wiki/Libertad,_Antique",
+   "https://en.wikipedia.org/wiki/Caluya",
+   "https://thenewstoday.info/2008/02/08/tibiao.the.town.that.came.from.tigbao.html",
+   "https://gcatholic.org/churches/asia-east/64518",
+   "https://theamazingsebaste.blogspot.com",
+   "https://www.dailyguardian.com.ph/blog/antiques-most-visible-landmark",
+   "https://gcatholic.org/churches/asia-east/64533",
+   "https://en.wikipedia.org/wiki/Nogas_Island",
+   "https://tobiasfornier.gov.ph/tourism/",
+   "https://sanjoseantique.gov.ph/tourism-2-plain/",
+   "https://en.wikivoyage.org/wiki/San_Jose_de_Buenavista",
+   "https://en.wikipedia.org/wiki/Saint_Joseph_Cathedral_(Antique)",
+   "https://sites.google.com/view/suamakwelanfestival/home",
+   "https://outoftownblog.com/ruins-of-old-san-pedro-church-in-san-jose-de-buenavista-antique/"
+  ],
+  "spots": [
+   "https://en.wikipedia.org/wiki/Culasi",
+   "https://en.wikipedia.org/wiki/Tibiao",
+   "https://en.wikipedia.org/wiki/Pandan,_Antique",
+   "https://en.wikipedia.org/wiki/Anini-y",
+   "https://en.wikipedia.org/wiki/Sibalom",
+   "https://en.wikipedia.org/wiki/San_Remigio,_Antique",
+   "https://www.sunstar.com.ph/more-articles/the-hills-and-sandbar-of-malalison-island",
+   "https://www.panaynews.net/mararison-rolling-mountains-vivid-seas",
+   "https://firingyourimagination.blogspot.com/2014/02/spa-review-kawa-hot-bath-tibiao-antique.html",
+   "https://en.wikipedia.org/wiki/Barbaza",
+   "https://en.wikipedia.org/wiki/Valderrama,_Antique",
+   "https://en.wikipedia.org/wiki/Bugasong",
+   "https://www.dailyguardian.com.ph/blog/antiques-most-visible-landmark",
+   "https://thephilippineherald.com/?p=262436"
+  ],
+  "festivals": [
+   "https://en.wikipedia.org/wiki/Binirayan_festival",
+   "https://www.dailyguardian.com.ph/blog/51st-binirayan-festival-opens-honors-antiques-heritage",
+   "https://pageone.ph/binirayan-festival-to-showcase-antiques-culture-history/",
+   "https://jontotheworld.com/best-festivals-antique/",
+   "https://www.pna.gov.ph/article/all-set-for-antiques-binirayan-festival-2026",
+   "https://alpha.pna.gov.ph/articles/1199447",
+   "https://en.wikipedia.org/wiki/Patnongon",
+   "https://en.wikipedia.org/wiki/Pandan,_Antique",
+   "https://en.wikipedia.org/wiki/Laua-an"
+  ],
+  "food_and_crafts": [
+   "https://benjielayug.com/2014/02/the-butong-butong-and-bandi-of-laua-an-antique.html",
+   "https://www.lakadpilipinas.com/2014/06/muscovado-bandi-butong-butong-antique.html",
+   "https://en.wikipedia.org/wiki/Bugasong",
+   "https://pageone.ph/binirayan-festival-to-showcase-antiques-culture-history/"
+  ]
+ },
+ "uncertain": [
+  "Lin-ay kang Antique 2026, 2025 and 2024 results (winners, runners-up, spellings) all rest on one pageant-results site, Critical Beauty Philippines; the 2026 winner (Junalyn L. Escalante, Hamtic) had no news-outlet or official confirmation as of 23 December 2026, and the coronation date and venue are not stated.",
+  "The 2024 'Top 5 mistake' and the 2025 'AI-generated music' items are unverified leads from viewer videos and one newsletter; nothing about them is confirmed.",
+  "Binirayan 2026 theme: no official 2026 theme was found; only the Confederation of Madja-as focus and the festival's permanent theme.",
+  "Binirayan 2026 programme details (dates, budget, new events) come from pre-festival Philippine News Agency reports; that the parade, Malay-Ati competition and fluvial parade took place is supported only by visitor video titles, and no competition results were found.",
+  "Town festival dates for Maninihon (Tibiao), Madja-as (Culasi), Banigan (Libertad), Tatusan (Caluya), Patuyaw (Sebaste) and Buruyloganay (Sibalom) come from travel blogs and differ between sources; confirm with each municipal tourism office. Urukay (Anini-y) and Panubason (Valderrama) are named on Wikipedia without dates.",
+  "Caluya ferry details (Libertad to Caluya, several hours) come from an old travel blog; current routes and times are unverified.",
+  "Evelio B. Javier Airport: flights were reported to end on 29 March 2026; whether any service has resumed since is unverified.",
+  "Iloilo to San Jose travel time (2 to 2.5 hours) and the Caticlan/Kalibo bus description are typical figures, not from an official timetable; the 97 km, 55 km and 35 km distances are from Wikipedia.",
+  "Founding date: Wikipedia's infobox gives 10 March 1917; 1790 (politico-military province) and 1802 (capital to San Jose) are from the article text.",
+  "Kruhay: commonly explained as Antique's equivalent of 'Mabuhay'; the claim that it began as a ritual invocation is one writer's view.",
+  "Mt. Baloy height (about 1,960 m) and Mt. Nangtud height (2,074 m; some sources say 2,073 m) are from Wikipedia town pages.",
+  "Tagline: 'Where the mountains meet the sea' is confirmed as a widely used nickname, but official provincial-government usage could not be checked because antique.gov.ph blocks automated access.",
+  "Nogas Island's size is given as about 24 hectares by Wikipedia and 64 hectares by Daily Guardian (2025); the file avoids stating a size.",
+  "River tubing on the Bugang River and the seasonal timing of muscovado milling are general travel knowledge, not source-checked here.",
+  "Best time to visit (drier months roughly December to May) is general climate knowledge, not taken from a PAGASA or DOT source.",
+  "Bugasong's founding year (1591) and Tibiao's (1 January 1818) are from Wikipedia sections flagged as needing citations.",
+  "The Politiko report on 'Liki sa Binirayan 2026' was seen only as a search-result summary (the page blocks automated access).",
+  "No festival could be confirmed for Belison; its festival field is intentionally blank. Hamtic's Sumakwelan Festival is confirmed by name only (no dates found).",
+  "Tobias Fornier's festival (Panaet Tarambayaw) and spots (Kalaparan Marine Sanctuary, Fatima Reef, Punta Hagdan caves, Coves Point resort) were seen only as search-result summaries of the municipal tourism page, which blocks automated access.",
+  "San Jose details from the municipal tourism page (Esplanade between Comon and San Pedro, Museo Antiqueño run by the Binirayan Foundation, Balay nga Bato dates) were likewise seen only as search-result summaries plus Wikivoyage; opening hours were not checked.",
+  "'Tag pira?' (how much) came from a single phrase list seen in a search summary.",
+  "The north/central/south/island 'district' labels are an editorial grouping for the website, not official districts (Antique is a single legislative district).",
+  "The Lin-ay kang Antique 2025 crown name ('Balud kang Paglaum') was seen only in a search-result summary of antique.gov.ph.",
+  "Practical advice on cash, ATMs and mobile signal is general travel guidance, not source-checked.",
+  "That Malumpati lies on the upper Bugang River and that the river reaches Pandan Bay is general knowledge; Wikipedia's Pandan page lists the two attractions separately.",
+  "Aningalan as the 'base' for San Remigio's caves and falls is general travel knowledge; Wikipedia only names the sites.",
+  "The law creating Evelio B. Javier Day is cited by Wikipedia as Republic Act No. 7061 of 3 June 1992; the number was not double-checked, so the file gives only the year."
+ ],
+ "_meta": {
+  "researched_on": "2026-12-23",
+  "note": "Population and barangay counts: PSA 2020 census as tabulated on Wikipedia. Empty strings mean 'not verified - leave out', not 'none'.",
+  "districts": "north/central/south/island is an editorial grouping, not an official division.",
+  "coordinates": "Town coordinates are the Wikipedia infobox coordinates converted to decimal degrees.",
+  "blocked_sources": "antique.gov.ph, sanjoseantique.gov.ph, tobiasfornier.gov.ph, pia.gov.ph, Politiko, Rappler and Manila Bulletin blocked automated access; facts attributed to them come from search-result summaries or syndicated copies."
+ },
+ "other_recent_news": [
+  {
+   "date": "December 2026",
+   "what_happened": "A Department of Tourism 'Tourism Philippines' social-media video that paired destinations with OPM songs matched Antique with SB19's 'Mana', which many Antiqueños read as linking the province to the manananggal of folklore. After a backlash the video was deleted. On 7 December 2026 the Antique provincial board passed a resolution, sponsored by Board Member Joseph Eugene Ducado Alojipan, expressing grave concern and asking for an investigation, withdrawal or correction of the material and a public apology.",
+   "who_said_what": "Provincial tourism head Tino Dalumpines told Bombo Radyo Iloilo the DOT had not consulted his office before releasing the video and that proper communication could have avoided the backlash; he asked the public to refrain from negative comments while the two sides talk. As of reports dated 8 December 2026 the DOT was coordinating with the province but had not issued a formal public apology.",
+   "status": "ongoing",
+   "relation": "A tourism-promotion controversy, NOT about the Lin-ay kang Antique pageant or the Binirayan Festival.",
+   "sources": [
+    "https://iloilo.bomboradyo.com/department-of-tourism-kag-antique-nagapakig-angot-na-kasunod-sang-kontrobersyal-nga-promotional-material-nga-ginaangot-ang-probisya-sa-manananggal/",
+    "https://astig.ph/antique-board-dot-apology-manananggal-tourism-video-2026/"
+   ]
+  }
+ ]
+}

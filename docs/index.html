@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Antique: where the mountains meet the sea</title>
+<meta name="claude:search" content="Concept tourism site for the province of Antique on Panay Island, Philippines. An interactive map of all 18 towns with their stories and sights, a route planner, history timeline, Kinaray-a phrase cards, festivals, a travel guide and a blog. Travel guide and destination site with a living mountains-and-sea landscape that changes from sunrise to night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Antique, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="13" r="5" fill="#f0a63c"/><path d="M4 33 18 13l8 11 6-7 12 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 41q5-4.5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Antique</a>
+  <nav aria-label="Sections"><a href="#explore">Map</a><a href="#spots">See and do</a><a href="#routes">Routes</a><a href="#story">History</a><a href="#language">Language</a><a href="#guide">Guide</a><a href="#blog">Blog</a></nav>
+  <a class="btn small" href="#explore">Plan a trip</a>
+</header>
+
+<section class="hero" id="home">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker">Panay Island, Philippines</p>
+    <h1>Antique</h1>
+    <p class="tag">Where the mountains meet the sea</p>
+    <div class="hero-cta"><a class="btn" href="#explore">Explore the map</a><a class="btn ghost" href="#routes">Plan a route</a></div>
+  </div>
+  <div class="tod" role="group" aria-label="Time of day" id="tod"></div>
+</section>
+
+<main>
+  <section class="intro wrap">
+    <p class="lead" id="overview"></p>
+    <p class="sub" id="overviewMore"></p>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <section id="explore" class="explore">
+    <div class="wrap head"><h2>Eighteen towns, one long coast</h2><p class="sub">Choose a town on the map to read its story, or filter by what you love.</p>
+      <div class="chips" id="filters" role="group" aria-label="Show towns with"></div></div>
+    <div class="mapgrid wrap">
+      <div class="mapbox"><svg id="map" role="group" aria-label="Map of the towns of Antique"></svg>
+        <p class="maphint" id="maphint">North is up. The sea is to the west.</p></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="spots" class="wrap">
+    <div class="head"><h2>See and do</h2><div class="chips" id="spotFilters" role="group" aria-label="Kind of place"></div></div>
+    <div class="spotgrid" id="spotGrid"></div>
+  </section>
+
+  <section id="routes" class="routes">
+    <div class="wrap">
+      <div class="head"><h2>Routes worth the drive</h2><p class="sub">Pick a ready-made route, or build your own from the map. Everything you add lands in your trip.</p></div>
+      <div class="routegrid">
+        <div class="routelist" id="routeList"></div>
+        <aside class="trip" id="trip" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="capital" class="wrap capital">
+    <div><h2>A walk around the capital</h2><p class="sub" id="capAbout"></p></div>
+    <ol class="walk" id="walk"></ol>
+  </section>
+
+  <section id="story" class="story">
+    <div class="wrap"><h2>How Antique came to be</h2><p class="sub">From legend to province. Drag sideways or use the arrow keys.</p></div>
+    <div class="rail" id="timeline" tabindex="0" aria-label="History timeline"></div>
+  </section>
+
+  <section id="language" class="wrap language">
+    <div class="head"><div><h2>Say it in Kinaray-a</h2><p class="sub" id="langAbout"></p></div></div>
+    <div class="cards" id="phrases"></div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </section>
+
+  <section id="taste" class="wrap taste">
+    <h2>Made here</h2>
+    <ul class="made" id="made"></ul>
+  </section>
+
+  <section id="festivals" class="fest">
+    <div class="wrap"><h2>A year of festivals</h2><p class="sub">Choose a month to see what is on.</p>
+      <div class="months" id="months" role="group" aria-label="Month"></div>
+      <div class="festlist" id="festList" aria-live="polite"></div></div>
+  </section>
+
+  <section id="guide" class="wrap guide">
+    <h2>Before you go</h2>
+    <div id="guideList"></div>
+  </section>
+
+  <section id="blog" class="wrap blog">
+    <div class="head"><h2>From the journal</h2></div>
+    <div class="posts" id="posts"></div>
+  </section>
+</main>
+
+<dialog id="reader" aria-label="Article"><article><button class="close" id="readerClose">Close</button><div id="readerBody"></div></article></dialog>
+
+<footer>
+  <div class="wrap">
+    <p class="brand big"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="13" r="5" fill="#f0a63c"/><path d="M4 33 18 13l8 11 6-7 12 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 41q5-4.5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Antique</p>
+    <p class="tag">Where the mountains meet the sea</p>
+    <details class="sources"><summary>Sources and credits</summary><div id="sources"></div></details>
+    <p class="fine">This is a concept site by Lunatik Marketing and not the official tourism website of the Province of Antique. Facts come from the public sources listed above and were checked when the site was made. Confirm schedules, fees and road conditions before you travel. Town boundaries: PSA and NAMRIA via philippines-json-maps (MIT). The opening landscape is drawn by code and is not a photograph.</p>
+  </div>
+</footer>
+
+<script src="map-data.js"></script>
+<script src="content.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="hero.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
