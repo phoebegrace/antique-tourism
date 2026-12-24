@@ -48,7 +48,16 @@
       <div class="mapbox wv w-indigo"><div class="mapin">
         <div class="maphead"><p id="mapTitle"></p><button class="btn small" id="mapBack" type="button" hidden>Whole province</button></div>
         <div class="mapstage"><svg id="map" role="group" aria-label="Map of the towns of Antique"></svg><div class="maptip" id="mapTip" hidden></div><button class="btn small" id="mapCloser" type="button" hidden>Zoom closer</button></div>
-        <div class="maphint" id="maphint" aria-live="polite"></div></div></div>
+        <div class="maphint" id="maphint" aria-live="polite"></div>
+        <div class="beenbar">
+          <button class="tally" id="tally" type="button" aria-haspopup="dialog"><svg class="pin-i" viewBox="-10 -26 20 28" aria-hidden="true"><path d="M0 0C-2.6-6.5-8-10.4-8-16a8 8 0 1 1 16 0C8-10.4 2.6-6.5 0 0z"/><circle class="dot" cy="-16" r="3"/></svg><span><b>Places I have been</b><span id="tallyText"></span></span><svg class="go" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button>
+          <ul class="mapkey" aria-label="Map key">
+            <li><svg viewBox="-10 -26 20 28" aria-hidden="true"><g class="pin"><path d="M0 0C-2.6-6.5-8-10.4-8-16a8 8 0 1 1 16 0C8-10.4 2.6-6.5 0 0z"/><circle cy="-16" r="3.2"/></g></svg>Been here</li>
+            <li><svg viewBox="-10 -26 20 28" aria-hidden="true"><g class="pin part"><path d="M0 0C-2.6-6.5-8-10.4-8-16a8 8 0 1 1 16 0C8-10.4 2.6-6.5 0 0z"/><circle cy="-16" r="3.2"/></g></svg>Been to part</li>
+            <li><svg viewBox="-10 -26 20 28" aria-hidden="true"><g class="pin sight"><path d="M0 0C-2.6-6.5-8-10.4-8-16a8 8 0 1 1 16 0C8-10.4 2.6-6.5 0 0z"/><circle cy="-16" r="3.2"/></g></svg>Sight seen</li>
+            <li><i class="k-stop" aria-hidden="true"></i>On my trip</li>
+          </ul>
+        </div></div></div>
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
   </section>
@@ -130,6 +139,10 @@
 </main>
 
 <dialog id="reader" aria-label="Article"><div class="bar wv-a"><span class="swatch wv" aria-hidden="true"></span><button class="close" id="readerClose">Close</button></div><article><div id="readerBody"></div></article></dialog>
+
+<dialog id="beenBox" aria-labelledby="beenTitle"><div class="bar wv-a"><span class="swatch wv" aria-hidden="true"></span><button class="close" id="beenClose">Close</button></div>
+  <div class="beenin"><h2 id="beenTitle" tabindex="-1">Places I have been</h2><p class="sum" id="beenSum"></p><p class="vh" id="beenSay" role="status"></p><div id="beenList"></div></div></dialog>
+<p class="vh" id="say" role="status"></p>
 
 <footer>
   <div class="band wv w-red fringed" aria-hidden="true"></div>

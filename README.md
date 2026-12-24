@@ -10,6 +10,10 @@ A concept tourism site for the province of Antique, Philippines, by Lunatik Mark
 - `build/make_barangays.py` turns those files and the barangay boundaries in `build/barangays/` (PSA and NAMRIA via philippines-json-maps, MIT) into one small file per town, `docs/brgy/<town>.js`, loaded only when that town is opened on the map. It prints every barangay whose name is spelled differently in the two sources and fails to hide none: all 590 pair up. `build/projection.py` is the one projection both map scripts share.
 - `build/harvest_photos.py` collects candidate photographs from Wikipedia articles about Antique and makes contact sheets to look through. `build/photo_choices.json` lists the ones chosen and where each is used. `build/make_photos.py` reads each one's author and licence, resizes it into `docs/img/`, and writes `docs/photos.js` and `docs/img/CREDITS.md`.
 
+## Places I have been
+
+Every town (in its panel), every See and do place (on its card) and every barangay (in its list row and under the zoomed map) has an "I have been here" toggle. Each marked place gets a cobalt pin on the map, drawn in `docs/app.js`: towns and sights on the province view, barangays on the zoomed town view, and a town with marked barangays shows a dark pin for "been to part". The research has no surveyed position for the sights, so a sight's pin stands beside its town's pin and the list says so. The tally under the map opens the list, where each place can be shown on the map or removed, and "Clear all" asks inside the page. Marks are saved in `localStorage` under `antique-been`, apart from the trip (`antique-trip`), and last for the visit when storage is closed.
+
 ## Weaving
 
 The bands, frames and card edges are patadyong checks drawn in CSS (`docs/style.css`, under "patadyong check"): one set of hard-edged stripes laid twice, upright and across. The patadyong is Antique's own tube skirt, worn like a malong. The weaving section uses only facts from `research/antique.json`.

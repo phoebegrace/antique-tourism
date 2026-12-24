@@ -105,7 +105,7 @@ img{display:block;max-width:100%}
 .maphead .btn{flex:none}
 .mapstage{position:relative}
 .maptip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 12px));padding:.3rem .7rem;border-radius:6px;background:var(--white);color:var(--ink);font:700 .88rem/1.25 Figtree,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px #0008}
-#map{width:100%;height:auto;max-height:calc(100vh - 250px);display:block}
+#map{width:100%;height:auto;max-height:calc(100vh - 310px);display:block}
 .ctx{fill:#ffffff0d;stroke:#ffffff14}
 .town path{fill:#8fb39a;stroke:#0b1a15;stroke-width:1.3;vector-effect:non-scaling-stroke;transition:fill .2s,opacity .25s;cursor:pointer}
 .town.d-north path{fill:#a9c6a4}.town.d-south path{fill:#6f9a80}.town.d-island path{fill:#c5d8b4}
@@ -119,8 +119,8 @@ img{display:block;max-width:100%}
 .leader{stroke:#ffffff59;stroke-width:1;fill:none;pointer-events:none}
 .high{display:none}
 /* zoomed into one town: its neighbours step back and the town is redrawn as its barangays */
-#map .lab,#map .leader,#map .peak,#map .peakt,#map .seat,#scale,#routeLine,#stops{transition:opacity .3s}
-#map.zoomed .lab,#map.zoomed .leader,#map.zoomed .peak,#map.zoomed .peakt,#map.zoomed .seat,#map.zoomed #scale,#map.zoomed #routeLine,#map.zoomed #stops{opacity:0}
+#map .lab,#map .leader,#map .peak,#map .peakt,#map .seat,#scale,#routeLine,#stops,#pins{transition:opacity .3s}
+#map.zoomed .lab,#map.zoomed .leader,#map.zoomed .peak,#map.zoomed .peakt,#map.zoomed .seat,#map.zoomed #scale,#map.zoomed #routeLine,#map.zoomed #stops,#map.zoomed #pins{opacity:0}#map.zoomed #pins{pointer-events:none}
 #map.zoomed .town:not(.on) path{fill:#3f5f51}#map.zoomed .town:not(.on):hover path,#map.zoomed .town:not(.on):focus-visible path{fill:#7fa08c}
 #map.zoomed .town.on path{fill:#f0a63c40;stroke:#f0a63c;stroke-width:1.2}
 #map.zoomed.cut .town.on path{fill:#5d8270;stroke:none;pointer-events:none}
@@ -187,7 +187,7 @@ img{display:block;max-width:100%}
 .trip .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
 .trip input{width:100%;margin-top:.5rem;scroll-margin:1.3rem;padding:.6rem .8rem;border-radius:8px;border:0;background:var(--tintD);color:inherit;font:inherit}
 @media(min-width:861px) and (max-height:760px){
-  .mapin{padding:.45rem .8rem}.maphead{min-height:40px;margin-bottom:.15rem}.maphint{min-height:2.6rem;margin-top:.3rem}#map{max-height:calc(100vh - 222px)}
+  .mapin{padding:.45rem .8rem}.maphead{min-height:40px;margin-bottom:.15rem}.maphint{min-height:2.6rem;margin-top:.3rem}#map{max-height:calc(100vh - 278px)}.beenbar{margin-top:.3rem}
   .clothframe .ph{max-height:calc(100vh - 150px)}
   .trip{top:84px;max-height:calc(100vh - 96px);padding:1.3rem 1.5rem}.trip::before{margin:-1.3rem -1.5rem 1rem;top:-1.3rem}.trip h3{font-size:1.7rem}
   .trip ol{margin-top:.6rem;gap:.2rem;min-height:min(var(--n,1)*3.1rem,7.4rem)}.trip li{padding:.1rem .2rem .1rem .8rem}
@@ -330,7 +330,7 @@ footer .tag{color:#c9d3cc}
 .bhead input::placeholder{color:#586760}
 .bhead button{min-height:44px;padding:.3rem 1rem;border:0;border-radius:99px;background:var(--tint);color:inherit;font:700 .9rem Figtree,sans-serif;cursor:pointer}.bhead button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .panel ul.blist{display:grid;gap:.3rem;list-style:none;padding:0}
-.blist li{border-radius:8px;background:var(--sand);overflow:hidden;position:relative}
+.blist li{border-radius:8px;background:var(--sand);overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.blist .bh{grid-column:1/-1}
 .blist button{display:flex;align-items:center;gap:.6rem;width:100%;min-height:46px;padding:.4rem .9rem;border:0;background:none;color:inherit;font:600 .98rem Figtree,sans-serif;text-align:left;cursor:pointer}
 .blist button:hover{background:#16231d12}
 .blist .pop{margin-left:auto;font-weight:500;font-size:.88rem;color:var(--mute);white-space:nowrap}
@@ -366,6 +366,58 @@ footer .tag{color:#c9d3cc}
 }
 @media(max-width:359px){.top{padding-inline:.8rem;gap:.35rem}.top .brand{font-size:1.35rem}.top .btn.small,.menu-btn{padding-inline:.75rem;min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ---------- places I have been ----------
+   A pin in cobalt, with a white edge: it reads on the dark sea and on the green towns, and is neither the amber of the trip nor the red of the story dots. */
+:root{--been:#2c44c9}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pin path{fill:var(--been);stroke:#fff;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}.pin circle{fill:#fff}
+.pin.sight path{fill:#fff;stroke:var(--been);stroke-width:1.2}.pin.sight circle{fill:var(--been)}
+.pin.part path{fill:#0b1a15;stroke:#fff;stroke-width:2}.pin.part circle{fill:#9fb0ff}
+.pin.hot path{stroke:var(--sun);stroke-width:3.4}
+#pins .pin,#bpins .pin{cursor:pointer;filter:drop-shadow(0 2px 2px #0007)}
+.pin-i{width:15px;height:21px;flex:none;overflow:visible}
+.pin-i path:first-child{fill:none;stroke:currentColor;stroke-width:2.2}.pin-i .dot{fill:currentColor}
+.pin-i .ck{display:none;fill:none;stroke:var(--been);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.been,.spot .been{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem 1.1rem .3rem .9rem;border:0;border-radius:99px;background:var(--tint);color:inherit;font:700 .95rem Figtree,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s}
+.been:hover,.spot .been:hover{background:#16231d26}
+.been[aria-pressed=true],.spot .been[aria-pressed=true],.blist li .been[aria-pressed=true]{background:var(--been);color:#fff}
+.been[aria-pressed=true]:hover,.spot .been[aria-pressed=true]:hover{background:#3a53dc}
+.been[aria-pressed=true] .pin-i path:first-child{fill:#fff;stroke:#fff}.been[aria-pressed=true] .dot{display:none}.been[aria-pressed=true] .ck{display:block}
+.panel .row .been{min-height:50px;font-size:1rem;padding-inline:1.1rem 1.4rem}
+.maphint .been:not([aria-pressed=true]){background:var(--tintD);color:#fff}.maphint .been:not([aria-pressed=true]):hover{background:#ffffff38}
+.maphint .been.tight{width:44px;padding:0;justify-content:center}.maphint .been.tight span{display:none}
+.blist li .been.ico{width:46px;min-height:46px;padding:0;justify-content:center;border-radius:8px;color:#3d4c45}.been.ico span{display:none}
+.blist li .been.ico[aria-pressed=true]{color:#fff}
+.townlist .pin-i{display:none}.townlist .was{display:inline-flex;align-items:center;gap:.4rem}.townlist .was .pin-i{display:block;width:11px;height:15px;color:var(--been)}.townlist .was .pin-i path:first-child{fill:var(--been);stroke:var(--been)}.townlist .was .pin-i .dot{fill:#fff}
+.townlist .was:hover .pin-i{color:#fff}
+.beenbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-top:.5rem}
+.tally{flex:0 1 auto;display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.35rem .9rem;border:0;border-radius:10px;background:var(--tintD);color:#fff;font:500 .84rem/1.25 Figtree,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s}
+.tally:hover{background:#ffffff38}
+.tally b{display:block;font:500 1.02rem/1.2 Outfit,sans-serif}.tally>span{flex:1}.tally #tallyText{color:#d5ddd7}
+.tally .pin-i{width:17px;height:24px}.tally .pin-i path:first-child{fill:var(--been);stroke:#fff;stroke-width:1.8}.tally .pin-i .dot{fill:#fff}
+.tally .go{flex:none;width:8px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.mapkey{flex:none;list-style:none;padding:0;display:grid;grid-template-columns:auto auto;gap:.2rem 1rem;font-size:.8rem;line-height:1.3;color:#c9d3cc}
+.mapkey li{display:flex;align-items:center;gap:.4rem;white-space:nowrap}.mapkey svg{flex:none;width:12px;height:17px;overflow:visible}
+.mapkey .k-stop{flex:none;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px #fff}
+#beenBox{width:min(100vw,560px)}
+.beenin{padding:.6rem clamp(1.1rem,4vw,2.2rem) 3rem}
+.beenin h2{font-size:clamp(2rem,4vw,2.6rem);max-width:none;outline:none}
+.beenin .sum{font:500 1.2rem/1.35 Outfit,sans-serif;margin-top:.5rem;color:#2f5a48}
+.beenin h3{font:800 .9rem Figtree,sans-serif;letter-spacing:0;margin:1.6rem 0 .6rem;color:#2f5a48}
+.beenin .fine2{font-size:.86rem;color:var(--mute);margin:.6rem 0}
+.beenin>div>p{margin-top:1rem}
+.vlist{list-style:none;padding:0;display:grid;gap:.35rem}
+.vlist li{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.35rem;padding:.35rem .35rem .35rem .95rem;border-radius:8px;background:var(--sand)}
+.vlist li>span{flex:1 1 6rem;font-weight:700;line-height:1.25}.vlist small{display:block;font-size:.86rem;font-weight:500;color:var(--mute)}
+.vlist button{min-height:44px;padding:.3rem .95rem;border:0;border-radius:99px;background:var(--tint);color:inherit;font:700 .9rem Figtree,sans-serif;white-space:nowrap;cursor:pointer}.vlist button:hover{background:#16231d26}
+.vlist [data-go]{background:var(--ink);color:var(--paper)}.vlist [data-go]:hover{background:#2f5a48}
+.vlist [data-un]{width:44px;padding:0;font-size:1.15rem;line-height:1}
+.beenin .clear{margin-top:1.8rem}.beenin .clear p{font-weight:700;margin:0 0 .8rem}.beenin .clear .row{display:flex;flex-wrap:wrap;gap:.6rem}
+@media(max-width:860px){
+  .beenbar{flex-direction:column;align-items:stretch;gap:.6rem}.mapkey{justify-content:center;gap:.25rem 1.4rem;font-size:.84rem}
+  .maphint .been.tight{width:auto;padding:.3rem 1.1rem .3rem .9rem}.maphint .been.tight span{display:inline}
+}
 
 /* the closer zoom sits on the corner of the map, so the line under the map never wraps for it */
 #mapCloser{position:absolute;right:8px;bottom:8px;z-index:2;box-shadow:0 6px 18px #0008}
