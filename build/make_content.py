@@ -81,7 +81,9 @@ weaving = {'town': 'Bugasong', 'barangay': 'Bagtason', 'lead': bug['known_for'] 
            'story': next(x for x in re.split(r'(?<=[.])\s+', bug['story']) if 'Bagtason' in x),
            'points': [['The cloth', wcraft['what']], ['At the looms', loomspot['what']], ['When you visit', wspot['what'].split('. ', 1)[1] + ' ' + wspot['tip']],
                       ['Good manners', next(x for x in d['practical']['etiquette'] if 'weavers' in x)]],
-           'route': wroute['name'], 'route_i': d['routes'].index(wroute)}
+           'route': wroute['name'], 'route_i': d['routes'].index(wroute),
+           # not from the research: two plain sentences that only say how the two garments relate, and claim nothing else
+           'malong': 'The malong is the tube garment of Mindanao. The patadyong is Antique’s own tube skirt, worn like a malong.'}
 out.update({'posts': posts, 'road': road, 'road_estimated': estimated, 'side': side, 'weaving': weaving, 'researched_on': d['_meta']['researched_on']})
 open(os.path.join(here, '../docs/content.js'), 'w').write('// made by build/make_content.py from research/antique.json\nwindow.CONTENT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('content.js', os.path.getsize(os.path.join(here, '../docs/content.js')), 'bytes;', len(posts), 'posts;', len(d['municipalities']), 'towns')

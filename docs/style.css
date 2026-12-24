@@ -340,6 +340,7 @@ footer .tag{color:#c9d3cc}
 .blist .bh{padding:.1rem .9rem 1rem 1.4rem;font-size:.95rem}.blist .bh p+p{margin-top:.5rem}.blist .bh .src{font-size:.84rem;color:var(--mute)}
 #bempty{padding:.8rem 1rem;color:var(--mute)}
 .phone{display:none}
+@media(max-width:860px),(hover:none){.maphint .keys{display:none}}
 
 @media(max-width:860px){
   /* the section links fold into a panel under the bar, opened by the Menu button */

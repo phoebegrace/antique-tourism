@@ -108,26 +108,39 @@ function panel() {
 /* ---------- zooming into a town, and its barangays ---------- */
 // each town's leaders, barangay outlines and barangay histories live in their own small file, brgy/<town>.js, fetched the first time the town is opened
 const VB0 = [VX, 0, VW, MAP.h], mapTitle = $('#mapTitle'), mapBack = $('#mapBack'), hint = $('#maphint'), tip = $('#mapTip'), bLayer = $('#brgys'), bSel = $('#bsel');
-window.BRGY = window.BRGY || {}; const loading = {}; let vb = [...VB0], vbTween = null, failed = false, bq = '', bOnly = false;
+window.BRGY = window.BRGY || {}; const loading = {}; let vb = [...VB0], vbTween = null, failed = false, bq = '', bOnly = false, closer = false, byKey = false, lastTo = '';
 function townData(i) { return i >= 0 ? window.BRGY[towns[i].id] : null; }
 function loadTown(i) { const id = towns[i].id; if (window.BRGY[id]) return Promise.resolve();
   return loading[id] = loading[id] || new Promise((ok, no) => { const el = document.createElement('script'); el.src = `brgy/${id}.js`; el.onload = () => window.BRGY[id] ? ok() : no(); el.onerror = () => { delete loading[id]; el.remove(); no(); }; document.head.append(el); }); }
 const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => +n.toFixed(2)).join(' ')); };
-// the frame keeps the map's own proportions, so the box around it never changes size
-function frameOf(bb) { const A = VW / MAP.h, W = Math.max((bb[2] - bb[0]) * 1.16, (bb[3] - bb[1]) * 1.16 * A, 50), H = W / A; return [(bb[0] + bb[2]) / 2 - W / 2, (bb[1] + bb[3]) / 2 - H / 2, W, H]; }
-const target = () => state.town < 0 ? VB0 : frameOf(townData(state.town)?.bb || towns[state.town].bb);
-function zoom() { const to = target(); svg.classList.toggle('zoomed', state.town >= 0); hideTip(); vbTween?.kill();
+// the frame takes the proportions of the box the map is drawn in (in a short window that box is wider than the province is), so a town fills it
+function stageA() { const w = svg.getBoundingClientRect().width || 500, mh = parseFloat(getComputedStyle(svg).maxHeight); return w / Math.min(w * MAP.h / VW, mh > 0 ? mh : 1e9); }
+function frameOf(bb, pad = 1.16, least = 50) { const A = stageA(), W = Math.max((bb[2] - bb[0]) * pad, (bb[3] - bb[1]) * pad * A, least), H = W / A; return [(bb[0] + bb[2]) / 2 - W / 2, (bb[1] + bb[3]) / 2 - H / 2, W, H]; }
+const townFrame = () => frameOf(townData(state.town)?.bb || towns[state.town].bb);
+// "closer" is a second step for towns with many small barangays: the view moves in on the chosen barangay and those around it
+function target() { if (state.town < 0) return VB0; const tf = townFrame(), el = closer && bEl(state.brgy); if (!el) return tf;
+  const b = el.getBBox(); return frameOf([b.x, b.y, b.x + b.width, b.y + b.height], 3.4, tf[2] / 3.2); }
+// a barangay counts as small when it is drawn under 30px across in the town view
+function isSmall(k) { const el = bEl(k); if (!el) return false; const b = el.getBBox(), px = (svg.getBoundingClientRect().width || 500) / townFrame()[2]; return Math.min(b.width, b.height) * px < 30; }
+function zoom() { const to = target(); svg.classList.toggle('zoomed', state.town >= 0); hideTip(); vbTween?.kill(); lastTo = to.join();
+  // only the open town stays in the Tab order while zoomed in, so the next Tab reaches its barangays
+  groups.forEach((g, i) => g.setAttribute('tabindex', state.town < 0 || i === state.town ? 0 : -1));
+  const r = 3.6 * to[2] / (svg.getBoundingClientRect().width || 500); $('#bdots').querySelectorAll('circle').forEach(c => c.setAttribute('r', r.toFixed(2)));
   const done = () => { setVB(to); layLabels(); };
   if (calm || !window.gsap) return done();          // with reduced motion the map simply shows the new view
   const from = [...vb], o = { t: 0 }; vbTween = gsap.to(o, { t: 1, duration: .95, ease: 'power3.inOut', onUpdate: () => setVB(from.map((a, k) => a + (to[k] - a) * o.t)), onComplete: done }); }
 const bEl = k => bLayer.querySelector(`[data-b="${k}"]`);
+// zoomed in, the view is fitted again when the window (and so the map's box) changes shape
+if (window.ResizeObserver) new ResizeObserver(() => { if (state.town < 0 || vbTween?.isActive()) return; const to = target(); if (to.join() !== lastTo) { lastTo = to.join(); setVB(to); const r = 3.6 * to[2] / (svg.getBoundingClientRect().width || 500); $('#bdots').querySelectorAll('circle').forEach(c => c.setAttribute('r', r.toFixed(2))); hideTip(); } }).observe(svg);
 function drawBrgys() { const T = townData(state.town); svg.classList.toggle('cut', !!T); bSel.setAttribute('d', '');
   if (!T) { bLayer.innerHTML = $('#bdots').innerHTML = ''; return; }
   bLayer.setAttribute('aria-label', `Barangays of ${towns[state.town].name}. Arrow keys move between them.`);
   bLayer.innerHTML = T.list.map((b, k) => b.d ? `<path class="brgy s${k % 4}" data-b="${k}" d="${b.d}" role="button" tabindex="-1" aria-label="${esc(b.n)}${b.h ? ', has a recorded story' : ''}"/>` : '').join('');
   // a red dot marks each barangay with a recorded story; it is sized for the zoomed view
   const r = 3.6 * target()[2] / (svg.getBoundingClientRect().width || 500);
-  $('#bdots').innerHTML = T.list.map(b => b.d && b.h ? `<circle class="bdot" cx="${b.x}" cy="${b.y}" r="${r.toFixed(2)}"/>` : '').join(''); roving(); }
+  $('#bdots').innerHTML = T.list.map(b => b.d && b.h ? `<circle class="bdot" cx="${b.x}" cy="${b.y}" r="${r.toFixed(2)}"/>` : '').join(''); roving();
+  // a town opened from the keyboard hands focus straight to its barangays
+  if (byKey && groups[state.town] === document.activeElement) focusOn(bLayer.querySelector('[tabindex="0"]')); byKey = false; }
 // one barangay is in the Tab order at a time; the arrow keys move between them
 function roving() { const all = [...bLayer.children]; all.forEach(p => p.setAttribute('tabindex', -1)); (bEl(state.brgy) || all[0])?.setAttribute('tabindex', 0); }
 function tipAt(el, text) { const m = svg.getScreenCTM(); if (!el || !m) return; const box = tip.parentNode.getBoundingClientRect(), bb = el.getBBox();
@@ -139,9 +152,10 @@ function pickBrgy(k, from) { const T = townData(state.town); if (!T) return;
   state.brgy = state.brgy === k && from === 'list' ? -1 : k;                     // pressing an open row in the list closes it again
   const b = T.list[state.brgy]; bSel.setAttribute('d', b?.d || ''); roving();
   if (b && bq && !b.n.toLowerCase().includes(bq.trim().toLowerCase())) { bq = ''; if ($('#bq')) $('#bq').value = ''; }
+  if (!b) closer = false; if (target().join() !== lastTo) zoom();
   bList(); hintText();
   if (from === 'list') focusOn($(`#blist [data-b="${k}"]`));
-  else if (b && innerWidth >= 861) $('#blist li.on')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
+  else if (b && from !== 'quiet' && innerWidth >= 861) $('#blist li.on')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
 bLayer.addEventListener('click', e => { const p = e.target.closest('[data-b]'); if (p) pickBrgy(+p.dataset.b, 'map'); });
 bLayer.addEventListener('pointerover', e => { const p = e.target.closest('[data-b]'); if (p && e.pointerType === 'mouse') showTip(+p.dataset.b); });
 bLayer.addEventListener('pointerout', hideTip);
@@ -154,10 +168,11 @@ function hintText() { const T = townData(state.town);
   if (state.town < 0) { mapBack.hidden = true; mapTitle.innerHTML = `Antique<span>${towns.length} towns. North is up, the sea is to the west.</span>`; hint.innerHTML = '<span>Choose a town to zoom in and see its barangays.</span>'; return; }
   const t = towns[state.town], b = T?.list[state.brgy]; mapBack.hidden = false;
   mapTitle.innerHTML = `${esc(t.name)}<span>${T ? T.list.length + ' barangays' : failed ? 'The barangays could not be loaded' : 'Loading the barangays'}</span>`;
-  hint.innerHTML = b ? `<span><b>${esc(b.n)}</b>${b.p != null ? ' ' + num(b.p) + ' people in 2020' : ''}</span><button class="btn small" data-read>${b.h ? 'Read its story' : 'See it in the list'}</button>`
-    : T ? `<span>${T.told ? `<i class="key"></i>${T.told} of ${T.list.length} barangays have a recorded story. ` : ''}Choose a barangay.</span><button class="btn small phone" data-about>About ${esc(t.name)}</button>`
+  hint.innerHTML = b ? `<span><b>${esc(b.n)}</b>${b.p != null ? ' ' + num(b.p) + ' people in 2020' : ''}</span>${closer || isSmall(state.brgy) ? `<button class="btn small" data-closer aria-pressed="${closer}">${closer ? 'Whole town' : 'Zoom closer'}</button>` : ''}<button class="btn small" data-read>${b.h ? 'Read its story' : 'See it in the list'}</button>`
+    : T ? `<span>${T.told ? `<i class="key"></i>${T.told} of ${T.list.length} barangays have a recorded story. ` : ''}Choose a barangay.<span class="keys"> Arrow keys move between barangays.</span></span><button class="btn small phone" data-about>About ${esc(t.name)}</button>`
     : `<span>${failed ? 'Check your connection and choose the town again.' : ''}</span>`; }
 hint.onclick = e => { if (e.target.closest('[data-read]')) { const li = $('#blist li.on'); if (li) { settle(); li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); focusOn(li.querySelector('button')); } }
+  else if (e.target.closest('[data-closer]')) { closer = !closer; zoom(); hintText(); focusOn(hint.querySelector('[data-closer]')); }
   else if (e.target.closest('[data-about]')) { show($('#panel')); focusOn($('#panel h3')); } };
 mapBack.onclick = () => { const was = state.town; pick(-1); focusOn(groups[was]); };
 // Escape steps back out to the whole province while the map is on screen or in use
@@ -175,15 +190,15 @@ function brgyHTML(T, t) { if (!T) return '';
     <div class="bhead"><input id="bq" type="search" placeholder="Find a barangay" aria-label="Find a barangay in ${esc(t.name)}" value="${esc(bq)}">${T.told && T.told < T.list.length ? `<button id="bOnly" aria-pressed="${bOnly}">With a story (${T.told})</button>` : ''}</div><ul class="blist" id="blist" aria-label="Barangays of ${esc(t.name)}"></ul>`; }
 function bList() { const T = townData(state.town), ul = $('#blist'); if (!T || !ul) return; const q = bq.trim().toLowerCase();
   ul.innerHTML = T.list.map((b, k) => { const on = k === state.brgy; if (!on && ((bOnly && !b.h) || (q && !b.n.toLowerCase().includes(q)))) return '';
-    return `<li class="${on ? 'on' : ''}"><button data-b="${k}" aria-expanded="${on}"><span>${esc(b.n)}</span>${b.h ? '<span class="tag">Story</span>' : ''}<span class="pop">${b.p != null ? num(b.p) + ' people' : ''}</span></button>${on ? `<div class="bh">${b.h ? `<p>${esc(b.h)}</p><p class="src">Source: ${srcs(b.s)}</p>` : '<p>No published history was found for this barangay, so none is told here.</p>'}</div>` : ''}</li>`; }).join('') || '<li id="bempty">No barangay matches.</li>'; }
+    return `<li class="${on ? 'on' : ''}"><button data-b="${k}" aria-expanded="${on}"><span>${esc(b.n)}</span>${b.h ? '<span class="tag">Story</span>' : ''}<span class="pop">${b.p != null ? num(b.p) + ' people' : ''}</span></button>${on ? `<div class="bh">${b.h ? `<p>${esc(b.h)}</p><p class="src">Source: ${srcs(b.s)}</p>` : '<p>No published history was found for this barangay, so none is told here.</p>'}${b.d ? '<p><button class="btn small phone" data-tomap>See it on the map</button></p>' : ''}</div>` : ''}</li>`; }).join('') || '<li id="bempty">No barangay matches.</li>'; }
 function fillTown() { if (state.town < 0) return; const T = townData(state.town); $('#leadSlot').innerHTML = leadHTML(T); $('#histSlot').innerHTML = histHTML(T); $('#brgySlot').innerHTML = brgyHTML(T, towns[state.town]); bList(); }
-function pick(i) { const same = i === state.town; state.town = i; if (!same) { state.brgy = -1; bq = ''; bOnly = false; failed = false; } paint(); panel();
+function pick(i) { const same = i === state.town; state.town = i; if (!same) { state.brgy = -1; bq = ''; bOnly = false; failed = false; closer = false; } paint(); panel();
   if (!same) { drawBrgys(); zoom(); } hintText();
-  if (i >= 0 && !townData(i)) loadTown(i).then(() => { if (state.town === i) { drawBrgys(); fillTown(); hintText(); settle(); } }, () => { if (state.town === i) { failed = true; fillTown(); hintText(); } }); }
+  if (i >= 0 && !townData(i)) loadTown(i).then(() => { if (state.town === i) { drawBrgys(); fillTown(); hintText(); settle(); again(); } }, () => { if (state.town === i) { failed = true; fillTown(); hintText(); } }); }
 // zoomed in, the neighbouring towns have no printed names, so each says its name when pointed at or focused
 groups.forEach((g, i) => { const say = e => { if (state.town >= 0 && state.town !== i && (e.type === 'focus' || e.pointerType === 'mouse')) tipAt(g, towns[i].name); };
   g.addEventListener('pointerenter', say); g.addEventListener('focus', say); g.addEventListener('pointerleave', hideTip); g.addEventListener('blur', hideTip); });
-groups.forEach((g, i) => { g.onclick = () => pick(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }; });
+groups.forEach((g, i) => { g.onclick = () => pick(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); byKey = true; pick(i); } }; });
 $('#panel').addEventListener('input', e => { if (e.target.id === 'bq') { bq = e.target.value; bList(); } });
 // pointing at a row in the list lights the same barangay on the map
 $('#panel').addEventListener('pointerover', e => { const b = e.target.closest('#blist [data-b]'); bLayer.querySelector('.hot')?.classList.remove('hot'); if (b && e.pointerType === 'mouse') { bEl(+b.dataset.b)?.classList.add('hot'); if (innerWidth >= 861) showTip(+b.dataset.b); } else hideTip(); });
@@ -191,9 +206,10 @@ $('#panel').addEventListener('pointerleave', () => { bLayer.querySelector('.hot'
 // these parts are rebuilt when something in them is pressed, so keyboard focus is put back on what replaced it
 const focusOn = el => el?.focus({ preventScroll: true });
 $('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'), br = e.target.closest('#blist [data-b]');
-  if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (br) pickBrgy(+br.dataset.b, 'list');
+  if (e.target.closest('[data-tomap]')) { if (isSmall(state.brgy) && !closer) { closer = true; zoom(); hintText(); } show($('.mapgrid')); }
+  else if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (br) pickBrgy(+br.dataset.b, 'list');
   else if (e.target.id === 'bOnly') { bOnly = !bOnly; e.target.setAttribute('aria-pressed', bOnly); bList(); }
-  else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0 || innerWidth < 861) show($('.mapgrid')); } };
+  else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0 || innerWidth < 861) toMap(+b.dataset.i); } };
 
 /* ---------- the trip ---------- */
 const R = 6371, rad = d => d * Math.PI / 180;
@@ -235,7 +251,7 @@ $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!
 const hasPhoto = s => PH.items[PH.spots[s.name]] ? 1 : 0;
 function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot wv-b" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
   <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}"${state.trip.includes(s.town) ? ` aria-label="Remove ${esc(s.town)} from my trip">Remove from my trip` : '>Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
-$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); show($('.mapgrid')); }
+$('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); toMap(+s.dataset.show); }
   else if (t) { const k = [...$('#spotGrid').children].indexOf(t.closest('.spot')); toggleTrip(t.dataset.trip); focusOn($('#spotGrid').children[k]?.querySelector('[data-trip]')); } };
 spots();      // drawn here, before the motion below looks for the cards
 
@@ -245,14 +261,14 @@ function useRoute(i, b) { const was = b.textContent; state.trip = [...new Set([.
 $('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (b) useRoute(+b.dataset.route, b); };
 
 /* ---------- the weaving feature ---------- */
-// the words are the research file's own; the one sentence about the malong only says how the two garments relate
+// the words are the research file's own; the two sentences about the malong (written in build/make_content.py) only say how the two garments relate
 const WV = C.weaving, CLOTHS = [['red', 'Red'], ['indigo', 'Indigo'], ['earth', 'Earth'], ['forest', 'Forest'], ['night', 'Night']];
 if (WV) {
   $('#weavePhoto').innerHTML = fig(PH.spots['Bagtason patadyong weavers']); if (!$('#weavePhoto').firstChild) $('.clothframe').hidden = true;
   $('#weaveLead').textContent = WV.lead;
-  $('#weaveBody').innerHTML = `<p class="say">${esc(WV.story)} Visitors sometimes call it a malong. The malong is the tube garment of Mindanao. The patadyong is Antique’s own tube skirt, worn like a malong.</p><ul class="wpoints">${WV.points.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ul>`;
+  $('#weaveBody').innerHTML = `<p class="say">${esc(WV.story)} ${esc(WV.malong)}</p><ul class="wpoints">${WV.points.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ul>`;
   $('#weaveRow').innerHTML = `<button class="btn" id="weaveShow">Find ${esc(WV.barangay)} on the map</button><button class="btn line" id="weaveRoute">Add the ${esc(WV.route)} to my trip</button>`;
-  $('#weaveShow').onclick = () => { const i = idOf(WV.town); pick(i); show($('.mapgrid')); loadTown(i).then(() => { const k = townData(i).list.findIndex(b => b.n === WV.barangay); if (state.town === i && k >= 0 && state.brgy !== k) pickBrgy(k, 'weave'); }, () => {}); };
+  $('#weaveShow').onclick = () => { const i = idOf(WV.town); pick(i); toMap(i, () => { const k = townData(i)?.list.findIndex(b => b.n === WV.barangay); if (state.town === i && k >= 0 && state.brgy !== k) pickBrgy(k, 'quiet'); }); };
   $('#weaveRoute').onclick = e => useRoute(WV.route_i, e.currentTarget);
   // the sampaguita: eight petals around a centre, set where the plain squares of the check fall
   const petal = a => `<path transform="rotate(${a})" d="M0-3.5 3-9 0-16-3-9z"/>`, flower = (x, y) => `<g transform="translate(${x} ${y})">${[0, 45, 90, 135, 180, 225, 270, 315].map(petal).join('')}<rect x="-1.6" y="-1.6" width="3.2" height="3.2" transform="rotate(45)"/></g>`;
@@ -329,7 +345,13 @@ matchMedia('(min-width: 861px)').addEventListener?.('change', () => setMenu(fals
 addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight * .7), { passive: true });
 let drawRoute = () => {}, settle = () => {};
 // jumps to the map or a panel: the page is measured again first, so nothing interrupts the scroll on its way
-const show = el => { settle(); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+// the target is remembered for a moment: if the page changes height on the way (a town file arriving), the jump is made again
+let pending = null, pendT;
+const show = el => { settle(); pending = el; clearTimeout(pendT); pendT = setTimeout(() => pending = null, 1500); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+const again = () => { if (pending) show(pending); };
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => pending = null, { passive: true });
+// jumps to the map once the chosen town's panel has its full height, so the scroll is not cut short by the page growing under it
+function toMap(i, then) { const go = () => { then?.(); show($('.mapgrid')); }; if (i < 0 || townData(i)) go(); else loadTown(i).then(go, go); }
 if (window.gsap && !calm) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('.hero-in > *', { y: 40, opacity: 0, duration: 1.1, stagger: .12, ease: 'power3.out', delay: .15 });
