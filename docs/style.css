@@ -57,7 +57,7 @@ img{display:block;max-width:100%}
 
 .top{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:.8rem var(--pad);color:#fff;transition:background-color .35s,color .35s,box-shadow .35s}
 .top.solid{background:var(--paper);color:var(--ink)}
-.top::after{position:absolute;inset:100% 0 auto;height:7px;opacity:0;transition:opacity .35s;pointer-events:none}.top.solid::after{opacity:1}
+.top::after{position:absolute;inset:100% 0 auto;height:10px;--wt:20px;opacity:0;transition:opacity .35s;pointer-events:none}.top.solid::after{opacity:1}
 .brand{font-size:1.6rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
 .mark{width:1.25em;height:1.25em;flex:none}
 .top nav{display:flex;gap:clamp(.8rem,1.8vw,1.7rem);margin-left:auto;font-weight:600;font-size:.97rem}
@@ -155,7 +155,7 @@ img{display:block;max-width:100%}
 
 .spotgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.8rem);margin-top:clamp(2rem,4vw,3rem)}
 .spot{display:flex;flex-direction:column;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -28px #10241d80}
-.spot::before{flex:none;height:9px}
+.spot::before{flex:none;height:12px;--wt:24px}
 .spot .ph{aspect-ratio:4/3}
 .spot .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .spot:hover .ph img{transform:scale(1.05)}
@@ -176,7 +176,7 @@ img{display:block;max-width:100%}
 .route ol{padding-left:1.2rem;display:grid;gap:.55rem;margin:.8rem 0}.route small{color:var(--mute)}
 /* the box is never taller than the window: a long list of stops scrolls inside it, so the estimate and the buttons stay in view */
 .trip{position:sticky;top:90px;display:flex;flex-direction:column;max-height:calc(100vh - 106px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff66 #0000;border-radius:10px;padding:1.8rem;background:var(--forest);color:var(--white)}
-.trip::before{height:9px;margin:-1.8rem -1.8rem 1.5rem;position:sticky;top:-1.8rem;z-index:1}
+.trip::before{height:9px;--wt:18px;margin:-1.8rem -1.8rem 1.5rem;position:sticky;top:-1.8rem;z-index:1}
 .trip>*{flex:none}
 .trip h3{font-size:2.1rem}
 .trip ol{list-style:none;padding:0 6px;margin:1rem -6px .2rem;display:grid;gap:.4rem;flex:0 1 auto;min-height:min(var(--n,1)*3.9rem,8rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff66 #0000}
@@ -204,7 +204,7 @@ img{display:block;max-width:100%}
 .story{padding-bottom:clamp(3rem,7vw,6rem)}.story .wrap{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
 .rail{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 1.4rem;scrollbar-width:thin;scrollbar-color:#ffffff66 #0000}
 .rail article{flex:0 0 min(82vw,24rem);scroll-snap-align:start;padding:1.8rem;display:flex;flex-direction:column;gap:.7rem;background:var(--forest2);border-radius:8px;overflow:hidden;color:#dfe6e0}
-.rail article::before{flex:none;height:10px;margin:-1.8rem -1.8rem .7rem}
+.rail article::before{flex:none;height:10px;--wt:20px;margin:-1.8rem -1.8rem .7rem}
 .rail .when{font:500 2.3rem/1 Outfit,sans-serif;color:var(--sun)}
 .rail h3{font-size:1.55rem;color:#fff}.rail .legend{align-self:flex-start;font-size:.82rem;font-weight:700;background:var(--white);color:var(--forest);border-radius:99px;padding:.15rem .75rem}
 
@@ -215,7 +215,7 @@ img{display:block;max-width:100%}
 .flip:hover{transform:translateY(-5px)}
 .flip b{font:500 1.7rem/1.1 Outfit,sans-serif}
 .flip span{font-size:.9rem;font-weight:600;opacity:.82}
-.flip::after{position:absolute;inset:auto 0 0;height:9px;transform:translateY(100%);transition:transform .3s}
+.flip::after{--wt:18px;position:absolute;inset:auto 0 0;height:9px;transform:translateY(100%);transition:transform .3s}
 .flip[aria-pressed=true]{background:#fff;color:var(--ink);padding-bottom:1.75rem}.flip[aria-pressed=true]::after{transform:none}
 .quiz{margin-top:2rem;padding:clamp(1.4rem,3vw,2.4rem);background:var(--sand);border-radius:8px}
 .quiz .type{font-weight:700;color:#2f5a48}
@@ -237,7 +237,7 @@ img{display:block;max-width:100%}
 .months [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .months .wide{grid-column:span 3}
 .festlist{margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-.festlist article{padding:1.5rem;background:var(--card);border-radius:8px;overflow:hidden}.festlist article::before{display:block;height:9px;margin:-1.5rem -1.5rem 1.3rem}
+.festlist article{padding:1.5rem;background:var(--card);border-radius:8px;overflow:hidden}.festlist article::before{display:block;height:12px;--wt:24px;margin:-1.5rem -1.5rem 1.3rem}
 .festlist h3{font-size:1.6rem}.festlist .where{font-weight:700;color:#2f5a48;font-size:.92rem;margin:.25rem 0 .55rem}
 
 .gallery .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.5rem,1vw,.9rem);margin-top:clamp(2rem,4vw,3rem)}
@@ -366,3 +366,6 @@ footer .tag{color:#c9d3cc}
 }
 @media(max-width:359px){.top{padding-inline:.8rem;gap:.35rem}.top .brand{font-size:1.35rem}.top .btn.small,.menu-btn{padding-inline:.75rem;min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* the closer zoom sits on the corner of the map, so the line under the map never wraps for it */
+#mapCloser{position:absolute;right:8px;bottom:8px;z-index:2;box-shadow:0 6px 18px #0008}

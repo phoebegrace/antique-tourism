@@ -164,20 +164,22 @@ bLayer.addEventListener('focusout', hideTip);
 bLayer.addEventListener('keydown', e => { const p = e.target.closest('[data-b]'); if (!p) return; const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickBrgy(+p.dataset.b, 'map'); }
   else if (step) { e.preventDefault(); const all = [...bLayer.children], next = all[(all.indexOf(p) + step + all.length) % all.length]; all.forEach(x => x.setAttribute('tabindex', x === next ? 0 : -1)); next.focus({ preventScroll: true }); } });
+const mapCloser = $('#mapCloser'); mapCloser.onclick = () => { closer = !closer; zoom(); hintText(); };
 function hintText() { const T = townData(state.town);
+  mapCloser.hidden = !(closer || (state.brgy >= 0 && isSmall(state.brgy))); mapCloser.textContent = closer ? 'Whole town' : 'Zoom closer';
   if (state.town < 0) { mapBack.hidden = true; mapTitle.innerHTML = `Antique<span>${towns.length} towns. North is up, the sea is to the west.</span>`; hint.innerHTML = '<span>Choose a town to zoom in and see its barangays.</span>'; return; }
   const t = towns[state.town], b = T?.list[state.brgy]; mapBack.hidden = false;
   mapTitle.innerHTML = `${esc(t.name)}<span>${T ? T.list.length + ' barangays' : failed ? 'The barangays could not be loaded' : 'Loading the barangays'}</span>`;
-  hint.innerHTML = b ? `<span><b>${esc(b.n)}</b>${b.p != null ? ' ' + num(b.p) + ' people in 2020' : ''}</span>${closer || isSmall(state.brgy) ? `<button class="btn small" data-closer aria-pressed="${closer}">${closer ? 'Whole town' : 'Zoom closer'}</button>` : ''}<button class="btn small" data-read>${b.h ? 'Read its story' : 'See it in the list'}</button>`
+  hint.innerHTML = b ? `<span><b>${esc(b.n)}</b>${b.p != null ? ' ' + num(b.p) + ' people in 2020' : ''}</span><button class="btn small" data-read>${b.h ? 'Read its story' : 'See it in the list'}</button>`
     : T ? `<span>${T.told ? `<i class="key"></i>${T.told} of ${T.list.length} barangays have a recorded story. ` : ''}Choose a barangay.<span class="keys"> Arrow keys move between barangays.</span></span><button class="btn small phone" data-about>About ${esc(t.name)}</button>`
     : `<span>${failed ? 'Check your connection and choose the town again.' : ''}</span>`; }
 hint.onclick = e => { if (e.target.closest('[data-read]')) { const li = $('#blist li.on'); if (li) { settle(); li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); focusOn(li.querySelector('button')); } }
-  else if (e.target.closest('[data-closer]')) { closer = !closer; zoom(); hintText(); focusOn(hint.querySelector('[data-closer]')); }
   else if (e.target.closest('[data-about]')) { show($('#panel')); focusOn($('#panel h3')); } };
 mapBack.onclick = () => { const was = state.town; pick(-1); focusOn(groups[was]); };
 // Escape steps back out to the whole province while the map is on screen or in use
 addEventListener('keydown', e => { if (e.key !== 'Escape' || state.town < 0 || e.target.matches?.('input') || $('#reader').open || $('#top').classList.contains('open')) return;
   const r = $('#mapbox').getBoundingClientRect(), inside = $('#explore').contains(document.activeElement); if (!inside && (r.bottom < 0 || r.top > innerHeight)) return;
+  if (closer) { closer = false; zoom(); hintText(); if (document.activeElement === document.body) focusOn(bEl(state.brgy)); return; }      // from the closer view, Escape first steps back to the whole town
   const was = state.town; pick(-1); if (inside) focusOn(groups[was]); });
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } };
 const srcs = list => list.map(u => `<a href="${esc(u)}">${esc(host(u))}</a>`).join(', ');
@@ -206,7 +208,7 @@ $('#panel').addEventListener('pointerleave', () => { bLayer.querySelector('.hot'
 // these parts are rebuilt when something in them is pressed, so keyboard focus is put back on what replaced it
 const focusOn = el => el?.focus({ preventScroll: true });
 $('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'), br = e.target.closest('#blist [data-b]');
-  if (e.target.closest('[data-tomap]')) { if (isSmall(state.brgy) && !closer) { closer = true; zoom(); hintText(); } show($('.mapgrid')); }
+  if (e.target.closest('[data-tomap]')) { if (isSmall(state.brgy) && !closer) { closer = true; zoom(); hintText(); } show($('.mapgrid')); focusOn($('#mapBack')); }
   else if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (br) pickBrgy(+br.dataset.b, 'list');
   else if (e.target.id === 'bOnly') { bOnly = !bOnly; e.target.setAttribute('aria-pressed', bOnly); bList(); }
   else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0 || innerWidth < 861) toMap(+b.dataset.i); } };
