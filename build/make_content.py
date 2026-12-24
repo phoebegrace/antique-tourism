@@ -73,6 +73,15 @@ posts = [
 # reading time from the words actually in each post, at 200 words a minute
 for p in posts: p['read'] = f"{max(1, round(len(re.sub(r'<[^>]+>', ' ', p['html']).split()) / 200))} minute read"
 out = {k: d[k] for k in ('province', 'history', 'language', 'municipalities', 'capital_focus', 'top_spots', 'routes', 'food_and_crafts', 'festivals', 'practical', 'sources')}
-out.update({'posts': posts, 'road': road, 'road_estimated': estimated, 'side': side, 'researched_on': d['_meta']['researched_on']})
+# the weaving feature: every sentence is taken from the research file (Bugasong's entry, the Bagtason entries under top_spots and food_and_crafts, the crafts route and the etiquette list)
+bug = next(m for m in d['municipalities'] if m['name'] == 'Bugasong'); wspot = next(s for s in d['top_spots'] if 'patadyong' in s['name'].lower())
+wcraft = next(f for f in d['food_and_crafts'] if f['name'] == 'Patadyong'); loomspot = next(s for s in bug['spots'] if 'Weavers' in s['name'])
+wroute = next(r for r in d['routes'] if any('patadyong' in s['do'].lower() for s in r['stops']))
+weaving = {'town': 'Bugasong', 'barangay': 'Bagtason', 'lead': bug['known_for'] + ': Bugasong, ' + str(road['Bugasong']) + ' km north of the capital.',
+           'story': next(x for x in re.split(r'(?<=[.])\s+', bug['story']) if 'Bagtason' in x),
+           'points': [['The cloth', wcraft['what']], ['At the looms', loomspot['what']], ['When you visit', wspot['what'].split('. ', 1)[1] + ' ' + wspot['tip']],
+                      ['Good manners', next(x for x in d['practical']['etiquette'] if 'weavers' in x)]],
+           'route': wroute['name'], 'route_i': d['routes'].index(wroute)}
+out.update({'posts': posts, 'road': road, 'road_estimated': estimated, 'side': side, 'weaving': weaving, 'researched_on': d['_meta']['researched_on']})
 open(os.path.join(here, '../docs/content.js'), 'w').write('// made by build/make_content.py from research/antique.json\nwindow.CONTENT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('content.js', os.path.getsize(os.path.join(here, '../docs/content.js')), 'bytes;', len(posts), 'posts;', len(d['municipalities']), 'towns')

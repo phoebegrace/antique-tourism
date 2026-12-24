@@ -26,9 +26,7 @@ def person(p):                                                 # "Rene Pollicar 
     return name, bool(re.search(r'ballot name', raw, re.I))
 links = lambda s: [u for u in re.split(r'\s*;\s*|\s+', (s or '').strip()) if u.startswith('http')]
 def basis(url):                                                # what kind of source the name rests on, said in a few words
-    for pat, words in (('rappler.com', 'from the election count carried by Rappler, which is labelled partial and unofficial'), ('gov.ph', 'from the municipal website'),
-                       ('panaynews', 'reported by Panay News'), ('wikipedia.org', 'from Wikipedia'), ('tribune.net.ph', 'reported by the Daily Tribune')):
-        if pat in url: return words
+    if 'rappler.com' in url: return 'election count, labelled partial and unofficial'
     return ''
 # Offices the research note says could not be confirmed. The words are the note's own finding, shortened.
 UNCONFIRMED = {('Barbaza', 'vice_mayor'): 'Full name not confirmed.', ('Belison', 'vice_mayor'): 'Likely, not officially confirmed.',

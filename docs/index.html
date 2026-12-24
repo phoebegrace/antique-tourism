@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Antique: where the mountains meet the sea</title>
-<meta name="claude:search" content="Concept tourism site for the province of Antique on Panay Island, Philippines. Photographs of the real places lead the page: an opening slideshow, an interactive map of all 18 towns with their stories and sights, a route planner, history timeline, Kinaray-a phrase cards, festivals, a gallery, a travel guide and a blog. Travel guide and destination site.">
+<meta name="claude:search" content="Concept tourism site for the province of Antique on Panay Island, Philippines. Photographs of the real places lead the page: an opening slideshow, an interactive map of all 18 towns that zooms into each town and its barangays, with who leads each town and the published barangay histories, a feature on the patadyong weavers of Bagtason, a route planner, history timeline, Kinaray-a phrase cards, festivals, a gallery, a travel guide and a blog. Travel guide and destination site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -14,8 +14,8 @@
 </head>
 <body>
 <header class="top" id="top">
-  <a class="brand" href="#home" aria-label="Antique, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="13" r="5" fill="#f0a63c"/><path d="M4 33 18 13l8 11 6-7 12 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 41q5-4.5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Antique</a>
-  <nav id="menu" aria-label="Sections"><a href="#explore">Map</a><a href="#spots">See and do</a><a href="#routes">Routes</a><a href="#story">History</a><a href="#language">Language</a><a href="#guide">Guide</a><a href="#blog">Blog</a></nav>
+  <a class="brand" href="#home" aria-label="Antique, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="11" r="6" fill="#f0a63c"/><path d="M2 33 17 11l8 11 6-7 15 18z" fill="currentColor"/><path d="M2 37h6v4H2zm12 0h6v4h-6zm12 0h6v4h-6zm12 0h6v4h-6zM8 41h6v4H8zm12 0h6v4h-6zm12 0h6v4h-6z" fill="currentColor"/><path d="M8 37h6v4H8zm12 0h6v4h-6zm12 0h6v4h-6zM2 41h6v4H2zm12 0h6v4h-6zm12 0h6v4h-6zm12 0h6v4h-6z" fill="#f0a63c"/></svg>Antique</a>
+  <nav id="menu" aria-label="Sections"><a href="#explore">Map</a><a href="#spots">See and do</a><a href="#weaving">Weaving</a><a href="#routes">Routes</a><a href="#story">History</a><a href="#language">Language</a><a href="#guide">Guide</a><a href="#blog">Blog</a></nav>
   <a class="btn small" href="#explore">Plan a trip</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -30,28 +30,48 @@
   </div>
   <div class="slidebar" id="slidebar"><p id="slideCap"></p><div class="dots" id="dots" aria-hidden="true"></div><button id="slidePause" aria-label="Pause the slideshow">❚❚</button><button id="slidePrev" aria-label="Previous photo">‹</button><button id="slideNext" aria-label="Next photo">›</button></div>
 </section>
+<div class="band wv w-red" aria-hidden="true"></div>
 
 <main>
   <section class="intro wrap">
     <div><p class="lead" id="overview"></p>
     <p class="sub" id="overviewMore"></p></div>
     <div id="introPhoto"></div>
-    <dl class="stats" id="stats"></dl>
+    <dl class="stats wv-b" id="stats"></dl>
   </section>
 
+<div class="band wv w-indigo" aria-hidden="true"></div>
   <section id="explore" class="explore dark">
     <div class="wrap head"><h2>Eighteen towns, one long coast</h2><p class="sub">Choose a town on the map to read its story, or filter by what you love.</p>
       <div class="chips" id="filters" role="group" aria-label="Show towns with"></div></div>
     <div class="mapgrid wrap" id="mapbox">
-      <div class="mapbox"><svg id="map" role="group" aria-label="Map of the towns of Antique"></svg>
-        <p class="maphint" id="maphint">North is up. The sea is to the west.</p></div>
+      <div class="mapbox wv w-indigo"><div class="mapin">
+        <div class="maphead"><p id="mapTitle"></p><button class="btn small" id="mapBack" type="button" hidden>Whole province</button></div>
+        <div class="mapstage"><svg id="map" role="group" aria-label="Map of the towns of Antique"></svg><div class="maptip" id="mapTip" hidden></div></div>
+        <div class="maphint" id="maphint" aria-live="polite"></div></div></div>
       <div class="panel" id="panel" aria-live="polite"></div>
     </div>
   </section>
 
+<div class="band wv w-earth" aria-hidden="true"></div>
   <section id="spots" class="wrap">
     <div class="head"><h2>See and do</h2><div class="chips" id="spotFilters" role="group" aria-label="Kind of place"></div></div>
     <div class="spotgrid" id="spotGrid"></div>
+  </section>
+
+  <section id="weaving" class="weaving">
+    <div class="band wv w-night" aria-hidden="true"></div>
+    <div class="wrap weavegrid">
+      <div class="clothframe wv w-red"><div id="weavePhoto"></div></div>
+      <div class="weavetext">
+        <h2>Patadyong, the cloth of Antique</h2>
+        <p class="lead" id="weaveLead"></p>
+        <div id="weaveBody"></div>
+        <div class="row" id="weaveRow"></div>
+      </div>
+      <div class="loom" id="loom"></div>
+    </div>
+    <div class="band wv w-night fringed" aria-hidden="true"></div>
   </section>
 
   <section id="routes" class="routes">
@@ -59,21 +79,23 @@
       <div class="head"><h2>Routes worth the drive</h2><p class="sub">Pick a ready-made route, or build your own from the map. Everything you add lands in your trip.</p></div>
       <div class="routegrid">
         <div class="routelist" id="routeList"></div>
-        <aside class="trip" id="trip" aria-live="polite"></aside>
+        <aside class="trip wv-b" id="trip" aria-live="polite"></aside>
       </div>
     </div>
   </section>
 
   <section id="capital" class="wrap capital">
     <div><h2>A walk around the capital</h2><p class="sub" id="capAbout"></p><div id="capPhoto"></div></div>
-    <ol class="walk" id="walk"></ol>
+    <ol class="walk wv-b w-earth" id="walk"></ol>
   </section>
 
+<div class="band wv w-red" aria-hidden="true"></div>
   <section id="story" class="story dark">
     <div class="wrap"><h2>How Antique came to be</h2><p class="sub">From legend to province. Swipe or scroll sideways, or use the arrow keys.</p></div>
     <div class="rail" id="timeline" tabindex="0" aria-label="History timeline"></div>
   </section>
 
+<div class="band wv w-indigo" aria-hidden="true"></div>
   <section id="language" class="wrap language">
     <div class="head"><div><h2>Say it in Kinaray-a</h2><p class="sub" id="langAbout"></p></div></div>
     <div class="cards" id="phrases"></div>
@@ -107,14 +129,15 @@
   </section>
 </main>
 
-<dialog id="reader" aria-label="Article"><article><div class="bar"><button class="close" id="readerClose">Close</button></div><div id="readerBody"></div></article></dialog>
+<dialog id="reader" aria-label="Article"><div class="bar wv-a"><span class="swatch wv" aria-hidden="true"></span><button class="close" id="readerClose">Close</button></div><article><div id="readerBody"></div></article></dialog>
 
 <footer>
+  <div class="band wv w-red fringed" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="brand big"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="13" r="5" fill="#f0a63c"/><path d="M4 33 18 13l8 11 6-7 12 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 41q5-4.5 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Antique</p>
+    <p class="brand big"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="11" r="6" fill="#f0a63c"/><path d="M2 33 17 11l8 11 6-7 15 18z" fill="currentColor"/><path d="M2 37h6v4H2zm12 0h6v4h-6zm12 0h6v4h-6zm12 0h6v4h-6zM8 41h6v4H8zm12 0h6v4h-6zm12 0h6v4h-6z" fill="currentColor"/><path d="M8 37h6v4H8zm12 0h6v4h-6zm12 0h6v4h-6zM2 41h6v4H2zm12 0h6v4h-6zm12 0h6v4h-6zm12 0h6v4h-6z" fill="#f0a63c"/></svg>Antique</p>
     <p class="tag">Where the mountains meet the sea</p>
     <details class="sources"><summary>Sources and credits</summary><div id="sources"></div></details>
-    <p class="fine">This is a concept site by Lunatik Marketing and not the official tourism website of the Province of Antique. Facts come from the public sources listed above and were checked when the site was made. Confirm schedules, fees and road conditions before you travel. Town boundaries: PSA and NAMRIA via philippines-json-maps (MIT). Photographs are by the people credited on each picture, used under the licences shown, via Wikimedia Commons. They are listed under Sources and credits.</p>
+    <p class="fine">This is a concept site by Lunatik Marketing and not the official tourism website of the Province of Antique. Facts come from the public sources listed above and were checked when the site was made. Confirm schedules, fees and road conditions before you travel. Town and barangay boundaries: PSA and NAMRIA via philippines-json-maps (MIT). The woven bands are drawn in code after patadyong checks. Photographs are by the people credited on each picture, used under the licences shown, via Wikimedia Commons. They are listed under Sources and credits.</p>
   </div>
 </footer>
 

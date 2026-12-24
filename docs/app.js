@@ -6,7 +6,7 @@ const byName = Object.fromEntries(C.municipalities.map(m => [m.name, m]));
 const towns = MAP.towns.map(t => ({ ...t, info: byName[t.name] || { name: t.name } }));       // north to south
 const idOf = n => towns.findIndex(t => t.name === n);
 const num = n => Number(n).toLocaleString('en-PH');
-const state = { town: -1, filter: 'all', trip: [] };
+const state = { town: -1, brgy: -1, filter: 'all', trip: [] };
 // photographs: every one carries its credit, and a place without a checked photo simply shows none
 const PH = Object.assign({ items: {}, hero: [], spots: {}, towns: {}, posts: {}, gallery: [] }, window.PHOTOS || {});
 const by = p => `Photo: ${esc(p.author)}, ${esc(p.licence)}, via Wikimedia Commons`;
@@ -47,14 +47,14 @@ svg.innerHTML = `<defs>
   ${MAP.context.map(c => `<path class="ctx" d="${c.d}"/>`).join('')}
   <text class="seat" x="${MAP.w * .14}" y="${MAP.h * .56}" transform="rotate(-78 ${MAP.w * .14} ${MAP.h * .56})">Sulu Sea</text>
   ${towns.map((t, i) => `<g class="town d-${esc(t.info.district || 'central')}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t.name)}"><path d="${t.d}"/></g>`).join('')}
-  ${towns.map(t => `<path class="high" d="${t.d}"/>`).join('')}
+  <g id="brgys" role="group"></g><path id="bsel" class="brgy on" d="" style="pointer-events:none"/><g id="bdots"></g>
   <path id="routeLine" d=""/><g id="stops"></g>
   ${labs.map(l => `<path class="leader" d="M${l.ax},${l.ay}L${l.x + (l.east ? -5 : 5)},${l.y - 4}"/><text class="lab" data-i="${l.i}" x="${l.x}" y="${l.y}" text-anchor="${l.east ? 'start' : 'end'}">${esc(towns[l.i].name)}</text>`).join('')}
   <path class="peak" d="M${MAP.peak.x - 7},${MAP.peak.y + 5}l7-12l7,12z"/><text class="peakt" x="${MAP.peak.x + 11}" y="${MAP.peak.y + 4}">${MAP.peak.name}</text>
   <g id="scale" transform="translate(${MAP.w - 120},${MAP.h - 34})"><path d="M0 0v6h52.4v-6" fill="none" stroke="#fff" stroke-opacity=".7"/><text class="lab" x="26" y="22" text-anchor="middle">10 km</text></g>`;
 const groups = [...svg.querySelectorAll('.town')], labels = [...svg.querySelectorAll('.lab[data-i]')], leaders = [...svg.querySelectorAll('.leader')];
 // the names stay about 11px tall on screen however small the map is drawn, and are pushed apart so none overlap
-function layLabels() { const k = svg.getScreenCTM()?.a || 1; let fs = Math.max(14, 11 / k);
+function layLabels() { if (svg.classList.contains('zoomed')) return; const k = svg.getScreenCTM()?.a || 1; let fs = Math.max(14, 11 / k);
   // on the narrowest screens they shrink a little rather than run past the east edge (4% is kept spare for the bold name of the chosen town)
   labs.forEach(l => { if (l.east) { const t = labels[l.i], w = t.getComputedTextLength() / parseFloat(getComputedStyle(t).fontSize); if (w > 0) fs = Math.min(fs, (VX + VW - 4 - l.x) / (w * 1.04)); } }); const gap = fs * 1.36;
   for (const side of [true, false]) labs.filter(l => l.east === side).sort((a, b) => a.ay - b.ay).forEach((l, j, g) => l.y = j && l.ay - g[j - 1].y < gap ? g[j - 1].y + gap : l.ay);
@@ -91,20 +91,109 @@ function panel() {
       <div class="townlist">${list.map(t => `<button data-i="${idOf(t.name)}">${esc(t.name)}</button>`).join('')}</div></div>`;
     return;
   }
-  const t = towns[state.town], m = t.info, inTrip = state.trip.includes(t.name);
+  const t = towns[state.town], m = t.info, inTrip = state.trip.includes(t.name), T = townData(state.town);
   p.innerHTML = `${fig(PH.towns[t.name])}<div class="body"><h3 tabindex="-1">${esc(t.name)}</h3><p class="known">${esc(m.known_for || '')}</p>
     <div class="facts">${m.population_2020 ? `<span><b>${num(m.population_2020)}</b>people (2020)</span>` : ''}${m.barangays ? `<span><b>${m.barangays}</b>barangays</span>` : ''}<span><b>${num(t.km2)}</b>square km</span></div>
     <p>${esc(m.story || '')}</p>
-    ${m.spots?.length ? `<h4>See and do</h4><ul>${m.spots.map(s => `<li><b>${esc(s.name)}</b>${esc(s.what)}</li>`).join('')}</ul>` : ''}
+    <div id="leadSlot">${leadHTML(T)}</div>
+    ${m.spots?.length ? `<h4>See and do</h4><ul class="pl">${m.spots.map(s => `<li class="wv-b"><b>${esc(s.name)}</b>${esc(s.what)}</li>`).join('')}</ul>` : ''}
     ${m.festival?.name ? `<h4>Festival</h4><p><b>${esc(m.festival.name)}</b>${m.festival.when ? ', ' + esc(m.festival.when) : ''}. ${esc(m.festival.about || '')}</p>` : ''}
     ${m.food_or_product ? `<h4>Taste or take home</h4><p>${esc(m.food_or_product)}</p>` : ''}
-    <div class="row"><button class="btn" data-trip="${esc(t.name)}">${inTrip ? 'Remove from my trip' : 'Add to my trip'}</button><button class="btn line" data-i="-1">All towns</button></div></div>`;
+    <div id="histSlot">${histHTML(T)}</div>
+    <div class="row"><button class="btn" data-trip="${esc(t.name)}">${inTrip ? 'Remove from my trip' : 'Add to my trip'}</button><button class="btn line" data-i="-1">Whole province</button></div>
+    <div id="brgySlot">${brgyHTML(T, t)}</div></div>`;
+  bList();
 }
-function pick(i, scroll) { state.town = i; paint(); panel(); if (scroll && innerWidth < 861) show($('#panel')); }
-groups.forEach((g, i) => { g.onclick = () => pick(i, true); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } }; });
+
+/* ---------- zooming into a town, and its barangays ---------- */
+// each town's leaders, barangay outlines and barangay histories live in their own small file, brgy/<town>.js, fetched the first time the town is opened
+const VB0 = [VX, 0, VW, MAP.h], mapTitle = $('#mapTitle'), mapBack = $('#mapBack'), hint = $('#maphint'), tip = $('#mapTip'), bLayer = $('#brgys'), bSel = $('#bsel');
+window.BRGY = window.BRGY || {}; const loading = {}; let vb = [...VB0], vbTween = null, failed = false, bq = '', bOnly = false;
+function townData(i) { return i >= 0 ? window.BRGY[towns[i].id] : null; }
+function loadTown(i) { const id = towns[i].id; if (window.BRGY[id]) return Promise.resolve();
+  return loading[id] = loading[id] || new Promise((ok, no) => { const el = document.createElement('script'); el.src = `brgy/${id}.js`; el.onload = () => window.BRGY[id] ? ok() : no(); el.onerror = () => { delete loading[id]; el.remove(); no(); }; document.head.append(el); }); }
+const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => +n.toFixed(2)).join(' ')); };
+// the frame keeps the map's own proportions, so the box around it never changes size
+function frameOf(bb) { const A = VW / MAP.h, W = Math.max((bb[2] - bb[0]) * 1.16, (bb[3] - bb[1]) * 1.16 * A, 50), H = W / A; return [(bb[0] + bb[2]) / 2 - W / 2, (bb[1] + bb[3]) / 2 - H / 2, W, H]; }
+const target = () => state.town < 0 ? VB0 : frameOf(townData(state.town)?.bb || towns[state.town].bb);
+function zoom() { const to = target(); svg.classList.toggle('zoomed', state.town >= 0); hideTip(); vbTween?.kill();
+  const done = () => { setVB(to); layLabels(); };
+  if (calm || !window.gsap) return done();          // with reduced motion the map simply shows the new view
+  const from = [...vb], o = { t: 0 }; vbTween = gsap.to(o, { t: 1, duration: .95, ease: 'power3.inOut', onUpdate: () => setVB(from.map((a, k) => a + (to[k] - a) * o.t)), onComplete: done }); }
+const bEl = k => bLayer.querySelector(`[data-b="${k}"]`);
+function drawBrgys() { const T = townData(state.town); svg.classList.toggle('cut', !!T); bSel.setAttribute('d', '');
+  if (!T) { bLayer.innerHTML = $('#bdots').innerHTML = ''; return; }
+  bLayer.setAttribute('aria-label', `Barangays of ${towns[state.town].name}. Arrow keys move between them.`);
+  bLayer.innerHTML = T.list.map((b, k) => b.d ? `<path class="brgy s${k % 4}" data-b="${k}" d="${b.d}" role="button" tabindex="-1" aria-label="${esc(b.n)}${b.h ? ', has a recorded story' : ''}"/>` : '').join('');
+  // a red dot marks each barangay with a recorded story; it is sized for the zoomed view
+  const r = 3.6 * target()[2] / (svg.getBoundingClientRect().width || 500);
+  $('#bdots').innerHTML = T.list.map(b => b.d && b.h ? `<circle class="bdot" cx="${b.x}" cy="${b.y}" r="${r.toFixed(2)}"/>` : '').join(''); roving(); }
+// one barangay is in the Tab order at a time; the arrow keys move between them
+function roving() { const all = [...bLayer.children]; all.forEach(p => p.setAttribute('tabindex', -1)); (bEl(state.brgy) || all[0])?.setAttribute('tabindex', 0); }
+function tipAt(el, text) { const m = svg.getScreenCTM(); if (!el || !m) return; const box = tip.parentNode.getBoundingClientRect(), bb = el.getBBox();
+  tip.textContent = text; tip.hidden = false; const half = tip.offsetWidth / 2 + 4;
+  tip.style.left = Math.min(Math.max(m.a * (bb.x + bb.width / 2) + m.e - box.left, half), box.width - half) + 'px'; tip.style.top = Math.max(m.d * bb.y + m.f - box.top, 38) + 'px'; }
+function showTip(k) { const b = townData(state.town)?.list[k]; if (b) tipAt(bEl(k), b.n); }
+function hideTip() { tip.hidden = true; }
+function pickBrgy(k, from) { const T = townData(state.town); if (!T) return;
+  state.brgy = state.brgy === k && from === 'list' ? -1 : k;                     // pressing an open row in the list closes it again
+  const b = T.list[state.brgy]; bSel.setAttribute('d', b?.d || ''); roving();
+  if (b && bq && !b.n.toLowerCase().includes(bq.trim().toLowerCase())) { bq = ''; if ($('#bq')) $('#bq').value = ''; }
+  bList(); hintText();
+  if (from === 'list') focusOn($(`#blist [data-b="${k}"]`));
+  else if (b && innerWidth >= 861) $('#blist li.on')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
+bLayer.addEventListener('click', e => { const p = e.target.closest('[data-b]'); if (p) pickBrgy(+p.dataset.b, 'map'); });
+bLayer.addEventListener('pointerover', e => { const p = e.target.closest('[data-b]'); if (p && e.pointerType === 'mouse') showTip(+p.dataset.b); });
+bLayer.addEventListener('pointerout', hideTip);
+bLayer.addEventListener('focusin', e => { const p = e.target.closest('[data-b]'); if (p) showTip(+p.dataset.b); });
+bLayer.addEventListener('focusout', hideTip);
+bLayer.addEventListener('keydown', e => { const p = e.target.closest('[data-b]'); if (!p) return; const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickBrgy(+p.dataset.b, 'map'); }
+  else if (step) { e.preventDefault(); const all = [...bLayer.children], next = all[(all.indexOf(p) + step + all.length) % all.length]; all.forEach(x => x.setAttribute('tabindex', x === next ? 0 : -1)); next.focus({ preventScroll: true }); } });
+function hintText() { const T = townData(state.town);
+  if (state.town < 0) { mapBack.hidden = true; mapTitle.innerHTML = `Antique<span>${towns.length} towns. North is up, the sea is to the west.</span>`; hint.innerHTML = '<span>Choose a town to zoom in and see its barangays.</span>'; return; }
+  const t = towns[state.town], b = T?.list[state.brgy]; mapBack.hidden = false;
+  mapTitle.innerHTML = `${esc(t.name)}<span>${T ? T.list.length + ' barangays' : failed ? 'The barangays could not be loaded' : 'Loading the barangays'}</span>`;
+  hint.innerHTML = b ? `<span><b>${esc(b.n)}</b>${b.p != null ? ' ' + num(b.p) + ' people in 2020' : ''}</span><button class="btn small" data-read>${b.h ? 'Read its story' : 'See it in the list'}</button>`
+    : T ? `<span>${T.told ? `<i class="key"></i>${T.told} of ${T.list.length} barangays have a recorded story. ` : ''}Choose a barangay.</span><button class="btn small phone" data-about>About ${esc(t.name)}</button>`
+    : `<span>${failed ? 'Check your connection and choose the town again.' : ''}</span>`; }
+hint.onclick = e => { if (e.target.closest('[data-read]')) { const li = $('#blist li.on'); if (li) { settle(); li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); focusOn(li.querySelector('button')); } }
+  else if (e.target.closest('[data-about]')) { show($('#panel')); focusOn($('#panel h3')); } };
+mapBack.onclick = () => { const was = state.town; pick(-1); focusOn(groups[was]); };
+// Escape steps back out to the whole province while the map is on screen or in use
+addEventListener('keydown', e => { if (e.key !== 'Escape' || state.town < 0 || e.target.matches?.('input') || $('#reader').open || $('#top').classList.contains('open')) return;
+  const r = $('#mapbox').getBoundingClientRect(), inside = $('#explore').contains(document.activeElement); if (!inside && (r.bottom < 0 || r.top > innerHeight)) return;
+  const was = state.town; pick(-1); if (inside) focusOn(groups[was]); });
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'source'; } };
+const srcs = list => list.map(u => `<a href="${esc(u)}">${esc(host(u))}</a>`).join(', ');
+function leadHTML(T) { if (!T) return `<p class="fine2">${failed ? 'Who leads the town and its barangays could not be loaded. Check your connection and choose the town again.' : 'Loading who leads the town, and its barangays.'}</p>`;
+  return `<h4>Who leads the town</h4><div class="lead2">${T.lead.map(l => `<div><span class="role">${esc(l.role)}, elected May 2025</span><b>${esc(l.name)}</b>${l.src.length ? `Source: ${srcs(l.src)}${l.basis ? ' (' + esc(l.basis) + ')' : ''}.` : ''}${l.note ? `<span class="warn">${esc(l.note)}</span>` : ''}</div>`).join('')}</div>
+    <p class="fine2">Names are given as the linked sources give them. Confirm with the municipal hall before you rely on one.</p>`; }
+function histHTML(T) { return T?.history ? `<h4>How the town began</h4><p>${esc(T.history)}</p>${T.hsrc.length ? `<p class="fine2">Source: ${srcs(T.hsrc)}</p>` : ''}` : ''; }
+function brgyHTML(T, t) { if (!T) return '';
+  return `<h4 id="bTitle" tabindex="-1">The ${T.list.length} barangays of ${esc(t.name)}</h4><p class="fine2" style="margin:0 0 .9rem">Population is from the 2020 census. Published histories were found for ${T.told} of ${T.list.length} barangays here. They are marked Story, and each links to its source. No stories were made up for the rest.</p>
+    <div class="bhead"><input id="bq" type="search" placeholder="Find a barangay" aria-label="Find a barangay in ${esc(t.name)}" value="${esc(bq)}">${T.told && T.told < T.list.length ? `<button id="bOnly" aria-pressed="${bOnly}">With a story (${T.told})</button>` : ''}</div><ul class="blist" id="blist" aria-label="Barangays of ${esc(t.name)}"></ul>`; }
+function bList() { const T = townData(state.town), ul = $('#blist'); if (!T || !ul) return; const q = bq.trim().toLowerCase();
+  ul.innerHTML = T.list.map((b, k) => { const on = k === state.brgy; if (!on && ((bOnly && !b.h) || (q && !b.n.toLowerCase().includes(q)))) return '';
+    return `<li class="${on ? 'on' : ''}"><button data-b="${k}" aria-expanded="${on}"><span>${esc(b.n)}</span>${b.h ? '<span class="tag">Story</span>' : ''}<span class="pop">${b.p != null ? num(b.p) + ' people' : ''}</span></button>${on ? `<div class="bh">${b.h ? `<p>${esc(b.h)}</p><p class="src">Source: ${srcs(b.s)}</p>` : '<p>No published history was found for this barangay, so none is told here.</p>'}</div>` : ''}</li>`; }).join('') || '<li id="bempty">No barangay matches.</li>'; }
+function fillTown() { if (state.town < 0) return; const T = townData(state.town); $('#leadSlot').innerHTML = leadHTML(T); $('#histSlot').innerHTML = histHTML(T); $('#brgySlot').innerHTML = brgyHTML(T, towns[state.town]); bList(); }
+function pick(i) { const same = i === state.town; state.town = i; if (!same) { state.brgy = -1; bq = ''; bOnly = false; failed = false; } paint(); panel();
+  if (!same) { drawBrgys(); zoom(); } hintText();
+  if (i >= 0 && !townData(i)) loadTown(i).then(() => { if (state.town === i) { drawBrgys(); fillTown(); hintText(); settle(); } }, () => { if (state.town === i) { failed = true; fillTown(); hintText(); } }); }
+// zoomed in, the neighbouring towns have no printed names, so each says its name when pointed at or focused
+groups.forEach((g, i) => { const say = e => { if (state.town >= 0 && state.town !== i && (e.type === 'focus' || e.pointerType === 'mouse')) tipAt(g, towns[i].name); };
+  g.addEventListener('pointerenter', say); g.addEventListener('focus', say); g.addEventListener('pointerleave', hideTip); g.addEventListener('blur', hideTip); });
+groups.forEach((g, i) => { g.onclick = () => pick(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }; });
+$('#panel').addEventListener('input', e => { if (e.target.id === 'bq') { bq = e.target.value; bList(); } });
+// pointing at a row in the list lights the same barangay on the map
+$('#panel').addEventListener('pointerover', e => { const b = e.target.closest('#blist [data-b]'); bLayer.querySelector('.hot')?.classList.remove('hot'); if (b && e.pointerType === 'mouse') { bEl(+b.dataset.b)?.classList.add('hot'); if (innerWidth >= 861) showTip(+b.dataset.b); } else hideTip(); });
+$('#panel').addEventListener('pointerleave', () => { bLayer.querySelector('.hot')?.classList.remove('hot'); hideTip(); });
 // these parts are rebuilt when something in them is pressed, so keyboard focus is put back on what replaced it
 const focusOn = el => el?.focus({ preventScroll: true });
-$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'); if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0) show(innerWidth < 861 ? $('#panel') : $('.mapgrid')); } };
+$('#panel').onclick = e => { const b = e.target.closest('[data-i]'), tr = e.target.closest('[data-trip]'), br = e.target.closest('#blist [data-b]');
+  if (tr) { toggleTrip(tr.dataset.trip); focusOn($('#panel [data-trip]')); } else if (br) pickBrgy(+br.dataset.b, 'list');
+  else if (e.target.id === 'bOnly') { bOnly = !bOnly; e.target.setAttribute('aria-pressed', bOnly); bList(); }
+  else if (b) { pick(+b.dataset.i); focusOn($('#panel h3')); if (+b.dataset.i < 0 || innerWidth < 861) show($('.mapgrid')); } };
 
 /* ---------- the trip ---------- */
 const R = 6371, rad = d => d * Math.PI / 180;
@@ -123,9 +212,9 @@ function trip() {
   const land = stops.filter(t => t.name !== 'Caluya'), hrs = d / 40, own = names.filter(n => (C.road_estimated || []).includes(n));
   box.innerHTML = `<h3 tabindex="-1">My trip</h3><small>Stops are listed north to south.</small><ol style="--n:${stops.length}">${stops.map(t => `<li><span>${esc(t.name)}</span><button data-rm="${esc(t.name)}" aria-label="Remove ${esc(t.name)}">×</button></li>`).join('')}</ol>
     ${land.length > 1 && d > 0 ? `<p class="est">About ${Math.round(d)} km of road, ${hrs < .8 ? 'under an hour' : 'roughly ' + (hrs < 1.3 ? 'an hour' : (Math.round(hrs * 2) / 2) + ' hours')} of driving.</p><small>From road distances measured from San Jose de Buenavista, at an easy 40 km an hour. ${land.length < stops.length ? 'Caluya is reached only by boat, so allow much longer.' : 'Mountain roads take longer.'}</small>${own.length ? `<small>The distance to ${esc(own.join(' and '))} is our own estimate from the map, not a measured road distance.</small>` : ''}` : land.length < stops.length ? '<p class="est">Caluya is reached only by boat.</p>' : '<p class="est">Add one more stop to see the distance.</p>'}
-    <div class="row"><button class="btn" id="tripCopy">Copy my route</button><button class="btn line" id="tripClear">Start over</button><a class="btn line" href="#mapbox">See it on the map</a></div>`;
+    <div class="row"><button class="btn" id="tripCopy">Copy my route</button><button class="btn line" id="tripClear">Start over</button><a class="btn line" href="#mapbox" id="tripMap">See it on the map</a></div>`;
 }
-$('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]');
+$('#trip').onclick = async e => { const rm = e.target.closest('[data-rm]'); if (e.target.id === 'tripMap') pick(-1);       // the whole route is only on the province map
   if (rm) { const k = [...$('#trip').querySelectorAll('[data-rm]')].indexOf(rm); toggleTrip(rm.dataset.rm); const left = $('#trip').querySelectorAll('[data-rm]'); focusOn(left[Math.min(k, left.length - 1)] || $('#trip h3')); }
   else if (e.target.id === 'tripClear') { state.trip = []; save(); paint(); panel(); trip(); spots(); focusOn($('#trip h3')); }
   else if (e.target.id === 'tripCopy') { const names = state.trip.map(idOf).sort((a, b) => a - b).map(i => towns[i].name), b = e.target, text = 'My Antique route, north to south: ' + names.join(' → '); let ok = false;
@@ -144,22 +233,41 @@ const TYPES = [...new Set(C.top_spots.map(s => s.type))]; let spotType = 'all';
 $('#spotFilters').innerHTML = [['all', 'All']].concat(TYPES.map(t => [t, t[0].toUpperCase() + t.slice(1)])).map(t => `<button data-t="${esc(t[0])}" aria-pressed="${t[0] === 'all'}">${esc(t[1])}</button>`).join('');
 $('#spotFilters').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; spotType = b.dataset.t; [...$('#spotFilters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); spots(); };
 const hasPhoto = s => PH.items[PH.spots[s.name]] ? 1 : 0;
-function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
+function spots() { $('#spotGrid').innerHTML = C.top_spots.filter(s => spotType === 'all' || s.type === spotType).sort((a, b) => hasPhoto(b) - hasPhoto(a)).map(s => `<article class="spot wv-b" data-type="${esc(s.type)}">${fig(PH.spots[s.name])}<div class="body"><span class="type">${esc(s.type[0].toUpperCase() + s.type.slice(1))} in ${esc(s.town)}</span><h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
   <div class="row">${idOf(s.town) >= 0 ? `<button data-show="${idOf(s.town)}">Show on the map</button><button data-trip="${esc(s.town)}"${state.trip.includes(s.town) ? ` aria-label="Remove ${esc(s.town)} from my trip">Remove from my trip` : '>Add ' + esc(s.town) + ' to my trip'}</button>` : ''}</div></div></article>`).join(''); }
 $('#spotGrid').onclick = e => { const s = e.target.closest('[data-show]'), t = e.target.closest('[data-trip]'); if (s) { pick(+s.dataset.show); show($('.mapgrid')); }
   else if (t) { const k = [...$('#spotGrid').children].indexOf(t.closest('.spot')); toggleTrip(t.dataset.trip); focusOn($('#spotGrid').children[k]?.querySelector('[data-trip]')); } };
 spots();      // drawn here, before the motion below looks for the cards
 
 /* ---------- ready-made routes ---------- */
-$('#routeList').innerHTML = C.routes.map((r, i) => `<details class="route"${i ? '' : ' open'}><summary><h3>${esc(r.name)}</h3><span>${r.days} ${r.days === 1 ? 'day' : 'days'}</span></summary><div class="in"><p>${esc(r.for || '')}</p><ol>${r.stops.map(s => `<li><b>${esc(s.town)}.</b> ${esc(s.do)}</li>`).join('')}</ol>${r.notes ? `<p><small>${esc(r.notes)}</small></p>` : ''}<p style="margin-top:.9rem"><button class="btn" data-route="${i}">Use this route</button></p></div></details>`).join('');
-$('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (!b) return; state.trip = [...new Set([...state.trip, ...C.routes[+b.dataset.route].stops.map(s => s.town).filter(n => idOf(n) >= 0)])]; save(); paint(); panel(); trip(); spots(); b.textContent = 'Added to my trip'; setTimeout(() => b.textContent = 'Use this route', 2200); drawRoute(); };
+$('#routeList').innerHTML = C.routes.map((r, i) => `<details class="route wv-b"${i ? '' : ' open'}><summary><h3>${esc(r.name)}</h3><span>${r.days} ${r.days === 1 ? 'day' : 'days'}</span></summary><div class="in"><p>${esc(r.for || '')}</p><ol>${r.stops.map(s => `<li><b>${esc(s.town)}.</b> ${esc(s.do)}</li>`).join('')}</ol>${r.notes ? `<p><small>${esc(r.notes)}</small></p>` : ''}<p style="margin-top:.9rem"><button class="btn" data-route="${i}">Use this route</button></p></div></details>`).join('');
+function useRoute(i, b) { const was = b.textContent; state.trip = [...new Set([...state.trip, ...C.routes[i].stops.map(s => s.town).filter(n => idOf(n) >= 0)])]; save(); paint(); panel(); trip(); spots(); b.textContent = 'Added to my trip'; setTimeout(() => b.textContent = was, 2200); drawRoute(); }
+$('#routeList').onclick = e => { const b = e.target.closest('[data-route]'); if (b) useRoute(+b.dataset.route, b); };
+
+/* ---------- the weaving feature ---------- */
+// the words are the research file's own; the one sentence about the malong only says how the two garments relate
+const WV = C.weaving, CLOTHS = [['red', 'Red'], ['indigo', 'Indigo'], ['earth', 'Earth'], ['forest', 'Forest'], ['night', 'Night']];
+if (WV) {
+  $('#weavePhoto').innerHTML = fig(PH.spots['Bagtason patadyong weavers']); if (!$('#weavePhoto').firstChild) $('.clothframe').hidden = true;
+  $('#weaveLead').textContent = WV.lead;
+  $('#weaveBody').innerHTML = `<p class="say">${esc(WV.story)} Visitors sometimes call it a malong. The malong is the tube garment of Mindanao. The patadyong is Antique’s own tube skirt, worn like a malong.</p><ul class="wpoints">${WV.points.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('')}</ul>`;
+  $('#weaveRow').innerHTML = `<button class="btn" id="weaveShow">Find ${esc(WV.barangay)} on the map</button><button class="btn line" id="weaveRoute">Add the ${esc(WV.route)} to my trip</button>`;
+  $('#weaveShow').onclick = () => { const i = idOf(WV.town); pick(i); show($('.mapgrid')); loadTown(i).then(() => { const k = townData(i).list.findIndex(b => b.n === WV.barangay); if (state.town === i && k >= 0 && state.brgy !== k) pickBrgy(k, 'weave'); }, () => {}); };
+  $('#weaveRoute').onclick = e => useRoute(WV.route_i, e.currentTarget);
+  // the sampaguita: eight petals around a centre, set where the plain squares of the check fall
+  const petal = a => `<path transform="rotate(${a})" d="M0-3.5 3-9 0-16-3-9z"/>`, flower = (x, y) => `<g transform="translate(${x} ${y})">${[0, 45, 90, 135, 180, 225, 270, 315].map(petal).join('')}<rect x="-1.6" y="-1.6" width="3.2" height="3.2" transform="rotate(45)"/></g>`;
+  $('#loom').innerHTML = `<div><h3>The checks on this site</h3><p>Every woven band, frame and edge on these pages is drawn in code after patadyong checks: one set of stripes laid twice, upright and across, so the colours cross as threads do on a loom. The indigo and earth cloths follow the two checked pieces in the photograph, and the small flowers stand in for the sampaguita design.</p>
+    <div class="chips" id="cloths" role="group" aria-label="Choose a cloth">${CLOTHS.map((c, i) => `<button data-cloth="${c[0]}" aria-pressed="${!i}"><i class="wv w-${c[0]}"></i>${c[1]}</button>`).join('')}</div></div>
+    <div class="swatchbig wv w-red" id="swatch" role="img" aria-label="A patadyong check drawn in code, with sampaguita flowers"><svg aria-hidden="true"><defs><pattern id="sampa" x="-75" y="-75" width="300" height="300" patternUnits="userSpaceOnUse" fill="var(--we)">${flower(75, 75)}${flower(225, 225)}</pattern></defs><rect width="100%" height="100%" fill="url(#sampa)"/></svg></div>`;
+  $('#cloths').onclick = e => { const b = e.target.closest('[data-cloth]'); if (!b) return; [...$('#cloths').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('#swatch').className = 'swatchbig wv w-' + b.dataset.cloth; };
+} else $('#weaving').hidden = true;
 
 /* ---------- capital, history, language, made here ---------- */
 $('#capAbout').textContent = C.capital_focus.about; $('#capPhoto').innerHTML = fig(PH.capital);
 $('#walk').innerHTML = C.capital_focus.walk.map(w => `<li><div><b>${esc(w.stop)}</b>${esc(w.what)}</div></li>`).join('');
-$('#timeline').innerHTML = C.history.map(h => `<article><p class="when">${esc(h.when)}</p>${h.is_legend ? '<span class="legend">Legend</span>' : ''}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></article>`).join('');
+$('#timeline').innerHTML = C.history.map(h => `<article class="wv-b"><p class="when">${esc(h.when)}</p>${h.is_legend ? '<span class="legend">Legend</span>' : ''}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></article>`).join('');
 $('#langAbout').textContent = C.language.about;
-$('#phrases').innerHTML = C.language.phrases.map((p, i) => `<button class="flip" data-p="${i}" aria-pressed="false"><b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span></button>`).join('');
+$('#phrases').innerHTML = C.language.phrases.map((p, i) => `<button class="flip wv-a" data-p="${i}" aria-pressed="false"><b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span></button>`).join('');
 $('#phrases').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const p = C.language.phrases[+b.dataset.p], on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
   b.innerHTML = on ? `<b>${esc(p.english)}</b><span>${esc(p.kinaraya)}${p.note ? (/[.!?]$/.test(p.kinaraya) ? ' ' : '. ') + esc(p.note) : ''}</span>` : `<b>${esc(p.kinaraya)}</b><span>Tap to see what it means</span>`; };
 let score = 0, asked = 0;
@@ -178,7 +286,7 @@ let month = new Date().getMonth(); if (!fests.some(f => f.months.includes(month)
 const undated = fests.filter(f => !f.months.length);
 $('#months').innerHTML = MONTHS.map((m, i) => `<button data-m="${i}" class="${fests.some(f => f.months.includes(i)) ? 'has' : ''}" aria-label="${m}">${m.slice(0, 3)}</button>`).join('') + (undated.length ? '<button data-m="12" class="wide">Dates to confirm</button>' : '');
 function festivals() { [...$('#months').children].forEach((b, i) => b.setAttribute('aria-pressed', i === month)); const list = month === 12 ? undated : fests.filter(f => f.months.includes(month));
-  $('#festList').innerHTML = list.length ? list.map(f => `<article><h3>${esc(f.name)}</h3><p class="where">${esc(f.town)}${f.when ? ', ' + esc(f.when) : ''}</p><p>${esc(f.about || 'Ask the municipal tourism office for this year’s dates.')}</p></article>`).join('') : `<article><h3>A quiet month</h3><p>No big festival is listed for ${MONTHS[month]}. It is a good time for the islands and the mountains.</p></article>`; }
+  $('#festList').innerHTML = list.length ? list.map(f => `<article class="wv-b"><h3>${esc(f.name)}</h3><p class="where">${esc(f.town)}${f.when ? ', ' + esc(f.when) : ''}</p><p>${esc(f.about || 'Ask the municipal tourism office for this year’s dates.')}</p></article>`).join('') : `<article class="wv-b"><h3>A quiet month</h3><p>No big festival is listed for ${MONTHS[month]}. It is a good time for the islands and the mountains.</p></article>`; }
 $('#months').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { month = +b.dataset.m; festivals(); } };
 
 /* ---------- guide, blog, sources ---------- */
@@ -202,6 +310,7 @@ const route = () => { if (location.hash.startsWith('#post-')) openPost(location.
 addEventListener('popstate', () => { route(); if (keepY === null || location.hash.startsWith('#post-')) return;
   const y = keepY, put = () => scrollTo({ top: y, behavior: 'instant' }); keepY = null; put(); requestAnimationFrame(put); setTimeout(put, 60); });
 $('#sources').innerHTML = Object.entries(C.sources || {}).map(([k, v]) => `<p><b>${esc(k[0].toUpperCase() + k.slice(1))}:</b> ${v.map(u => esc(u)).join('; ')}</p>`).join('')
+  + '<p><b>Town leaders, barangays and barangay histories:</b> each name and each history is linked to its own source in the town panels of the map. Barangay populations are 2020 census figures. Barangay and town boundaries: PSA and NAMRIA via github.com/faeldon/philippines-json-maps (MIT).</p>'
   + '<h4>Photographs</h4>' + Object.values(PH.items).map(p => `<p><b>${esc(p.caption)}.</b> “${esc(p.file)}” by ${esc(p.author)}, ${esc(p.licence)}${p.licence_url ? ' (' + esc(p.licence_url) + ')' : ''}, via Wikimedia Commons. ${p.changed ? 'Cropped and resized.' : 'Resized.'} ${esc(p.source)}</p>`).join('');
 
 /* ---------- the menu on phones ---------- */
@@ -229,7 +338,7 @@ if (window.gsap && !calm) {
   document.querySelectorAll('#stats dd').forEach(dd => { const end = +dd.dataset.n, o = { v: 0 }; gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: dd, start: 'top 90%', once: true }, onUpdate: () => dd.textContent = num(Math.round(o.v)) }); });
   gsap.from(groups, { opacity: 0, scale: .6, transformOrigin: '50% 50%', duration: .7, ease: 'back.out(1.6)', stagger: .045, scrollTrigger: { trigger: '#map', start: 'top 95%', once: true } });
   gsap.from('.lab, .leader', { opacity: 0, duration: .6, stagger: .01, delay: .5, scrollTrigger: { trigger: '#map', start: 'top 95%', once: true } });
-  for (const [sel, trig] of [['.spot', '#spotGrid'], ['.route', '#routeList'], ['.flip', '#phrases'], ['.made li', '#made'], ['.post', '#posts'], ['.walk li', '#walk'], ['.guide details', '#guideList']])
+  for (const [sel, trig] of [['.spot', '#spotGrid'], ['.wpoints li', '.wpoints'], ['.route', '#routeList'], ['.flip', '#phrases'], ['.made li', '#made'], ['.post', '#posts'], ['.walk li', '#walk'], ['.guide details', '#guideList']])
     ScrollTrigger.create({ trigger: trig, start: 'top 82%', once: true, onEnter: () => gsap.from(sel, { y: 40, opacity: 0, scale: .96, duration: .8, ease: 'power3.out', stagger: .06, clearProps: 'all' }) });
   // history: on wide screens the page holds still while the timeline slides past
   gsap.matchMedia().add('(min-width: 861px)', () => { const rail = $('#timeline'), story = $('.story'), hint = $('.story .sub'), was = hint.textContent, far = () => rail.scrollWidth - rail.clientWidth;
@@ -240,8 +349,8 @@ if (window.gsap && !calm) {
     return () => { tw.scrollTrigger?.kill(); rail.scrollLeft = 0; rail.style.overflowX = ''; rail.style.scrollSnapType = ''; hint.textContent = was; }; });
   drawRoute = () => { const l = $('#routeLine'), len = l.getTotalLength?.() || 0; if (len) gsap.fromTo(l, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', onComplete: () => l.style.strokeDasharray = '1 9' }); };
   // photographs: big ones drift a little against the scroll, and each settles into place as it arrives
-  gsap.utils.toArray('.intro .ph img, .capital .ph img, .gallery figure:nth-child(5n+1) .ph img').forEach(im => { gsap.set(im, { scale: 1.16 }); gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  gsap.utils.toArray('.gallery figure, .intro .ph, .capital .ph').forEach(el => gsap.from(el, { clipPath: 'inset(14% 0% 14% 0%)', opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  gsap.utils.toArray('.intro .ph img, .capital .ph img, .clothframe .ph img, .gallery figure:nth-child(5n+1) .ph img').forEach(im => { gsap.set(im, { scale: 1.16 }); gsap.fromTo(im, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  gsap.utils.toArray('.gallery figure, .intro .ph, .capital .ph, .clothframe').forEach(el => gsap.from(el, { clipPath: 'inset(14% 0% 14% 0%)', opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
   gsap.to('.slides', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   addEventListener('load', () => ScrollTrigger.refresh());
   // panels, filters and accordions change the page's height, so the scroll positions above are measured again when it does
@@ -250,6 +359,6 @@ if (window.gsap && !calm) {
   settle = () => { clearTimeout(timer); ScrollTrigger.refresh(); lastH = main.offsetHeight; };
 }
 
-paint(); panel(); trip(); quiz(); festivals(); route();
-window.__antique = { state, pick, towns, toggleTrip };
+paint(); panel(); hintText(); trip(); quiz(); festivals(); route();
+window.__antique = { state, pick, pickBrgy, towns, toggleTrip, townData };
 }
