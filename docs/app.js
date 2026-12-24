@@ -360,5 +360,5 @@ if (window.gsap && !calm) {
 }
 
 paint(); panel(); hintText(); trip(); quiz(); festivals(); route();
-window.__antique = { state, pick, pickBrgy, towns, toggleTrip, townData };
+window.__antique = { state, pick, pickBrgy, towns, toggleTrip, townData, VB0 };
 }

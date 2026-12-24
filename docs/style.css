@@ -171,7 +171,7 @@ img{display:block;max-width:100%}
 .route{position:relative;overflow:hidden;margin-bottom:.7rem;padding:0 1.5rem 0 2.2rem;border-radius:8px;background:var(--card)}.route::before{position:absolute;inset:0 auto 0 0;width:10px}
 .route summary{list-style:none;cursor:pointer;padding:1.4rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
 .route summary::-webkit-details-marker{display:none}
-.route summary h3{font-size:1.8rem}.route summary span{font-weight:700;white-space:nowrap;padding:.25rem .8rem;border-radius:99px;background:var(--ink);color:var(--paper);font-size:.88rem}
+.route summary h3{font-size:1.8rem}.route summary span{flex:none;font-weight:700;white-space:nowrap;padding:.25rem .8rem;border-radius:99px;background:var(--ink);color:var(--paper);font-size:.88rem}
 .route .in{padding:0 0 1.5rem;max-width:64ch}
 .route ol{padding-left:1.2rem;display:grid;gap:.55rem;margin:.8rem 0}.route small{color:var(--mute)}
 /* the box is never taller than the window: a long list of stops scrolls inside it, so the estimate and the buttons stay in view */
