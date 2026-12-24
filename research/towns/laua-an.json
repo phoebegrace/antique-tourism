@@ -1,0 +1,298 @@
+{
+  "town": "Laua-an",
+  "mayor": {
+    "name": "Aser S. Baladjay Sr.",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/laua-an"
+  },
+  "vice_mayor": {
+    "name": "John Raph A. Asoy",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/laua-an"
+  },
+  "officials_note": "Rappler tally from the Comelec media server (100% of precincts, 15 May 2025; labelled partial and unofficial) has \"BALADJAY, ASER ONTOY (NPC)\" first for mayor with 10,401 votes and \"ASOY, DOC NONONG (NPC)\" first for vice mayor with 10,551. Full names are from the English Wikipedia infobox (https://en.wikipedia.org/wiki/Laua-an), which gives the vice mayor as Dr. John Raph A. Asoy. The municipal officials page (https://laua-an.gov.ph/latest-issuances/officials/) only shows images labelled 2022-2025. The official Comelec proclamation was not opened. No report of a replacement since was found.",
+  "barangay_count": 40,
+  "barangays": [
+    {
+      "name": "Bagongbayan",
+      "population_2020": 721,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Banban",
+      "population_2020": 187,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bongbongan",
+      "population_2020": 245,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabariwan",
+      "population_2020": 592,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cadajug",
+      "population_2020": 1254,
+      "poblacion": false,
+      "history": "In the week-long celebration of the town's centennial in January 2015, which featured the Pahinis Festival, the Aring Beach Festival was held in Barangay Cadajug on the last night.",
+      "source": "https://en.wikipedia.org/wiki/Laua-an"
+    },
+    {
+      "name": "Canituan",
+      "population_2020": 519,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Capnayan",
+      "population_2020": 358,
+      "poblacion": false,
+      "history": "Mount Igmatongtong, one of the town's listed attractions, is in this barangay.",
+      "source": "https://en.wikipedia.org/wiki/Laua-an"
+    },
+    {
+      "name": "Casit-an",
+      "population_2020": 1157,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Guiamon",
+      "population_2020": 231,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Guinbanga-an",
+      "population_2020": 1850,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Guisijan",
+      "population_2020": 2405,
+      "poblacion": false,
+      "history": "Once part of Bugasong, Guisijan was made a pueblo in 1820 and lost its town status when it was annexed to Laua-an under Act No. 961 on 23 October 1903. Its Immaculate Conception church was established in 1895 and keeps its feast on December 8; a Jose Rizal monument built in 1948 stands in the old municipal plaza.",
+      "source": "https://www.theoldchurches.com/?p=3151 ; https://cmpg.upv.edu.ph/?p=7367"
+    },
+    {
+      "name": "Igtadiao",
+      "population_2020": 319,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Intao",
+      "population_2020": 660,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Jaguikican",
+      "population_2020": 867,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Jinalinan",
+      "population_2020": 184,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lactudan",
+      "population_2020": 247,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Latazon",
+      "population_2020": 429,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Laua-an",
+      "population_2020": 380,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Liberato",
+      "population_2020": 555,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lindero",
+      "population_2020": 1653,
+      "poblacion": false,
+      "history": "A fishing barangay known for pag-obra kang baruto, traditional wooden boat-making, finished with a ritual called daga.",
+      "source": "https://cmpg.upv.edu.ph/heritage-location/antique/laua-an/"
+    },
+    {
+      "name": "Liya-liya",
+      "population_2020": 485,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Loon",
+      "population_2020": 749,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lugta",
+      "population_2020": 869,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lupa-an",
+      "population_2020": 607,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magyapo",
+      "population_2020": 199,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Maria",
+      "population_2020": 1359,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mauno",
+      "population_2020": 553,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Maybunga",
+      "population_2020": 520,
+      "poblacion": false,
+      "history": "Known for Maybunga waterfalls and the Paliwan River at Sitio Sadsadan.",
+      "source": "https://en.wikipedia.org/wiki/Laua-an"
+    },
+    {
+      "name": "Necesito",
+      "population_2020": 263,
+      "poblacion": false,
+      "history": "Also known as Paniatan.",
+      "source": "https://en.wikipedia.org/wiki/Laua-an"
+    },
+    {
+      "name": "Oloc",
+      "population_2020": 1190,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Omlot",
+      "population_2020": 303,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pandanan",
+      "population_2020": 363,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Paningayan",
+      "population_2020": 430,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pascuala",
+      "population_2020": 241,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 2102,
+      "poblacion": true,
+      "history": "Seat of the town, also called Centro. The parish church of Saint Isidore the Worker, established in 1766, is here and keeps its feast on May 15; Estaka Hill gives a view of the poblacion and the Sulu Sea.",
+      "source": "https://www.theoldchurches.com/?p=3154 ; https://en.wikipedia.org/wiki/Laua-an"
+    },
+    {
+      "name": "San Ramon",
+      "population_2020": 170,
+      "poblacion": false,
+      "history": "Home of a family-kept copper agong, about 90 years old, that is played in babaylan rituals.",
+      "source": "https://cmpg.upv.edu.ph/heritage-location/antique/laua-an/"
+    },
+    {
+      "name": "Santiago",
+      "population_2020": 626,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tibacan",
+      "population_2020": 161,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tigunhao",
+      "population_2020": 342,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Virginia",
+      "population_2020": 235,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "Laua-an was formerly called Nalupa Nuevo and was already a pueblo before the Spanish-American War, with Luis Sarmiento as its first capitan; its church was established in 1766. Barbaza and Guisijan were joined to it under Act No. 961 in 1903, the seat of government moved to Barbaza on 1 June 1908, and Laua-an was recognized again as a separate municipality on 1 January 1915 under Executive Order No. 129.",
+  "town_history_source": "https://laua-an.gov.ph/about-laua-an/latest-issuances-2/ ; https://www.theoldchurches.com/?p=3154",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/laua-an.html), total 26,580, 40 barangays, matching the English Wikipedia table and the municipal barangay page (https://laua-an.gov.ph/about-laua-an/barangay/), which has no histories. Spelling differences: the municipality writes Leon for PSA Loon, Jaguiquican for Jaguikican, and Bo. Laua-an for barangay Laua-an. 32 of 40 barangays have no published history that could be opened. The town holds the Pahinis Festival every January, tied to its muscovado sugar making."
+}

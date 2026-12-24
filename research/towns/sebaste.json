@@ -1,0 +1,88 @@
+{
+  "town": "Sebaste",
+  "mayor": {
+    "name": "January C. Padpad",
+    "source": "https://ph.rappler.com/elections/2025/local-race/embed/antique/sebaste"
+  },
+  "vice_mayor": {
+    "name": "Jonathan A. \"Natan\" Dioso",
+    "source": "https://ph.rappler.com/elections/2025/local-race/embed/antique/sebaste"
+  },
+  "officials_note": "Rappler's count from the Comelec media server (100% of precincts, 15 May 2025, labelled partial and unofficial) has PADPAD, JANUARY (NPC) first for mayor with 6,817 votes against 4,369 for Azucena, and DIOSO, NATAN (IND) first for vice mayor with 8,635 votes against 2,129 for Rendon. Full names (January C. Padpad, Jonathan A. Dioso) are from the Wikipedia infobox, which agrees with the count; a search result snippet of a July 2025 PSA Antique news item (page itself returned 403) also names January C. Padpad as Municipal Mayor. That 'Natan' on the ballot is Jonathan A. Dioso rests on Wikipedia only. No official proclamation article was opened, and no report of any replacement or suspension since the election was found.",
+  "barangay_count": 10,
+  "barangays": [
+    {
+      "name": "Abiera",
+      "population_2020": 2938,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Aguila",
+      "population_2020": 1450,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Alegre",
+      "population_2020": 657,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Aras-asan",
+      "population_2020": 1810,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967. The law spells it 'Arasasan'.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Bacalan",
+      "population_2020": 2400,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Callan",
+      "population_2020": 2052,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Idio",
+      "population_2020": 2276,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967. The law spells it 'Ydio'.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Nauhon",
+      "population_2020": 1030,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "P. Javier",
+      "population_2020": 321,
+      "poblacion": false,
+      "history": "One of the ten barrios separated from Culasi and Pandan to form the Municipality of Sebaste under Republic Act No. 4870, approved 8 May 1967.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1967/ra_4870_1967.html"
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 3882,
+      "poblacion": true,
+      "history": "Republic Act No. 4870 (1967) set the seat of the new town's government at barrio Sebaste. The law's ten barrios match today's ten barangays except that 'Sebaste' appears where Poblacion now is, so this is taken to be the same place. A church history says the settlement was formerly called Ipayo after the river that runs through it and was renamed for Sebastea, the home town of its patron St. Blaise; its church was established on 25 August 1897 and the feast on 3 February draws pilgrims.",
+      "source": "https://www.theoldchurches.com/?p=3177"
+    }
+  ],
+  "town_history": "Sebaste was formerly called Ipayo, after its river, and was renamed for Sebastea, the home town of its patron St. Blaise; it formerly belonged to Pandan. President Macapagal created the municipality by Executive Order No. 99 on 26 September 1964, the order was later voided by the Supreme Court, and the town was finally created by Republic Act No. 4870, approved 8 May 1967, from ten barrios of Culasi and Pandan.",
+  "town_history_source": "https://www.theoldchurches.com/?p=3177",
+  "notes": "10 barangays, matching the PSA count and the ten barrios named in RA 4870 (also https://lawphil.net/executive/execord/eo1964/eo_99_1964.html for the 1964 order). The barangay histories here are only the legal founding fact from RA 4870; no source was found on how any Sebaste barangay got its name, its fiesta or other local history. Treating RA 4870's 'barrio Sebaste' as today's Poblacion is my reading of the list (ten barrios, ten barangays), not a statement in the source. PSA/PhilAtlas spell it 'Aras-asan'; Wikipedia uses 'Aras-Asan'. The town fiesta of St. Blaise is 3 February (Wikipedia and theoldchurches.com). 2020 census barangay populations are from PhilAtlas (PSA 2020 Census figures); the Wikipedia town page table carries the 2015 and 2010 figures, not 2020. Sceptic check (23 Dec 2026): 'long under Pandan' changed to 'formerly belonged to Pandan' and 'parish founded' changed to 'church established', to match the wording of the church history. The lawphil text of RA 4870 was opened and lists the ten barrios as stated."
+}

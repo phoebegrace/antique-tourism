@@ -1,0 +1,151 @@
+{
+  "town": "Libertad",
+  "mayor": {
+    "name": "Maribeth Laserna",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/libertad"
+  },
+  "vice_mayor": {
+    "name": "Mary Jean Te",
+    "source": "https://tribune.net.ph/2026/07/04/whale-shark-tours-launched"
+  },
+  "officials_note": "Mayor: Rappler tally of Comelec media-server data (100% of precincts, 15 May 2025; labelled partial and unofficial) shows LASERNA, MARIBETH (NPC) first with 5,032 votes; \"Maribeth Laserna\" is the ballot name and her full legal name was not confirmed in any source opened. Vice mayor: the same tally shows TE, BEBOT (NPC) first with 6,947 votes, and a Daily Tribune report (URL dated 4 July 2026, bylined 5 July 2026 Philippine time) names \"Libertad Vice Mayor Mary Jean Te\". The English Wikipedia infobox is out of date (still lists Mary Jean N. Te as mayor and Jeolito D. Mateo as vice mayor, the pre-2025 officials). No official Comelec proclamation page was opened. No report of replacement, suspension or succession was found. That 'Bebot Te' on the ballot is Mary Jean Te is inferred from the Tribune report naming her as vice mayor in July 2026; no source opened states the nickname outright.",
+  "barangay_count": 19,
+  "barangays": [
+    {
+      "name": "Barusbus",
+      "population_2020": 1245,
+      "poblacion": false,
+      "history": "Bato Beach is in Purok 1, Barusbus.",
+      "source": "https://sites.google.com/view/my-hometown-libertad-antique/home"
+    },
+    {
+      "name": "Bulanao",
+      "population_2020": 430,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Este",
+      "population_2020": 1178,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Weste",
+      "population_2020": 1164,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Codiong",
+      "population_2020": 557,
+      "poblacion": false,
+      "history": "A local history account names Carajon (Codiong) as the site of one of four wooden mills built in the area during the Spanish era.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "Cubay",
+      "population_2020": 1072,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcagay",
+      "population_2020": 545,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Inyawan",
+      "population_2020": 456,
+      "poblacion": false,
+      "history": "A local history account says the Spanish-era barrio of Inyawan was first at Patipos, and that heavy taxes and forced labor drove people away until it was considered abandoned, locally Inaywan or Binaya-an, from which the name Inyawan came. The same account also uses Inyawan as an older name for the Libertad locality, so this may describe the old town site rather than only the present barangay.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "Lindero",
+      "population_2020": 612,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Maramig",
+      "population_2020": 323,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pajo",
+      "population_2020": 683,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Panangkilon",
+      "population_2020": 559,
+      "poblacion": false,
+      "history": "A local history account says Malatibok, now part of Panangkilon, was the site of one of four wooden mills built in the area during the Spanish era.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "Paz",
+      "population_2020": 760,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pucio",
+      "population_2020": 621,
+      "poblacion": false,
+      "history": "A local history account says revolutionary General Leandro Fullon and his men landed at Pucio Point in 1898.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "San Roque",
+      "population_2020": 1185,
+      "poblacion": false,
+      "history": "A local history account says the barrio was called Nabat-a until General Leandro Fullon renamed it San Roque, after his 1898 landing at Pucio Point.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "Taboc",
+      "population_2020": 1360,
+      "poblacion": false,
+      "history": "A local history account says Taboc was among the barrios burned by Japanese forces during the occupation in World War II.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    },
+    {
+      "name": "Tinigbas",
+      "population_2020": 1237,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tinindugan",
+      "population_2020": 521,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Union",
+      "population_2020": 2999,
+      "poblacion": false,
+      "history": "A local history account says the barrio was called Nipa until General Leandro Fullon renamed it Union, after his 1898 landing at Pucio Point. Ma-anghit Cave and Bungan-Bungan Spring are in Union.",
+      "source": "https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html"
+    }
+  ],
+  "town_history": "Libertad was a barrio of Pandan until Executive Order No. 253, issued on 5 August 1949, made it a separate municipality. A local history account says the town was inaugurated on 10 October 1949 and that the name Libertad dates from the liberation from Japanese rule in 1945.",
+  "town_history_source": "https://en.wikipedia.org/wiki/Libertad,_Antique",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/libertad.html), total 17,507; list matches the 19 barangays on the Wikipedia page. Barangay histories come from one personal blog post of 2009 (https://libertadnon.blogspot.com/2009/01/brief-history-of-libertad-antique.html), which is not an official source and contains a date typo (it gives the executive order date as August 6, 1969; Wikipedia, citing the Official Gazette, gives 5 August 1949; the Official Gazette page itself returned 403). The second sentence of town_history is from that blog. The blog also says General Fullon organized a revolutionary municipal government of Libertad in November 1898 and renamed Tinawagan to Patira; Patira is not a present barangay. The blog uses \"Inyawan\" both for the barrio and as an older name for the Libertad locality, so the Inyawan entry may partly describe the town center rather than only the present barangay. Present-day attractions are from a student-made Google Sites page (https://sites.google.com/view/my-hometown-libertad-antique/home), which also says the Banigan Festival (banig mat weaving) is held 14 to 16 March. No patron fiestas found per barangay. 11 of 19 barangays have no history. Sceptic check (23 Dec 2026): the guerrilla-activity sentence was removed from Inyawan because the blog says 'Libertad, or Inyawan' was the center, meaning the town. The blog does not date the renaming of Nipa and Nabat-a to 1898 exactly; it says Fullon renamed them after the events following his 1898 landing, so the entries now say that. The Google Sites page prints the festival dates once as 'March 14-46' (a typo) and once as March 14 to 16."
+}

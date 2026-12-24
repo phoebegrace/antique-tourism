@@ -1,0 +1,95 @@
+{
+  "town": "Belison",
+  "mayor": {
+    "name": "Christopher H. Piccio",
+    "source": "https://www.panaynews.net/antiques-18-towns-elect-new-and-returning-mayors/"
+  },
+  "vice_mayor": {
+    "name": "Acay Jacaba",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/belison"
+  },
+  "officials_note": "Mayor: Panay News (21 May 2025, 'official results') reports Christopher Piccio re-elected with 4,926 votes over Darell Dela Flor (3,810); the middle initial H. is from Wikipedia's infobox. Vice mayor: Rappler's Comelec media-server count (100% of precincts, 15 May 2025, labelled partial/unofficial) has Acay Jacaba (Aksyon) first with 4,555 votes over Elfe Otayde (3,919); the C4GG officials portal (https://www.c4gg.net/officials/acay-jacaba) lists him as Vice Mayor of Belison from 30 June 2025 to present. No official proclamation document or municipal page could be opened (belisonantique.gov.ph refused requests), so treat the vice mayor as likely, not officially confirmed. A 2023 SunStar report names the previous-term vice mayor as Reynaldo Jacaba; I did not open a source confirming 'Acay' is his nickname. Wikipedia's infobox still shows Darell B. dela Flor as vice mayor, which conflicts with the 2025 count (dela Flor ran for mayor and lost). No report of any replacement since June 2025 was found. Sceptic check (23 Dec 2026): Panay News and the Rappler page were re-opened and say what is reported here; Rappler's ballot name for the mayor is 'PICCIO, TOPHER (AKSYON)'.",
+  "barangay_count": 11,
+  "barangays": [
+    {
+      "name": "Borocboroc",
+      "population_2020": 1283,
+      "poblacion": false,
+      "history": "Listed (as \"Boroc-boroc\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Buenavista",
+      "population_2020": 602,
+      "poblacion": false,
+      "history": "One of the eleven barrios of Patnongon separated to form Belison under Executive Order No. 421 (10 March 1961). Wikipedia's town article says families fled to Guinobatan Cave in the hills of Buenavista during Japanese air raids in World War II (that passage is not footnoted).",
+      "source": "https://en.wikipedia.org/wiki/Belison"
+    },
+    {
+      "name": "Concepcion",
+      "population_2020": 1275,
+      "poblacion": false,
+      "history": "Listed (as \"Concepcion\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Delima",
+      "population_2020": 793,
+      "poblacion": false,
+      "history": "Listed (as \"Delima\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Ipil",
+      "population_2020": 834,
+      "poblacion": false,
+      "history": "Listed (as \"Ipil\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Maradiona",
+      "population_2020": 1550,
+      "poblacion": false,
+      "history": "Listed (as \"Maradiona\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Mojon",
+      "population_2020": 637,
+      "poblacion": false,
+      "history": "Listed (as \"Mojon\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 4504,
+      "poblacion": true,
+      "history": "The seat of the municipal government and the town's only urban barangay; on the municipal seal it is the largest of the eleven stars.",
+      "source": "https://en.wikipedia.org/wiki/Belison"
+    },
+    {
+      "name": "Rombang",
+      "population_2020": 1084,
+      "poblacion": false,
+      "history": "Listed (as \"Rombang\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    },
+    {
+      "name": "Salvacion",
+      "population_2020": 516,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sinaja",
+      "population_2020": 1051,
+      "poblacion": false,
+      "history": "Listed (as \"Sinaja\") among the eleven barrios of Patnongon that Executive Order No. 421 of 10 March 1961 separated to form the new municipality of Belison.",
+      "source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html"
+    }
+  ],
+  "town_history": "Belison was a barrio of Patnongon until Executive Order No. 421, signed by President Carlos P. Garcia on 10 March 1961, separated eleven barrios (Belison, Maradiona, Delima, Buenavista, Rombang, Sinaja, Boroc-boroc, Ipil, Mojon, Concepcion and Cotcot) into a new municipality with its seat at the barrio of Belison. Wikipedia's town article describes it as the smallest (in area and population) and youngest municipality of Antique.",
+  "town_history_source": "https://www.lawphil.net/executive/execord/eo1961/eo_421_1961.html",
+  "notes": "Barangay list and PSGC codes from Wikipedia's PSGC table (11, matches the official count). 2020 populations from PhilAtlas barangay table (sum 14,129 = the 2020 census total); Wikipedia's own table shows other census years. EO 421 lists barrios named Belison and Cotcot, while today's PSA list has Poblacion and Salvacion instead; I found no source stating how the names correspond, so Salvacion has no history entry. theoldchurches.com (https://theoldchurches.com/?p=3199) adds that Belison was organised as a barrio in 1810 and that Our Lady of Candles Church was established in 1965 with its feast on 2 February. No published barangay-level histories were found; belisonantique.gov.ph could not be read from this session."
+}

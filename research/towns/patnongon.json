@@ -1,0 +1,270 @@
+{
+  "town": "Patnongon",
+  "mayor": {
+    "name": "Johnnyflores S. Bacongallo",
+    "source": "https://www.panaynews.net/antiques-18-towns-elect-new-and-returning-mayors/"
+  },
+  "vice_mayor": {
+    "name": "Thomas Bacaoco",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/patnongon"
+  },
+  "officials_note": "Mayor: Panay News (21 May 2025, 'official results') reports Johnny Flores Bacongallo re-elected with 12,468 votes over Ricric Orcasitas (6,826); Panay News of 7 January 2026 still names Mayor Johnnyflores Bacongallo leading the public market inauguration (https://www.panaynews.net/patnongon-lgu-opens-new-public-market-as-emerging-economic-hub/). Wikipedia's infobox spells the name 'Johnny Flores S. Bacongallo'; the Comelec ballot name on Rappler is 'BACONGALLO, JOHNNYFLORES (NPC)', so the one-word given name follows the ballot and the middle initial S. follows Wikipedia. Vice mayor: Rappler's Comelec media-server count (100% of precincts, 15 May 2025, labelled partial/unofficial) has Thomas Bacaoco (NPC) first with 9,836 votes over Norman Salvani (4,613) and Anselmo Alvañiz IV (4,265); Wikipedia's infobox also lists Thomas Bacaoco. No official proclamation document or municipal page could be opened (lgupatnongon.gov.ph returned 403), so the vice mayor is not confirmed by an official source. No report of any replacement since June 2025 was found.",
+  "barangay_count": 36,
+  "barangays": [
+    {
+      "name": "Alvañiz",
+      "population_2020": 259,
+      "poblacion": false,
+      "history": "Created as the barrio of Alvañiz by Republic Act No. 2164 (approved 24 April 1959) from the sitios of Magranting, Tigangcal, Agsaman, Epgas, Epayo and Eglapang.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2164_1959.html"
+    },
+    {
+      "name": "Amparo",
+      "population_2020": 786,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names a beach resort in Barangay Amparo.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Apgahan",
+      "population_2020": 1719,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names 'Apgahan Beach Resort / San Ramon Beach Resort' and mentions mountain climbing in the small mountains near Padang, Apgahan, Aureliana and La Rioja.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Aureliana",
+      "population_2020": 2479,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names Ulo Kuliatan and Busay Luhot in Aureliana, and Guinobatan Mountain on the boundary of Belison and Aureliana.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Badiangan",
+      "population_2020": 862,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bernaldo A. Julagting (Bitas)",
+      "population_2020": 785,
+      "poblacion": false,
+      "history": "Listed on Wikipedia's barangay table as \"Bernaldo A. Julagting (Bitas)\", Bitas being the other name shown for it. No account of the renaming was found.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Carit-an",
+      "population_2020": 2138,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cuyapiao",
+      "population_2020": 1096,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Gella",
+      "population_2020": 439,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbarawan",
+      "population_2020": 1724,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town places Bato-Bugtong Beach and several beach and garden resorts in Igbarawan.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Igbobon",
+      "population_2020": 767,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igburi",
+      "population_2020": 1237,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names Linaw-Balud Falls in Barangay Igburi.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "La Rioja",
+      "population_2020": 2307,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mabasa",
+      "population_2020": 1230,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Macarina",
+      "population_2020": 634,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magarang",
+      "population_2020": 465,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magsaysay",
+      "population_2020": 1552,
+      "poblacion": false,
+      "history": "Created as the barrio of Magsaysay by Republic Act No. 2164 (approved 24 April 1959) from the sitios of Igtuba Maradiona and Igtuba Aureliana.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2164_1959.html"
+    },
+    {
+      "name": "Padang",
+      "population_2020": 1773,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names a beach resort in Padang and mentions mountain climbing in the small mountains near Padang, Apgahan, Aureliana and La Rioja.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Pandanan",
+      "population_2020": 1020,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Patlabawon",
+      "population_2020": 498,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names the Lipunto Range in Barangay Patlabawon.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 6168,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Quezon",
+      "population_2020": 304,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salaguiawan",
+      "population_2020": 576,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Samalague",
+      "population_2020": 971,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Rafael",
+      "population_2020": 1026,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names spelunking in Kuweba Dapa and Kuweba Turu-ong in Barangay San Rafael.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Tamayoc",
+      "population_2020": 1335,
+      "poblacion": false,
+      "history": "Wikipedia's tourism list for the town names Bato Tibi of Tamayoc.",
+      "source": "https://en.wikipedia.org/wiki/Patnongon"
+    },
+    {
+      "name": "Tigbalogo",
+      "population_2020": 596,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tobias Fornier",
+      "population_2020": 481,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villa Crespo",
+      "population_2020": 465,
+      "poblacion": false,
+      "history": "Formerly the barrio of Villa Galed; renamed Villa Crespo by Republic Act No. 2167, approved 24 April 1959.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2167_1959.html"
+    },
+    {
+      "name": "Villa Cruz",
+      "population_2020": 510,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villa Elio",
+      "population_2020": 403,
+      "poblacion": false,
+      "history": "Republic Act No. 2164 (approved 24 April 1959) created a barrio it calls \"Elio\" from the sitios of Amarong, Tagbacan, Da-o, Yapo and Embalodan. The Act uses the name Elio; the present PSA name is Villa Elio.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2164_1959.html"
+    },
+    {
+      "name": "Villa Flores",
+      "population_2020": 229,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villa Laua-an",
+      "population_2020": 357,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villa Sal",
+      "population_2020": 233,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villa Salomon",
+      "population_2020": 458,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Vista Alegre",
+      "population_2020": 447,
+      "poblacion": false,
+      "history": "Created as the barrio of Vista Alegre by Republic Act No. 2164 (approved 24 April 1959) from the sitios of Tigabobo, Tiglomabong, Maybangcal, Calagtiñgan and Bongboñgan.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2164_1959.html"
+    }
+  ],
+  "town_history": "According to theoldchurches.com, people first lived near the river at Catuayan, moved inland to Catmon at the foot of Mt. Magpungay because of Moro raids, and the present town later rose north of the river, where it was known as Binanua-an. Patnongon was formerly part of Bugasong; Augustinian missionaries established its church in 1761 under St. Augustine and it became an independent municipality in 1762.",
+  "town_history_source": "https://theoldchurches.com/?p=3203",
+  "notes": "Barangay list and PSGC codes from Wikipedia's PSGC table (36, matches the official count). 2020 populations from PhilAtlas (sum 38,329 = the 2020 census total). Histories labelled 'tourism list' come from an unreferenced Wikipedia list and say only what the place is known for, not its origin. The old stone church (built 1860, finished 1895, damaged in WWII; convent became St. Augustine's Academy by 1962; NHI marker 25 February 2008; feast 28 August) is not attributed to a specific barangay in the sources opened. Belison's eleven barrios were part of Patnongon until 1961. No barangay profiles could be read from lgupatnongon.gov.ph or antique.gov.ph (both 403)."
+}

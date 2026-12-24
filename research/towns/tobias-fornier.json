@@ -1,0 +1,368 @@
+{
+  "town": "Tobias Fornier",
+  "mayor": {
+    "name": "Ernesto \"Toto\" Tajanlangit III",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/tobias-fornier"
+  },
+  "vice_mayor": {
+    "name": "Cezar Tajanlangit",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/tobias-fornier"
+  },
+  "officials_note": "Rappler's 2025 results page (Comelec media server count, 100% of precincts, labelled partial and unofficial): mayor TAJANLANGIT, TOTO ERNESTO (NPC) 10,319 votes, ahead of Jojo Fornier (NUP) 6,876; vice mayor TAJANLANGIT, ATTY CEZAR (NPC) 7,480 votes. The English Wikipedia infobox agrees (Ernesto O. Tajanlangit III, spelled 'Tajanlait' there; Cezar Tajanlangit). No proclamation article was found. Background from the previous term, seen in search results only: in September 2024 the Ombudsman preventively suspended Mayor Tajanlangit for six months; the Court of Appeals issued a restraining order and he reassumed office on November 4, 2024. No report of any change since June 2025 was found. Sceptic check (23 Dec 2026): the Rappler 2025 page was reopened and shows the same figures; Rappler's 2022 candidate page shows Ernesto III Tajanlangit with ballot name 'TAJANLANGIT, TOTO'. One conflicting page exists: zamboanga.com (?p=3652107, an unofficial directory of low reliability) lists Jose M. Fornier as mayor and Ma. Belen R. Patingo as vice mayor for 2025-2028; this contradicts the Comelec count carried by Rappler, in which Jojo Fornier placed second, and is not followed here. The 2024 suspension background was not checked against an opened article.",
+  "barangay_count": 50,
+  "barangays": [
+    {
+      "name": "Abaca",
+      "population_2020": 1917,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Aras-asan",
+      "population_2020": 1125,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Arobo",
+      "population_2020": 534,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Atabay",
+      "population_2020": 895,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Atiotes",
+      "population_2020": 502,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bagumbayan",
+      "population_2020": 548,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Balloscas",
+      "population_2020": 506,
+      "poblacion": false,
+      "history": "Formerly the barrio of Barasanan (C); Republic Act No. 1658, approved June 20, 1957, changed its name to Ballescas. The current PSA list still has a separate barangay named Barasanan C.",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_1658_1957.html"
+    },
+    {
+      "name": "Balud",
+      "population_2020": 568,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barasanan A",
+      "population_2020": 649,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barasanan B",
+      "population_2020": 632,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barasanan C",
+      "population_2020": 299,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bariri",
+      "population_2020": 235,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Camandagan",
+      "population_2020": 517,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cato-ogan",
+      "population_2020": 1210,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Danawan",
+      "population_2020": 501,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Diclum",
+      "population_2020": 695,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Fatima",
+      "population_2020": 1366,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Gamad",
+      "population_2020": 449,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbalogo",
+      "population_2020": 518,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbangcal-A",
+      "population_2020": 485,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbangcal-B",
+      "population_2020": 538,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbangcal-C",
+      "population_2020": 284,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcabuad",
+      "population_2020": 251,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcadac",
+      "population_2020": 467,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcado",
+      "population_2020": 958,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcalawagan",
+      "population_2020": 528,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcapuyas",
+      "population_2020": 220,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcasicad",
+      "population_2020": 266,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igdalaguit",
+      "population_2020": 1397,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igdanlog",
+      "population_2020": 894,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igdurarog",
+      "population_2020": 550,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igtugas",
+      "population_2020": 410,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lawigan",
+      "population_2020": 298,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lindero",
+      "population_2020": 414,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Manaling",
+      "population_2020": 319,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Masayo",
+      "population_2020": 1176,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nagsubuan",
+      "population_2020": 274,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nasuli-A",
+      "population_2020": 809,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Opsan",
+      "population_2020": 659,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Paciencia",
+      "population_2020": 1118,
+      "poblacion": false,
+      "history": "Formerly the barrio of Taguimtim; Republic Act No. 2043, approved June 23, 1957, changed its name to Paciencia.",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_2043_1957.html"
+    },
+    {
+      "name": "Poblacion Norte",
+      "population_2020": 1798,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion Sur",
+      "population_2020": 1361,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Portillo",
+      "population_2020": 249,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Quezon",
+      "population_2020": 341,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salamague",
+      "population_2020": 410,
+      "poblacion": false,
+      "history": "Republic Act No. 2577, approved June 21, 1959, changed the name of Barrio Samalague to Barrio Santa Maria; Wikipedia still lists the barangay as 'Samalague (Santa Maria)'.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2577_1959.html ; https://en.wikipedia.org/wiki/Tobias_Fornier,_Antique"
+    },
+    {
+      "name": "Santo Tomas",
+      "population_2020": 747,
+      "poblacion": false,
+      "history": "Formerly the barrio of Nasuli-\"B\"; Republic Act No. 1774, approved June 21, 1957, changed its name to Santo Tomas.",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_1774_1957.html"
+    },
+    {
+      "name": "Tacbuyan",
+      "population_2020": 225,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tene",
+      "population_2020": 329,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villaflor",
+      "population_2020": 1617,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ysulat",
+      "population_2020": 758,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "The town was called Dao until 1978, when Batas Pambansa Blg. 10 renamed it after Tobias Abiera Fornier (1902-1964), Antique congressman and former governor, who was born there. The 1818 Spanish census recorded 1,296 native families and 7 Spanish-Filipino families in the area.",
+  "town_history_source": "https://en.wikipedia.org/wiki/Tobias_Fornier,_Antique ; https://en.wikipedia.org/wiki/Tobias_Fornier",
+  "notes": "Spellings differ between sources: PSA/PhilAtlas has 'Balloscas' and 'Salamague', Wikipedia has 'Ballescas' and 'Samalague (Santa Maria)'; the 1957 law says 'Ballescas'. Wikipedia also gives alternate names: Gamad (Igdamacio), Igcasicad (San Pedro), Manaling (Cata-an), Nasuli-A (San Ramon), Opsan (San Jose). The municipal website tobiasfornier.gov.ph returned 403 and could not be read. No published history was found for the other 46 barangays. Barangay list and 2020 census populations taken from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/tobias-fornier.html), which republishes PSA data; the barangay figures sum to the 2020 census total of 33816."
+}

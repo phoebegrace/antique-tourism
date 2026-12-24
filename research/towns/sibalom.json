@@ -1,0 +1,554 @@
+{
+  "town": "Sibalom",
+  "mayor": {
+    "name": "Gian Carlo F. Occeña",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/sibalom"
+  },
+  "vice_mayor": {
+    "name": "Kazy V. Butiong",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/sibalom"
+  },
+  "officials_note": "Rappler's 2025 results page (Comelec media server, partial and unofficial, 100% of precincts, 15 May 2025) shows 'OCCEÑA, GIAN CARLO (NPC)' first for mayor with 27,642 votes and 'BUTIONG, KAZY (NPC)' first for vice mayor with 27,412 votes. Full names with middle initials are from the English Wikipedia infobox and match the 2025 to 2028 list on zamboanga.com. The municipal site sibalom.gov.ph returned an empty page, so no official page was opened. No report of a replacement was found.",
+  "barangay_count": 76,
+  "barangays": [
+    {
+      "name": "Alangan",
+      "population_2020": 881,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bari",
+      "population_2020": 1024,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Biga-a",
+      "population_2020": 367,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bongbongan I",
+      "population_2020": 722,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bongbongan II",
+      "population_2020": 538,
+      "poblacion": false,
+      "history": "The Cultural Mapping of Panay and Guimaras entry on pamanday, Sibalom's traditional blacksmithing of bolos, credits its photograph to a blacksmith shop in Bongbongan II.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pamanday/"
+    },
+    {
+      "name": "Bongsod",
+      "population_2020": 599,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bontol",
+      "population_2020": 967,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bugnay",
+      "population_2020": 344,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bulalacao",
+      "population_2020": 455,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabanbanan",
+      "population_2020": 310,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabariuan",
+      "population_2020": 769,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabladan",
+      "population_2020": 1055,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cadoldolan",
+      "population_2020": 592,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Calog",
+      "population_2020": 406,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Calo-oy",
+      "population_2020": 232,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Catmon",
+      "population_2020": 1076,
+      "poblacion": false,
+      "history": "Republic Act 890 of 19 June 1953 renamed the barrio of Catmon to Pajarito, and Republic Act 1207, approved 20 April 1955, repealed that act and restored the name Catmon.",
+      "source": "https://www.lawphil.net/statutes/repacts/ra1955/ra_1207_1955.html",
+      "more_sources": [
+        "https://www.lawphil.net/statutes/repacts/ra1953/ra_890_1953.html",
+        "https://en.wikipedia.org/wiki/Sibalom"
+      ]
+    },
+    {
+      "name": "Catungan I",
+      "population_2020": 641,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Catungan II",
+      "population_2020": 445,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Catungan III",
+      "population_2020": 627,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Catungan IV",
+      "population_2020": 1173,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cubay-Napultan",
+      "population_2020": 1127,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cubay-Sermon",
+      "population_2020": 1429,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "District I (Poblacion)",
+      "population_2020": 1563,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "District II (Poblacion)",
+      "population_2020": 1431,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "District III (Poblacion)",
+      "population_2020": 3788,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "District IV (Poblacion)",
+      "population_2020": 2586,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Egaña",
+      "population_2020": 3147,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Esperanza I",
+      "population_2020": 389,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Esperanza II",
+      "population_2020": 459,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Esperanza III",
+      "population_2020": 435,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igcococ",
+      "population_2020": 715,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igdagmay",
+      "population_2020": 369,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igdalaquit",
+      "population_2020": 1114,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Iglanot",
+      "population_2020": 1095,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igpanolong",
+      "population_2020": 481,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igparas",
+      "population_2020": 416,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igsuming",
+      "population_2020": 675,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ilabas",
+      "population_2020": 1438,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Imparayan",
+      "population_2020": 664,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Inabasan",
+      "population_2020": 824,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Indag-an",
+      "population_2020": 309,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Initan",
+      "population_2020": 566,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Insarayan",
+      "population_2020": 673,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lacaron",
+      "population_2020": 2025,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lagdo",
+      "population_2020": 567,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lambayagan",
+      "population_2020": 484,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Luna",
+      "population_2020": 335,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Luyang",
+      "population_2020": 437,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Maasin",
+      "population_2020": 449,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mabini",
+      "population_2020": 750,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Millamena",
+      "population_2020": 326,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mojon",
+      "population_2020": 308,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nagdayao",
+      "population_2020": 1445,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nazareth",
+      "population_2020": 843,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Odiong",
+      "population_2020": 854,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Olaga",
+      "population_2020": 475,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pangpang",
+      "population_2020": 716,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Panlagangan",
+      "population_2020": 483,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pantao",
+      "population_2020": 274,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pasong",
+      "population_2020": 776,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pis-anan",
+      "population_2020": 2421,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Rombang",
+      "population_2020": 594,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salvacion",
+      "population_2020": 689,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Juan",
+      "population_2020": 1394,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sido",
+      "population_2020": 878,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Solong",
+      "population_2020": 1064,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tabongtabong",
+      "population_2020": 383,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tigbalua I",
+      "population_2020": 725,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tigbalua II",
+      "population_2020": 297,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tig-ohot",
+      "population_2020": 518,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tordesillas",
+      "population_2020": 428,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tulatula",
+      "population_2020": 797,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Valentin Grasparil (Bad-as)",
+      "population_2020": 514,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villafont",
+      "population_2020": 746,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villahermosa",
+      "population_2020": 725,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villar",
+      "population_2020": 1197,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "A community history page says the town was founded under Spanish rule in the mid-17th century, that Don Pedro Antang was its first capitan and gobernadorcillo in 1751, and that the Catholic church was built in 1792 to 1793. Wikipedia notes the 1818 Spanish census recorded 4,665 native families, and that the Sibalom Natural Park was proclaimed on 23 April 2000.",
+  "town_history_source": "https://sites.google.com/view/sibalom-explored/history",
+  "notes": "Barangay list and 2020 census populations from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/sibalom.html); the 76 barangays sum to 63,833, the official 2020 total. Districts I to IV are the poblacion. The town history source is an unsigned Google Sites page crediting a local Facebook page, so treat it as unofficial; no founding date is given on Wikipedia. Almost no barangay histories are published online: only Catmon (two Republic Acts) and Bongbongan II could be sourced. Unverified leads not used: a PNA report (could not be opened) places the Rafflesia site of Sibalom Natural Park in Barangay Imparayan; Valentin Grasparil, Tordesillas and Millamena match surnames of local historical figures but no opened source states the barangays were named for them. Sta. Rita de Cascia Parish Church holds three Spanish-era bells (one cast 1794, one about 1802) per https://cmpg.upv.edu.ph/heritage/spanish-era-bells-of-sta-rita-de-cascia-parish-church-in-sibalom/ , but its barangay is not stated."
+}

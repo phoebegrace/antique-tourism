@@ -1,0 +1,291 @@
+{
+  "town": "Barbaza",
+  "mayor": {
+    "name": "Roberto \"Bobby\" C. Necor",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/barbaza"
+  },
+  "vice_mayor": {
+    "name": "Gerry Necor",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/barbaza"
+  },
+  "officials_note": "Rappler tally from the Comelec media server (100% of precincts, 15 May 2025; labelled partial and unofficial) has \"NECOR, BOBBY (NPC)\" first for mayor with 12,329 votes and \"NECOR, GERRY (NPC)\" first for vice mayor with 12,553. The mayor's full name Roberto C. Necor is from the English Wikipedia infobox (https://en.wikipedia.org/wiki/Barbaza). That same infobox lists Emmanuel R. Andres as vice mayor, but in the Rappler tally for May 2025 Emmanuel Andres appears among the councilor candidates, not in the vice mayor race, so the infobox entry is not supported by the election result; the vice mayor is given here as in the tally (full name not confirmed) and is worth confirming with the municipality. The municipal site (https://barbazaantique.gov.ph/key-officials/) is out of date: it still shows Gerry C. Necor as mayor and Arthchebal P. Untal as vice mayor. The official Comelec proclamation was not opened.",
+  "barangay_count": 39,
+  "barangays": [
+    {
+      "name": "Baghari",
+      "population_2020": 292,
+      "poblacion": false,
+      "history": "In the 1901 burning of the barrios by American soldiers, the town history says the buildings in Baghari were the ones spared.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Bahuyan",
+      "population_2020": 862,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Beri",
+      "population_2020": 812,
+      "poblacion": false,
+      "history": "The Dalanas River at Beri and San Antonio, on the boundary with Tibiao, is listed among the town's tourist spots.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Biga-a",
+      "population_2020": 309,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Binangbang",
+      "population_2020": 201,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Binangbang Centro",
+      "population_2020": 868,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Binanu-an",
+      "population_2020": 454,
+      "poblacion": false,
+      "history": "An early site of the town, where a church and town hall of bamboo and cogon were built before the move to Nalupa. The name is said to mean \"Ginbanwahan or Binanwahan\".",
+      "source": "https://en.wikipedia.org/wiki/Barbaza ; https://www.theoldchurches.com/philippines/antique/barbaza/st-anthony-de-padua-church-barbaza/"
+    },
+    {
+      "name": "Cadiao",
+      "population_2020": 182,
+      "poblacion": false,
+      "history": "Known for Cadiao Falls, Camp Eufre and the Seven Rooms Cave.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Calapadan",
+      "population_2020": 148,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Capoyuan",
+      "population_2020": 2176,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cubay",
+      "population_2020": 698,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Embrangga-an",
+      "population_2020": 368,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Esparar",
+      "population_2020": 1085,
+      "poblacion": false,
+      "history": "Described as the site of Barbaza's first settlement, later abandoned for Igtara because of seaborne raids. The old town cemetery stood on a hill between Esparar and Iglanot.",
+      "source": "https://www.theoldchurches.com/philippines/antique/barbaza/st-anthony-de-padua-church-barbaza/ ; https://en.wikipedia.org/wiki/Barbaza ; https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Gua",
+      "population_2020": 1242,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Idao",
+      "population_2020": 243,
+      "poblacion": false,
+      "history": "A 2010 municipal profile places Mt. Nangtud, the town's highest peak, at Idao. It is also one of the upland barangays where pamuhag, traditional wild honey gathering, is practised.",
+      "source": "https://lgubarbaza.blogspot.com ; https://cmpg.upv.edu.ph/heritage/pamuhaghoney-collection/"
+    },
+    {
+      "name": "Igpalge",
+      "population_2020": 1030,
+      "poblacion": false,
+      "history": "A meeting and feast held here in 1901 preceded the final peace agreement between General Fullon's forces and the Americans.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Igtunarum",
+      "population_2020": 72,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Integasan",
+      "population_2020": 119,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ipil",
+      "population_2020": 1053,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Jinalinan",
+      "population_2020": 1690,
+      "poblacion": false,
+      "history": "The old town site, formerly Nalupa (Nalupa Viejo), until the town moved to Otngol in 1859; the name means \"where it came from\" or \"place of origin\". The final peace agreement between General Leandro Fullon's forces and the Americans was made here in 1901, marked by the Gen. Leandro Fullon Monument at Jinalinan Plaza.",
+      "source": "https://cmpg.upv.edu.ph/heritage-location/antique/barbaza/jinalinan/ ; https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Lanas",
+      "population_2020": 120,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Langcaon",
+      "population_2020": 167,
+      "poblacion": false,
+      "history": "Also known as Evelio Javier. Listed (as Langkaon) by the UP Visayas cultural mapping project as one of the upland barangays of Barbaza where pamuhag, the traditional gathering of wild honey in the dry season, is practised.",
+      "source": "https://en.wikipedia.org/wiki/Barbaza ; https://cmpg.upv.edu.ph/heritage/pamuhaghoney-collection/"
+    },
+    {
+      "name": "Lisub",
+      "population_2020": 762,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lombuyan",
+      "population_2020": 741,
+      "poblacion": false,
+      "history": "A 2010 municipal profile lists gold, copper, coal, rattan and abaca among the resources of Lombuyan (spelled Lumboyan by the municipality).",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Mablad",
+      "population_2020": 630,
+      "poblacion": false,
+      "history": "Known for Macalbag Falls; a 2010 municipal profile also lists marble here.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Magtulis",
+      "population_2020": 506,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Marigne",
+      "population_2020": 183,
+      "poblacion": false,
+      "history": "Listed by the UP Visayas cultural mapping project as one of the upland barangays of Barbaza where pamuhag, the traditional gathering of wild honey in the dry season, is practised.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pamuhaghoney-collection/"
+    },
+    {
+      "name": "Mayabay",
+      "population_2020": 259,
+      "poblacion": false,
+      "history": "Listed by the UP Visayas cultural mapping project as one of the upland barangays of Barbaza where pamuhag, the traditional gathering of wild honey in the dry season, is practised.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pamuhaghoney-collection/"
+    },
+    {
+      "name": "Mayos",
+      "population_2020": 237,
+      "poblacion": false,
+      "history": "A 2010 municipal profile lists marble here.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Nalusdan",
+      "population_2020": 173,
+      "poblacion": false,
+      "history": "Listed by the UP Visayas cultural mapping project as one of the upland barangays of Barbaza where pamuhag, the traditional gathering of wild honey in the dry season, is practised.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pamuhaghoney-collection/"
+    },
+    {
+      "name": "Narirong",
+      "population_2020": 226,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Palma",
+      "population_2020": 1474,
+      "poblacion": false,
+      "history": "Sitio Aligtos in this barangay is listed as the command post of General Fullon during the revolution.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 1525,
+      "poblacion": true,
+      "history": "Formerly Otngol, where the town was transferred from Nalupa in 1859 and renamed Barbaza. The church of St. Anthony of Padua keeps its feast on June 13; the Batabat coral reefs and the Gindap Ancestral House (1960) are also here.",
+      "source": "https://www.theoldchurches.com/philippines/antique/barbaza/st-anthony-de-padua-church-barbaza/ ; https://lgubarbaza.blogspot.com ; https://cmpg.upv.edu.ph/heritage-location/antique/barbaza/poblacion-barbaza/"
+    },
+    {
+      "name": "San Antonio",
+      "population_2020": 703,
+      "poblacion": false,
+      "history": "The Dalanas River at Beri and San Antonio, on the boundary with Tibiao, is listed among the town's tourist spots.",
+      "source": "https://lgubarbaza.blogspot.com"
+    },
+    {
+      "name": "San Ramon",
+      "population_2020": 185,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Soligao",
+      "population_2020": 332,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tabongtabong",
+      "population_2020": 505,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tig-alaran",
+      "population_2020": 145,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Yapo",
+      "population_2020": 582,
+      "poblacion": false,
+      "history": "Known for Yapo Falls.",
+      "source": "https://lgubarbaza.blogspot.com"
+    }
+  ],
+  "town_history": "The settlement began at what is now Esparar, moved to Igtara at the foot of Mt. Dumangsal to escape sea raids, then to Binanu-an, and then to the bank of the Nalupa River. Because of floods it was moved in 1859 from Nalupa, since called Jinalinan, to Otngol, which was renamed after Governor Enrique Barboza of Antique; the spelling later became Barbaza. The town patron is St. Anthony of Padua, feast June 13.",
+  "town_history_source": "https://www.theoldchurches.com/philippines/antique/barbaza/st-anthony-de-padua-church-barbaza/ ; https://en.wikipedia.org/wiki/Barbaza ; https://barbazaantique.gov.ph/historical-background/",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/barbaza.html), total 23,359, 39 barangays, matching the English Wikipedia table and the municipal barangay page (https://barbazaantique.gov.ph/barangays/), which has no histories. Spelling differences: the municipality writes Lumboyan for PSA Lombuyan, Tabong-tabong for Tabongtabong, and Binangbang Bo. for Binangbang. The town history says the public market was built at Sitio Binangbang and that the municipal building stood in barrio Binangbang during World War II, but it does not say which of today's two Binangbang barangays is meant, so neither entry carries it. Sources disagree on dates (Wikipedia gives 1886 for the separation from Laua-an; the municipal history gives 1859 for the move and renaming). 20 of 39 barangays have no published history that could be opened; several entries are \"known for\" notes from a 2010 municipal profile blog, not founding histories."
+}

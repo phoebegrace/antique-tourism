@@ -1,0 +1,144 @@
+{
+  "town": "Caluya",
+  "mayor": {
+    "name": "Rigil Kent G. Lim",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/caluya"
+  },
+  "vice_mayor": {
+    "name": "Belfe S. Duran",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/caluya"
+  },
+  "officials_note": "Rappler tally of Comelec media-server data (100% of precincts, 15 May 2025; labelled partial and unofficial) shows LIM, NONOY RIGIL (NUP) first for mayor with 18,454 votes and DURAN, SIR (NUP) first for vice mayor with 12,803 votes, ahead of EULOGIO, SK LIANN with 7,477. Full names: Rigil Kent G. Lim is the mayor named in the English Wikipedia infobox; \"Duran, Sir\" is the ballot name of Belfe Sta. Maria Duran per his Rappler 2022 candidate profile (https://phvote2022.rappler.com/elections/2022/candidates/belfe-sta-maria-duran). The Wikipedia infobox still lists Genevive L. Reyes as vice mayor and Belfe S. Duran as a councilor, which conflicts with the 2025 tally and appears to be out of date; the vice mayor should be double-checked against Comelec or the LGU before publishing. No official Comelec proclamation page was opened. No report of replacement, suspension or succession was found. Sceptic check (23 Dec 2026): the Rappler 2022 profile page is headed 'BELFE STA. DURAN' with ballot name 'DURAN, SIR'; the middle initial S. is from the Wikipedia council list. No source dated after May 2025 naming Duran as sitting vice mayor was found.",
+  "barangay_count": 18,
+  "barangays": [
+    {
+      "name": "Alegria",
+      "population_2020": 3041,
+      "poblacion": false,
+      "history": "One of the three Caluya barangays on Semirara Island.",
+      "source": "https://en.wikipedia.org/wiki/Semirara_Island"
+    },
+    {
+      "name": "Bacong",
+      "population_2020": 650,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Banago",
+      "population_2020": 1169,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bonbon",
+      "population_2020": 739,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Dawis",
+      "population_2020": 842,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Dionela",
+      "population_2020": 363,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Harigue",
+      "population_2020": 3022,
+      "poblacion": false,
+      "history": "Located on Sibay Island.",
+      "source": "https://www.philatlas.com/visayas/r06/antique/caluya/harigue.html"
+    },
+    {
+      "name": "Hininga-an",
+      "population_2020": 1476,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Imba",
+      "population_2020": 1476,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Masanag",
+      "population_2020": 1277,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 1960,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sabang",
+      "population_2020": 1044,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salamento",
+      "population_2020": 1196,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Semirara",
+      "population_2020": 13605,
+      "poblacion": false,
+      "history": "The most populous barangay of Caluya in the 2020 census (13,605 of 38,908). It is on Semirara Island, which was declared a mineral reservation in 1940; Semirara Mining and Power Corp. opened its first coal mine on the island at Unong in 1984.",
+      "source": "https://en.wikipedia.org/wiki/Semirara_Island"
+    },
+    {
+      "name": "Sibato",
+      "population_2020": 1262,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sibay",
+      "population_2020": 1005,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sibolo",
+      "population_2020": 1493,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tinogboc",
+      "population_2020": 3288,
+      "poblacion": false,
+      "history": "One of the three Caluya barangays on Semirara Island.",
+      "source": "https://en.wikipedia.org/wiki/Semirara_Island"
+    }
+  ],
+  "town_history": "According to the Wikipedia account (marked there as unreferenced), a Spanish settlement was established on Caluya around 1850 and it was made a pueblo in May 1893, which is taken as the founding of the municipality. Local legend says the island, once called Polo Pandan, was renamed after Moro raiders retreated from women defenders led by a woman named Merin, calling them maluya (weak).",
+  "town_history_source": "https://en.wikipedia.org/wiki/Caluya",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/caluya.html), total 38,908; list matches the 18 barangays on the Wikipedia page. The Wikipedia history section for Caluya carries an \"unreferenced section\" tag, so treat the town history as local tradition. No municipal website barangay profiles or published barangay name origins were found; 14 of 18 barangays have no history, and the four entries given are location and industry facts rather than founding histories. Wikipedia spells the Semirara Island barangay \"Tinogbok\"; PSA/PhilAtlas spelling is Tinogboc. Wikipedia also notes Caluya was declared a marine turtle sanctuary by a 1982 MNR administrative order (listed as an external link, not opened). Sceptic check (23 Dec 2026): Semirara was reworded from 'largest barangay' and 'major coal mining site' to what the sources say (most populous per the PhilAtlas 2020 table; first coal mine opened at Unong in 1984 per Wikipedia Semirara Island). Wikipedia does not say Unong is inside barangay Semirara, only that it is on the island."
+}

@@ -1,0 +1,256 @@
+{
+  "town": "Pandan",
+  "mayor": {
+    "name": "Tomas U. Estoperez Jr.",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/pandan"
+  },
+  "vice_mayor": {
+    "name": "Plaridel John Sanchez VI",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/pandan"
+  },
+  "officials_note": "Rappler tally of Comelec media-server data (100% of precincts, 15 May 2025; labelled partial and unofficial) shows ESTOPEREZ, TOMMY (NPC) first for mayor with 12,177 votes and SANCHEZ, JOHN (IND) for vice mayor with 14,351 votes. Full names are from the English Wikipedia infobox for Pandan (https://en.wikipedia.org/wiki/Pandan,_Antique), which lists Tomas Unlayao Estoperez Jr. as mayor and Plaridel John Sanchez VI as vice mayor. A search result (not opened; the PSA page returned 403) described an August 2025 PSA Antique release naming Tomas U. Estoperez Jr. as Municipal Mayor. No official Comelec proclamation page was opened. No report of replacement, suspension or succession was found.",
+  "barangay_count": 34,
+  "barangays": [
+    {
+      "name": "Aracay",
+      "population_2020": 201,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Badiangan",
+      "population_2020": 465,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bagumbayan",
+      "population_2020": 1750,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Baybay",
+      "population_2020": 958,
+      "poblacion": false,
+      "history": "Baybay is part of the town proper, a stone's throw from the town plaza. The Pandan community site's Pandan Bay sunset photos were taken from Baybay Beach.",
+      "source": "https://www.pandan.ph/tourism/natural/"
+    },
+    {
+      "name": "Botbot",
+      "population_2020": 1046,
+      "poblacion": false,
+      "history": "Nelia Sancho, Binibining Pilipinas 1969 first runner-up and Queen of the Pacific 1971, was born in Botbot in 1951.",
+      "source": "https://en.wikipedia.org/wiki/Pandan,_Antique"
+    },
+    {
+      "name": "Buang",
+      "population_2020": 393,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabugao",
+      "population_2020": 680,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Candari",
+      "population_2020": 573,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carmen",
+      "population_2020": 545,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Norte",
+      "population_2020": 567,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Sur",
+      "population_2020": 1306,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Dionela",
+      "population_2020": 920,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Dumrog",
+      "population_2020": 892,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Duyong",
+      "population_2020": 716,
+      "poblacion": false,
+      "history": "Known for Duyong Beach, which has a white sand strand.",
+      "source": "https://www.pandan.ph/tourism/natural/"
+    },
+    {
+      "name": "Fragante",
+      "population_2020": 1580,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Guia",
+      "population_2020": 1533,
+      "poblacion": false,
+      "history": "Sitio Malumpati in Guia is the site of the Malumpati Health Spring and Tourist Resort. Local legend says the pool was formed by a three-day fight to the death between two crocodiles, Manlonggong and Manduriao, over a female crocodile named Malumpat-ati.",
+      "source": "https://www.pandan.ph/culture/folklore/"
+    },
+    {
+      "name": "Idiacacan",
+      "population_2020": 1799,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Jinalinan",
+      "population_2020": 1015,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Luhod-Bayang",
+      "population_2020": 568,
+      "poblacion": false,
+      "history": "The hills of Luhod Bayang hold the Rosa Mistica shrine with 14 stations of the cross, visited especially at Easter.",
+      "source": "https://www.pandan.ph/tourism/religious/"
+    },
+    {
+      "name": "Maadios",
+      "population_2020": 144,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mag-aba",
+      "population_2020": 1901,
+      "poblacion": false,
+      "history": "Local legend says Bulalacao Tumaca, an Ati tribal leader, lived in Mount Mab-o, Mag-aba and in Pino-poan, Patria sometime between 1740 and 1805. Mount Mab-o can be reached through Mag-aba or Malumpati.",
+      "source": "https://www.pandan.ph/culture/folklore/"
+    },
+    {
+      "name": "Napuid",
+      "population_2020": 220,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nauring",
+      "population_2020": 2100,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Patria",
+      "population_2020": 3010,
+      "poblacion": false,
+      "history": "Puntahan Hill in Patria once had a small lighthouse used as a lookout for Moro raids. Sitio Polocate has a beach with a local legend about the Giant Montoya.",
+      "source": "https://www.pandan.ph/tourism/historical/"
+    },
+    {
+      "name": "Perfecta",
+      "population_2020": 204,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Andres",
+      "population_2020": 1294,
+      "poblacion": false,
+      "history": "Known for Panuktukan Falls, reachable only by hiking.",
+      "source": "https://www.pandan.ph/tourism/natural/"
+    },
+    {
+      "name": "San Joaquin",
+      "population_2020": 698,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Santa Ana",
+      "population_2020": 655,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Santa Cruz",
+      "population_2020": 1108,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Santa Fe",
+      "population_2020": 1714,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Santo Rosario",
+      "population_2020": 1681,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Talisay",
+      "population_2020": 1831,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tingib",
+      "population_2020": 934,
+      "poblacion": false,
+      "history": "Known for Tingib Beach and its caves.",
+      "source": "https://www.pandan.ph/tourism/natural/"
+    },
+    {
+      "name": "Zaldivar",
+      "population_2020": 964,
+      "poblacion": false,
+      "history": "The Bugang River, one of the cleanest inland bodies of water in the Philippines, is located in Zaldivar, fed by the Malumpati head spring.",
+      "source": "https://www.pandan.ph/tourism/natural/"
+    }
+  ],
+  "town_history": "According to the Pandan community site, Pandan was founded in 1654 by three pioneers, Agustin Togon, Agustin Lomayas and Francisco Javier, first at Dalipi, then at Laguinbanua, and later moved to the coast where a watchtower was built against Moro raids. The same site says the name comes from the Spanish word pan (bread) and the Visayan word dan (that), from an exchange over a basket of camote in 1654.",
+  "town_history_source": "https://www.pandan.ph/culture/history/",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/pandan.html), total 35,965; list matches the 34 barangays on the Wikipedia page. The Wikipedia page gives a different founding statement: formally established in 1752 as a Spanish parish. The two dates conflict and neither was reconciled. pandan.ph (an unofficial community portal, not the LGU site) says the town fiesta for St. Vincent Ferrer is 21 to 25 April in the town proper and that each barangay holds its own fiesta, usually in April, May or December, without listing patrons. pandan.ph groups the barangays as 15 coastal, 12 lowland and 7 upland. pandan.ph places Rosa Mistica in \"Luhod Bayang in Patria\"; it is entered under Luhod-Bayang. No published name origins or founding dates were found for any Pandan barangay; 24 of 34 have no history. Zaldivar shares its name with Pandan-born Justice Calixto Zaldivar, but no source opened says the barangay is named after him, so that is not stated. Sceptic check (23 Dec 2026): Guia uses two pandan.ph pages (location from /tourism/natural/, legend from /culture/folklore/); Patria uses /tourism/historical/ (Puntahan Hill) and /tourism/natural/ (Polocate Beach); Mag-aba uses /culture/folklore/ and /tourism/natural/. The Rosepoint Beach sentence was removed from Mag-aba because it is not on the cited pandan.ph page (it appears only in an uncited list on the Wikipedia page). The word 'activist' was removed from Botbot because the Wikipedia sentence itself does not say it."
+}

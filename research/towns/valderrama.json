@@ -1,0 +1,172 @@
+{
+  "town": "Valderrama",
+  "mayor": {
+    "name": "Jocelyn \"Joy\" L. Posadas",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/valderrama"
+  },
+  "vice_mayor": {
+    "name": "Christopher \"Boyet\" B. Maguad",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/valderrama"
+  },
+  "officials_note": "Rappler tally from the Comelec media server (100% of precincts, 15 May 2025; labelled partial and unofficial) has \"POSADAS, JOY (NPC)\" first for mayor with 9,791 votes and \"MAGUAD, BOYET (NPC)\" first for vice mayor with 7,906. Full names are from the English Wikipedia infobox (https://en.wikipedia.org/wiki/Valderrama,_Antique). The official Comelec proclamation was not opened, and the municipal site valderramaantique.gov.ph blocked access (403). No report of a replacement since was found.",
+  "barangay_count": 22,
+  "barangays": [
+    {
+      "name": "Alon",
+      "population_2020": 184,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bakiang",
+      "population_2020": 553,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Binanogan",
+      "population_2020": 697,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Borocboroc",
+      "population_2020": 838,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bugnay",
+      "population_2020": 1036,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Buluangan I",
+      "population_2020": 1804,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Buluangan II",
+      "population_2020": 486,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bunsod",
+      "population_2020": 840,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Busog",
+      "population_2020": 193,
+      "poblacion": false,
+      "history": "One of the three Valderrama communities (with San Agustin and Culyat) recognized as Iraynon Bukidnon in NCIP documents, based on the ancestral domain title issued.",
+      "source": "https://verafiles.org/articles/serendipitous-finding-visayan-rice-terraces-leads-uncovering"
+    },
+    {
+      "name": "Cananghan",
+      "population_2020": 294,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Canipayan",
+      "population_2020": 583,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cansilayan",
+      "population_2020": 272,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Culyat",
+      "population_2020": 206,
+      "poblacion": false,
+      "history": "One of the three Valderrama communities (with San Agustin and Busog) recognized as Iraynon Bukidnon in NCIP documents, based on the ancestral domain title issued. The source spells it Culiat.",
+      "source": "https://verafiles.org/articles/serendipitous-finding-visayan-rice-terraces-leads-uncovering"
+    },
+    {
+      "name": "Iglinab",
+      "population_2020": 1139,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igmasandig",
+      "population_2020": 310,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lublub",
+      "population_2020": 996,
+      "poblacion": false,
+      "history": "The \"Lublub rice terraces\" are named as one of the three terraced fields of the Iraynon-Bukidnon rice terraces in Valderrama.",
+      "source": "https://en.wikipedia.org/wiki/Valderrama,_Antique"
+    },
+    {
+      "name": "Manlacbo",
+      "population_2020": 1260,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pandanan",
+      "population_2020": 1998,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Agustin",
+      "population_2020": 1080,
+      "poblacion": false,
+      "history": "Formerly called Gimpanan, described as the ancient settlement of the Iraynon-Bukidnon people. The \"San Agustin rice terraces\" are named as one of the three terraced fields of the Iraynon-Bukidnon rice terraces in Valderrama, and San Agustin is one of the communities recognized as Iraynon Bukidnon under a Certificate of Ancestral Domain Title.",
+      "source": "https://www.theoldchurches.com/philippines/antique/valderrama/st-luke-the-evangelist-church-valderrama/ ; https://en.wikipedia.org/wiki/Valderrama,_Antique ; https://verafiles.org/articles/serendipitous-finding-visayan-rice-terraces-leads-uncovering"
+    },
+    {
+      "name": "Takas",
+      "population_2020": 1978,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tigmamale",
+      "population_2020": 891,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ubos",
+      "population_2020": 2333,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "Long settled by the Iraynon-Bukidnon, the place was known as Caberi-an, named after a plant called beri, after people from Bugasong cleared the banks of the Cangaranan River. Caberi-an became a separate town in 1865 and was renamed after the Spanish official Manuel Blanco Valderrama; the church of St. Luke the Evangelist was established in 1868 and its feast is October 18.",
+  "town_history_source": "https://www.theoldchurches.com/philippines/antique/valderrama/st-luke-the-evangelist-church-valderrama/ ; https://en.wikipedia.org/wiki/Valderrama,_Antique",
+  "notes": "Barangay list and 2020 census figures from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/valderrama.html), total 19,971, 22 barangays, matching the English Wikipedia barangay table. Poblacion barangays are Takas and Ubos per Wikipedia. No barangay-by-barangay history pages were found; 18 of 22 barangays have no published history that could be opened. A 2004 UP Visayas thesis (\"Sipak nga Banwa\", https://repository.upv.edu.ph/items/938f1463-27dc-4293-b3ee-96bf75822aa5) says old residents call the town Sipak nga Banwa, the town going another direction. Wikipedia also names a \"Baking rice terraces\" cluster, but it does not say this is barangay Bakiang, so no history is given for Bakiang."
+}

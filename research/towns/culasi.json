@@ -1,0 +1,326 @@
+{
+  "town": "Culasi",
+  "mayor": {
+    "name": "Joel A. Lomugdang",
+    "source": "https://culasiantique.gov.ph/mayors-corner-3/"
+  },
+  "vice_mayor": {
+    "name": "Jose Jeffrey Y. \"Joje\" Lomugdang",
+    "source": "https://ph.rappler.com/elections/2025/local-race/embed/antique/culasi"
+  },
+  "officials_note": "Mayor: the official municipal site names Joel A. Lomugdang as Municipal Mayor ('19th Municipal Mayor and 47th Local Chief Executive'). Rappler's count from the Comelec media server (100% of precincts, 15 May 2025, labelled partial and unofficial) has LOMUGDANG, JOEL (NPC) first with 12,280 votes, only 37 ahead of XAVIER, WAKOY (NUP) with 12,243. Vice mayor: the same count has LOMUGDANG, JOJE (NPC) first with 16,638 votes against 6,447 for Maayo. A 2022 Rappler candidate profile shows the ballot name 'LOMUGDANG, JOJE' belongs to Jose Jeffrey Yap Lomugdang (the 2022 to 2025 mayor), so the full name is matched by ballot name, not by a 2025 source that spells it out. The Wikipedia infobox shows Pete Joseph L. Rivera as vice mayor, which conflicts with the count (Rappler lists RIVERA, JOJO as the top councilor) and looks wrong. I found no official proclamation article and no report of an election protest, replacement or suspension; given the 37-vote mayoral margin, please confirm both names with the municipal hall before publishing.",
+  "barangay_count": 44,
+  "barangays": [
+    {
+      "name": "Alojipan",
+      "population_2020": 501,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bagacay",
+      "population_2020": 1558,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Balac-balac",
+      "population_2020": 760,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Batbatan Island",
+      "population_2020": 3221,
+      "poblacion": false,
+      "history": "Batbatan is the largest of Culasi's three island barangays at 4.64 square kilometres. White clay and pebble deposits are found on the island.",
+      "source": "https://en.wikipedia.org/wiki/Culasi"
+    },
+    {
+      "name": "Batonan Norte",
+      "population_2020": 635,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Batonan Sur",
+      "population_2020": 749,
+      "poblacion": false,
+      "history": "Batonan Sur marks the southern end of the unbroken mountain range that runs through Culasi north to Salde.",
+      "source": "https://culasiantique.gov.ph/demography-and-general-information/"
+    },
+    {
+      "name": "Bita",
+      "population_2020": 433,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bitadton Norte",
+      "population_2020": 644,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bitadton Sur",
+      "population_2020": 2139,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Buenavista",
+      "population_2020": 748,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Buhi",
+      "population_2020": 654,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Camancijan",
+      "population_2020": 1998,
+      "poblacion": false,
+      "history": "A limestone deposit is found at Sitio Bula in Camancijan.",
+      "source": "https://en.wikipedia.org/wiki/Culasi"
+    },
+    {
+      "name": "Caridad",
+      "population_2020": 895,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carit-an",
+      "population_2020": 638,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Norte (Poblacion)",
+      "population_2020": 2125,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Poblacion",
+      "population_2020": 2178,
+      "poblacion": true,
+      "history": "The town's history says revolutionary forces under General Leandro Fullon drove the Spaniards out of Culasi on 20 October 1898 and raised the Philippine flag in the Poblacion that day. Wikipedia adds that a former barrio called Villa de Hong Kong, named for the large Chinese population recorded in the 1905 census, is now part of the Poblacion. (The sources say 'Poblacion' without naming which of the three poblacion barangays.)",
+      "source": "https://culasiantique.gov.ph/brief-history/"
+    },
+    {
+      "name": "Centro Sur (Poblacion)",
+      "population_2020": 1632,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Condes",
+      "population_2020": 425,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Esperanza",
+      "population_2020": 2300,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Fe",
+      "population_2020": 789,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Flores",
+      "population_2020": 933,
+      "poblacion": false,
+      "history": "An upland barangay in the south of the town, noted with Osorio for a relatively cool climate well suited to coffee.",
+      "source": "https://en.wikipedia.org/wiki/Culasi"
+    },
+    {
+      "name": "Jalandoni",
+      "population_2020": 1453,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Janlagasi",
+      "population_2020": 208,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lamputong",
+      "population_2020": 576,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lipata",
+      "population_2020": 3008,
+      "poblacion": false,
+      "history": "The town's own history says Culasi began as a small native settlement at Lipata Port, near the sea and a river. After Moro raiders attacked and plundered it, the people left Lipata and settled farther inland and uphill at Nalipao, and later went down to the plains, where the permanent settlement began.",
+      "source": "https://culasiantique.gov.ph/brief-history/"
+    },
+    {
+      "name": "Magsaysay (Balua)",
+      "population_2020": 659,
+      "poblacion": false,
+      "history": "Also listed as Balua. Manganese, copper and coal deposits are reported in the area called Tambaban, just above Magsaysay and Simbola.",
+      "source": "https://culasiantique.gov.ph/demography-and-general-information/"
+    },
+    {
+      "name": "Malacañang",
+      "population_2020": 1644,
+      "poblacion": false,
+      "history": "The Bacong Bridge Massacre took place here on 19 December 1981, during Martial Law, when Philippine Constabulary troops killed five protesting farmers at the Bacong River bridge.",
+      "source": "https://en.wikipedia.org/wiki/Culasi"
+    },
+    {
+      "name": "Malalison Island",
+      "population_2020": 789,
+      "poblacion": false,
+      "history": "Also called Mararison, this island barangay is a small fishing village about 15 minutes by boat from the mainland; Wikipedia gives the island's area as 0.55 square kilometres. The municipal page says it became a tourist destination in 2014, and that in local folklore it is one of three sibling islands, with Maniguin and Batbatan, separated from their parents Mount Madjaas and Mount Kanlaon.",
+      "source": "https://culasiantique.gov.ph/malalison-island-2/"
+    },
+    {
+      "name": "Maniguin",
+      "population_2020": 756,
+      "poblacion": false,
+      "history": "Maniguin Island, also called Maningning or Hammerhead Island, lies about 42.6 km off the Culasi coast and has a lighthouse marking the Cuyo East Passage; the site was examined in 1904 and the tower was the first lighthouse in the Philippines built of reinforced concrete. The municipal site says oil deposits were found during the Philippine National Oil Company's exploration of the island in 1994 to 1998.",
+      "source": "https://en.wikipedia.org/wiki/Maniguin_Island_Lighthouse"
+    },
+    {
+      "name": "Naba",
+      "population_2020": 1633,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Osorio",
+      "population_2020": 612,
+      "poblacion": false,
+      "history": "An upland barangay in the south of the town, noted with Flores for a relatively cool climate well suited to coffee. The municipal page puts its elevation at about 873 metres above sea level.",
+      "source": "https://culasiantique.gov.ph/osorio/"
+    },
+    {
+      "name": "Paningayan",
+      "population_2020": 331,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salde",
+      "population_2020": 136,
+      "poblacion": false,
+      "history": "Salde marks the northern end of the unbroken mountain range that runs through Culasi from Batonan Sur.",
+      "source": "https://culasiantique.gov.ph/demography-and-general-information/"
+    },
+    {
+      "name": "San Antonio",
+      "population_2020": 950,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Gregorio",
+      "population_2020": 475,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Juan",
+      "population_2020": 815,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Luis",
+      "population_2020": 795,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Pascual",
+      "population_2020": 467,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Vicente",
+      "population_2020": 501,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Simbola",
+      "population_2020": 173,
+      "poblacion": false,
+      "history": "Manganese, copper and coal deposits are reported in the area called Tambaban, just above Magsaysay and Simbola.",
+      "source": "https://culasiantique.gov.ph/demography-and-general-information/"
+    },
+    {
+      "name": "Tigbobolo",
+      "population_2020": 446,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tinabusan",
+      "population_2020": 191,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tomao",
+      "population_2020": 765,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Valderama",
+      "population_2020": 1156,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "Culasi was earlier known as Bacong and was one of the four early Spanish visitas in Antique, with Nalupa (Barbaza), Bugasong and Hamtic. It was established as a pueblo (town) in 1735, an event marked each year as Foundation Day on the first Saturday of March; the town's account says the name came from a guide answering 'Culasi-si', the flowering mangrove trees on the riverbank, when a friar asked the name of the place.",
+  "town_history_source": "https://culasiantique.gov.ph/brief-history/",
+  "notes": "44 barangays, matching the PSA count. Names follow PSA/Wikipedia: Centro Norte and Centro Sur are tagged (Pob.), Magsaysay is also listed as Magsaysay (Balua), and the spelling is 'Valderama'. Wikipedia says the old town name Bacong survives as 'one of its barangays', but no barangay named Bacong is on the PSA list, so that line was not used. Founding year 1735 is confirmed by both the municipal site and theoldchurches.com (parish of St. Michael the Archangel established 1773, feast 29 September). The municipal site has pages for Alojipan, Flores, Osorio and Salde but they only repeat census figures. No published history was found for the other 31 barangays. 2020 census barangay populations are from PhilAtlas (PSA 2020 Census figures); the Wikipedia town page table carries the 2015 and 2010 figures, not 2020. Sceptic check (23 Dec 2026): removed the claim that Malalison drew visitors 'after coverage of Typhoon Yolanda'; the municipal page says only that it became a tourist destination in 2014. Removed 'first raising of the revolutionary flag on Panay' from the Centro Poblacion entry: the sentence on the municipal page is garbled ('for the time in Panay Island') and does not clearly say 'first'. Villa de Hong Kong, the 1905 census, the island areas (4.64 and 0.55 sq km), the old name Bacong and the four visitas are from the Wikipedia page for Culasi, not the municipal site. The PNOC oil exploration line is from https://culasiantique.gov.ph/demography-and-general-information/. The Osorio elevation (about 873 m) is a PhilAtlas estimate repeated on the municipal page. The 2022 Rappler profile at https://phvote2022.rappler.com/elections/2022/candidates/jose-jeffrey-yap-lomugdang confirms that the ballot name 'LOMUGDANG, JOJE' belonged to Jose Jeffrey Yap Lomugdang in 2022."
+}

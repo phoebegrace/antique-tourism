@@ -1,0 +1,165 @@
+{
+  "town": "Tibiao",
+  "mayor": {
+    "name": "Klemens G. Bandoja",
+    "source": "https://ph.rappler.com/elections/2025/local-race/embed/antique/tibiao"
+  },
+  "vice_mayor": {
+    "name": "Bebok Lim (ballot name)",
+    "source": "https://ph.rappler.com/elections/2025/local-race/embed/antique/tibiao"
+  },
+  "officials_note": "Mayor: Rappler's count from the Comelec media server (100% of precincts, 15 May 2025, labelled partial and unofficial) has BANDOJA, WENG WENG (NPC) first with 8,668 votes against 7,077 for Modesto; the Wikipedia infobox gives the mayor's full name as Klemens G. Bandoja, and a search result snippet of a PSA Antique news item (page itself returned 403) also names Klemens G. Bandoja as Municipal Mayor. Vice mayor: the same Rappler count has LIM, BEBOK (NUP) first with 8,914 votes against 6,411 for BARRIENTOS, DOY JIMMY (NPC). The Wikipedia infobox still shows Jimmy D. Barrientos as vice mayor, which conflicts with that count and looks out of date. Only the ballot name 'Bebok Lim' is confirmed; a 2022 Rappler candidate profile shows the ballot name 'LIM, BEBOK' belonged to Walden Mandolado Lim, so he is very probably the same person, but I could not open a 2025 source giving the vice mayor's full name. The municipal site tibiaoantique.gov.ph and antique.gov.ph returned 403, and no official proclamation article was found. No report of any replacement or suspension since the election was found. Please confirm the vice mayor's name with the municipal hall before publishing.",
+  "barangay_count": 21,
+  "barangays": [
+    {
+      "name": "Alegre",
+      "population_2020": 297,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Lawihaw as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Amar",
+      "population_2020": 1101,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Sangyadan as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Bandoja",
+      "population_2020": 745,
+      "poblacion": false,
+      "history": "Bandoja is known for pottery and brick making, and is reported to have about 450,000 metric tons of clay reserves. The Tibiao barangay list also gives Lupa-an as its other name.",
+      "source": "https://benjielayug.com/2014/02/pottery-and-brick-making-at-bandoja-tibiao-antique.html"
+    },
+    {
+      "name": "Castillo",
+      "population_2020": 190,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Igtonarum as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Esparagoza",
+      "population_2020": 455,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Ungyon as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Importante",
+      "population_2020": 1540,
+      "poblacion": false,
+      "history": "The paved feeder road to the tourism village of Tuno starts from Barangay Importante. The Tibiao barangay list also gives Balantian as its other name.",
+      "source": "https://verafiles.org/articles/tunos-tourism-thriving-through-tough-times"
+    },
+    {
+      "name": "La Paz",
+      "population_2020": 1436,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Langawon as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Malabor",
+      "population_2020": 3802,
+      "poblacion": false,
+      "history": "Visitors can join lambaklad fishing off the Malabor coast, and the Tibiao Fish Spa is at Purok 12, Malabor; the spa first opened in June 2009 and moved to its present lot after Typhoon Yolanda in November 2013. The Tibiao barangay list also gives Burok Burok as its other name.",
+      "source": "https://benjielayug.com/2014/02/tibiao-fish-spa-antique.html"
+    },
+    {
+      "name": "Martinez",
+      "population_2020": 2064,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Lamnugan as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Natividad",
+      "population_2020": 930,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Kulangi as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Pitac",
+      "population_2020": 1230,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives San Dionisio as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 3923,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salazar",
+      "population_2020": 717,
+      "poblacion": false,
+      "history": "The Wikipedia page for Tibiao says sprinter Remegio Vista was born in the mountain barangay of Salazar. He won Asian Games gold medals in the 4 x 100 metres relay at Tokyo in 1958 and Jakarta in 1962, and ran in the relay at the 1960 Rome Olympics. The Tibiao barangay list also gives Mamara/Hinonghinong as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "San Francisco Norte",
+      "population_2020": 1783,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Tumangtang as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "San Francisco Sur",
+      "population_2020": 1859,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Butarog as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "San Isidro",
+      "population_2020": 1206,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Gingay as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Santa Ana",
+      "population_2020": 631,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Payatpat as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Santa Justa",
+      "population_2020": 1510,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Kubay as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Santo Rosario",
+      "population_2020": 1091,
+      "poblacion": false,
+      "history": "The barangay list for Tibiao gives Karapunan as its other name.",
+      "source": "https://en.wikipedia.org/wiki/Tibiao"
+    },
+    {
+      "name": "Tigbaboy",
+      "population_2020": 397,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tuno",
+      "population_2020": 1796,
+      "poblacion": false,
+      "history": "Tuno was a quiet farming village in the highlands of Tibiao until white-water kayaking on the Tibiao River was promoted there in the late 1990s; the river hosted the first International Kayaking Cup in 1997. It is now the town's tourism hub, known for riverside resorts, the kawa (cauldron) hot bath and the seven-tiered Bugtong Bato Falls, a 30-minute trek from the village centre.",
+      "source": "https://verafiles.org/articles/tunos-tourism-thriving-through-tough-times"
+    }
+  ],
+  "town_history": "Augustinian friars first built a church in Tibiao as a visita (mission chapel) of Barbaza after local resistance to Spanish rule had subsided. It became a separate parish in 1849 and the town was organized a year later (1850).",
+  "town_history_source": "https://www.theoldchurches.com/philippines/antique/tibiao/st-nicholas-de-tolentino-church-tibiao/",
+  "notes": "21 barangays, matching the PSA count on the Wikipedia page. The current Wikipedia page has no history section; older mirrors give other town-founding dates (1815 or 1818) that I did not use because they are not on the live page. The alternate barangay names come from the Wikipedia barangay table, which does not say whether they are old names or local names, so do not present them as 'former names' without checking. PSA spells Santa Justa as 'Sta. Justa' and Santo Rosario as 'Sto. Rosario' in some listings. No published history was found for Tigbaboy. The Henry Funtecha column 'Tibiao: The town that came from Tigbao' (The News Today, 8 Feb 2008) could not be opened, so the name origin story (from tigbao reeds) is not included. 2020 census barangay populations are from PhilAtlas (PSA 2020 Census figures); the Wikipedia town page table carries the 2015 and 2010 figures, not 2020. Sceptic check (23 Dec 2026): the Poblacion entry was emptied because the church source does not say which barangay the church stands in; the parish facts stay in town_history (the same source gives the patron's feast as 10 September). The Salazar entry was corrected: the Tibiao Wikipedia page says 'Mexico Summer Olympics', but the Remegio Vista Wikipedia page says he competed at the 1960 Rome Olympics and won Asian Games relay golds in 1958 and 1962; his birth in Salazar rests on the Tibiao Wikipedia page only. Lambaklad fishing at Malabor is from https://benjielayug.com/2014/02/lambaklad-fishing-at-malabor-tibiao-antique.html. The 2022 Rappler profile at https://phvote2022.rappler.com/elections/2022/candidates/walden-mandolado-lim confirms that the ballot name 'LIM, BEBOK' belonged to Walden Mandolado Lim in 2022."
+}

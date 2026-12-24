@@ -1,0 +1,207 @@
+{
+  "town": "Bugasong",
+  "mayor": {
+    "name": "Victor R. Condez",
+    "source": "https://bugasongantique.gov.ph/key-officials/"
+  },
+  "vice_mayor": {
+    "name": "Susan V. Escote",
+    "source": "https://bugasongantique.gov.ph/key-officials/"
+  },
+  "officials_note": "The municipal website's Key Officials page lists Hon. Victor R. Condez as Municipal Mayor and Hon. Susan V. Escote as Municipal Vice Mayor (no term dates shown). Panay News (21 May 2025) reports Condez, an outgoing provincial board member, ran unopposed and was proclaimed with 9,825 votes; the Comelec had cancelled the candidacy of then-mayor John Lloyd M. Pacete over the three-term limit. Rappler's partial count (88.89% of precincts) had Bebing Escote (NUP) 8,618 ahead of Ontoy Pesayco (NPC) 8,339 for vice mayor, consistent with the municipal page; because that count was incomplete and the margin was 279 votes, the vice mayor rests on the municipal page rather than on the count. Wikipedia's infobox (Pacete as mayor, Renante S. Dava as vice mayor) and some posts on the municipal site are out of date; the Key Officials page lists Dava as a council member. No report of any replacement since June 2025 was found.",
+  "barangay_count": 27,
+  "barangays": [
+    {
+      "name": "Anilawan",
+      "population_2020": 288,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Arangote",
+      "population_2020": 460,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bagtason",
+      "population_2020": 1813,
+      "poblacion": false,
+      "history": "Known for patadyong handloom weaving. A PNA report carried by Panay News (27 November 2018) says the Bagtason Loom Weavers Association was established with Department of Trade and Industry assistance, that loom weavers in Bugasong were reorganised in 2007 when only about 15 people were weaving, and that it then had 72 weavers and 52 wooden looms (tiral); its patadyong is distinguished by a sampaguita flower design. Wikipedia's town article gives 2008 as the association's founding year.",
+      "source": "https://www.panaynews.net/more-antiquenos-engage-in-loom-weaving-group"
+    },
+    {
+      "name": "Camangahan",
+      "population_2020": 1145,
+      "poblacion": false,
+      "history": "The sitio of Ilaures was separated from the barrio of Camangahan in 1957 to become its own barrio (Republic Act No. 1743).",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_1743_1957.html"
+    },
+    {
+      "name": "Centro Ilawod (Poblacion)",
+      "population_2020": 2294,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Ilaya (Poblacion)",
+      "population_2020": 2195,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Centro Pojo (Poblacion)",
+      "population_2020": 2120,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cubay North",
+      "population_2020": 1737,
+      "poblacion": false,
+      "history": "Wikipedia's town article places Northern Bugasong National School in Cubay North.",
+      "source": "https://en.wikipedia.org/wiki/Bugasong"
+    },
+    {
+      "name": "Cubay South",
+      "population_2020": 1332,
+      "poblacion": false,
+      "history": "Republic Act No. 2133, approved 7 April 1959, converted the sitio of Cubay Sur into a barrio of Bugasong known as Cubay Sur.",
+      "source": "https://lawphil.net/statutes/repacts/ra1959/ra_2133_1959.html"
+    },
+    {
+      "name": "Guija",
+      "population_2020": 1172,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbalangao",
+      "population_2020": 1901,
+      "poblacion": false,
+      "history": "A legend recorded by F. Landa Jocano (Asian Studies, 1965) says the people of Bugasong named the barrio in memory of Balangao, a local leader who fought the rival leader Bulalakaw of Sibalom. Wikipedia's town article places Southern Bugasong National School in Igbalangao.",
+      "source": "https://asj.upd.edu.ph/mediabox/archive/ASJ-03-01-1965/Jocano.pdf"
+    },
+    {
+      "name": "Igsoro",
+      "population_2020": 1562,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ilaures",
+      "population_2020": 1513,
+      "poblacion": false,
+      "history": "Republic Act No. 1743, approved 21 June 1957, separated the sitio of Ilaures from the barrio of Camangahan and made it a barrio of Bugasong.",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_1743_1957.html"
+    },
+    {
+      "name": "Jinalinan",
+      "population_2020": 1115,
+      "poblacion": false,
+      "history": "The municipal website says the early barangay settlement of Bugasong lay between the Paliwan River and Lumanggab Brook in what is now Jinalinan, and that the Roman Catholic church was first built on the beach of present-day Barangay Jinalinan, with San Juan de Sahagun as patron. The same page says the first church was constructed in 1726 by Friar Felix Rioja, the first parish priest.",
+      "source": "https://bugasongantique.gov.ph/historical-trivia-of-bugasong/"
+    },
+    {
+      "name": "Lacayon",
+      "population_2020": 1317,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Maray",
+      "population_2020": 502,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Paliwan",
+      "population_2020": 1413,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pangalcagan",
+      "population_2020": 2145,
+      "poblacion": false,
+      "history": "The municipal website says that in 1779 Bugasong, though it had its own parish priest, was under the jurisdiction of a \"Pueblo Civil\" called Santiago or Pangalcagan, and that Pangalcagan never became a parish and could not exist independently as a town because its people did not have enough food. Wikipedia's town article places Eastern Bugasong National High School in Pangalcagan.",
+      "source": "https://bugasongantique.gov.ph/historical-trivia-of-bugasong/"
+    },
+    {
+      "name": "Sabang East",
+      "population_2020": 793,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sabang West",
+      "population_2020": 797,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tagudtud North",
+      "population_2020": 1145,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tagudtud South",
+      "population_2020": 1027,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Talisay",
+      "population_2020": 927,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tica",
+      "population_2020": 590,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tono-an",
+      "population_2020": 817,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Yapu",
+      "population_2020": 568,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Zaragoza",
+      "population_2020": 1988,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "The municipal website says the early settlement lay between the Paliwan River and Lumanggab Brook in present-day Barangay Jinalinan, that the official name of the town was first recognised in 1726, that the first Roman Catholic church was constructed in 1726 by Friar Felix Rioja, and that Bugasong was the capital (cabecera) of Antique in 1778. A legend recorded by F. Landa Jocano (1965) says Spanish merchants asking the place's name were answered \"bugas sa lusong\" (rice inside the mortar) by a couple pounding rice.",
+  "town_history_source": "https://bugasongantique.gov.ph/historical-trivia-of-bugasong/",
+  "notes": "Barangay list and PSGC codes from Wikipedia's PSGC table and the municipal website (27, matches the official count; the municipal site spells Centro Ilauod). 2020 populations from PhilAtlas (sum 34,676 = the 2020 census total). Founding date conflict: Wikipedia's infobox says 'Founded 1591' without a footnote, while the municipal website dates the first recognition of the name to 1726; use with care. The name legend is from Jocano, 'Twenty-three place-name legends from Antique Province', Asian Studies 3(1), 1965 (https://asj.upd.edu.ph/mediabox/archive/ASJ-03-01-1965/Jocano.pdf). Wikipedia's tourism section (unreferenced) gives the town fiesta as 18 January in honour of Santo Niño, with the Bugas sa Lusong festival, and describes Estaca Hill as the old watchtower; neither is attributed to a specific barangay. pna.gov.ph article links returned 404, so the PNA weaving report was read via its Panay News reprint."
+}

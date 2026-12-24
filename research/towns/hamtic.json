@@ -1,0 +1,347 @@
+{
+  "town": "Hamtic",
+  "mayor": {
+    "name": "\"Jun Jun\" Pacificador (ballot name; full legal name not confirmed)",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/hamtic"
+  },
+  "vice_mayor": {
+    "name": "Julius \"Julie\" Delas Llagas Pacificador",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/hamtic"
+  },
+  "officials_note": "Rappler's 2025 results page (Comelec media server count, 100% of precincts, labelled partial and unofficial): mayor PACIFICADOR, JUN JUN (PFP) 20,031 votes; vice mayor PACIFICADOR, JULIE (NPC) 19,875 votes. Rappler's 2022 candidate profile identifies the ballot name 'PACIFICADOR, JULIE' as Julius Delas Llagas Pacificador. The mayor's full name could not be confirmed from an opened source: the English Wikipedia infobox lists 'Julius D. Pacificador' as mayor and 'Julius Ronald L. Pacificador' as vice mayor, the reverse of what the ballot names suggest, so 'Jun Jun' is probably Julius Ronald L. Pacificador but that is unconfirmed. The municipal website hamtic.gov.ph returned 403. No proclamation article and no report of any change since June 2025 was found. Confirm the mayor's full name before publishing. Sceptic check (23 Dec 2026): the Rappler 2025 page was reopened and shows the same figures, and Rappler's 2022 candidate page confirms 'PACIFICADOR, JULIE' is Julius Delas Llagas Pacificador (then running for vice mayor). One further page, zamboanga.com (?p=3686048, an unofficial directory of low reliability), lists Mayor Julius Ronald L. Pacificador and Vice Mayor Julius Ll. Pacificador for 2025-2028, which fits the ballot names but is not an official source.",
+  "barangay_count": 47,
+  "barangays": [
+    {
+      "name": "Apdo",
+      "population_2020": 747,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Asluman",
+      "population_2020": 2665,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Banawon",
+      "population_2020": 1154,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bia-an",
+      "population_2020": 1295,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bongbongan III",
+      "population_2020": 542,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bongbongan I-II",
+      "population_2020": 871,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Botbot",
+      "population_2020": 498,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Budbudan",
+      "population_2020": 1090,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Buhang",
+      "population_2020": 2273,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Calacja I",
+      "population_2020": 851,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Calacja II",
+      "population_2020": 898,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Calala",
+      "population_2020": 890,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cantulan",
+      "population_2020": 196,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Caridad",
+      "population_2020": 2273,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Caromangay",
+      "population_2020": 637,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Casalngan",
+      "population_2020": 666,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Dangcalan",
+      "population_2020": 409,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Del Pilar",
+      "population_2020": 316,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Fabrica",
+      "population_2020": 777,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Funda",
+      "population_2020": 2506,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "General Fullon",
+      "population_2020": 786,
+      "poblacion": false,
+      "history": "Wikipedia lists the barangay as 'General Fullon (Tina)'. General Leandro Fullon, who commanded during the Philippine Revolution and the Philippine-American War and later served as governor, was from Hamtic.",
+      "source": "https://en.wikipedia.org/wiki/Hamtic ; https://anghistorya.blogspot.com/2018/07/36-hamtic-loves-ebj.html"
+    },
+    {
+      "name": "Gov. Evelio B. Javier",
+      "population_2020": 2196,
+      "poblacion": false,
+      "history": "Formerly Barangay Lanag, the home barangay of Evelio B. Javier, the Antique governor assassinated in 1986; it now carries his name.",
+      "source": "https://anghistorya.blogspot.com/2018/07/36-hamtic-loves-ebj.html ; https://en.wikipedia.org/wiki/Hamtic"
+    },
+    {
+      "name": "Guintas",
+      "population_2020": 2322,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbical",
+      "population_2020": 674,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbucagay",
+      "population_2020": 642,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Inabasan",
+      "population_2020": 885,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Ingwan-Batangan",
+      "population_2020": 1105,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "La Paz",
+      "population_2020": 2222,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Linaban",
+      "population_2020": 1573,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Malandog",
+      "population_2020": 2336,
+      "poblacion": false,
+      "history": "Local tradition holds that the ten Bornean datus landed and first settled at Malandog; historians regard the story as legend. Giant statues of the ten datus, by Roxas City sculptor John Alaban, began arriving at Malandog on July 13, 2022, and the town's Sumakwelan Festival honours Datu Sumakwel and the first settlers of Malandog.",
+      "source": "https://www.dailyguardian.com.ph/blog/bornean-datus-immortalized-in-giant-statues-in-hamtic-antique ; https://sites.google.com/view/suamakwelanfestival/home"
+    },
+    {
+      "name": "Mapatag",
+      "population_2020": 1980,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Masanag",
+      "population_2020": 855,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nalihawan",
+      "population_2020": 292,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pamandayan",
+      "population_2020": 186,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pasu-Jungao",
+      "population_2020": 202,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Piape I",
+      "population_2020": 1680,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Piape II",
+      "population_2020": 682,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Piape III",
+      "population_2020": 1108,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pili 1, 2, 3",
+      "population_2020": 335,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion 1",
+      "population_2020": 964,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion 2",
+      "population_2020": 890,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion 3",
+      "population_2020": 774,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion 4",
+      "population_2020": 1043,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion 5",
+      "population_2020": 1773,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Pu-ao",
+      "population_2020": 1168,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Suloc",
+      "population_2020": 119,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Villavert-Jimenez",
+      "population_2020": 2339,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "Hamtic was formerly called Antique, the name later given to the province; it is the oldest town and was the first capital until the seat moved to San Jose de Buenavista in 1802. The name is said to come from 'hantik', large black ants. The present municipality was created from portions of San Jose de Buenavista by Executive Order No. 3, signed by President Ramon Magsaysay on January 5, 1954.",
+  "town_history_source": "https://en.wikipedia.org/wiki/Hamtic",
+  "notes": "A PSA PSGC update (Q2 2023) reportedly corrected the spelling of Piape I to 'Piapi I' (seen only in a search snippet; the PSA PDF returned 403), so the three Piape barangays may now be officially spelled Piapi; verify. Wikipedia lists 'Pamandayan (Botbot)' as an alternate name. Wikipedia's barangay table gives 2015 and 2010 figures, not 2020. No opened source states outright that barangay General Fullon was named after the general. The blog used for the Lanag/Evelio Javier renaming is an informal source. No published history was found for the other 44 barangays. Barangay list and 2020 census populations taken from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/hamtic.html), which republishes PSA data; the barangay figures sum to the 2020 census total of 52685."
+}

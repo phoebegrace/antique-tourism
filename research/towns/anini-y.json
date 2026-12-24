@@ -1,0 +1,179 @@
+{
+  "town": "Anini-y",
+  "mayor": {
+    "name": "Rene Pollicar (ballot name; listed in a Rappler 2022 candidate profile as Reynaldo Belleza Pollicar)",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/anini-y"
+  },
+  "vice_mayor": {
+    "name": "Maxfil Pollicar (ballot name; the previous mayor, Maxfil B. Pollicar)",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/anini-y"
+  },
+  "officials_note": "Names come from Rappler's 2025 results page (Comelec media server count, 100% of precincts, labelled partial and unofficial): mayor POLLICAR, RENE (NPC) 5,770 votes; vice mayor POLLICAR, MAXFIL (NPC) 6,538 votes. No proclamation or oath-taking article naming them was found. Conflicts to be aware of: the English Wikipedia infobox still shows Maxfil B. Pollicar as mayor and Jorrey T. Sampior as vice mayor, and the municipal website (aniniyantique.gov.ph/key-officials/) shows Maxfil Pollicar as mayor and Glenn E. Hernaez as vice mayor; both look like earlier terms that were not updated. No report of any replacement since June 2025 was found. Worth confirming with the municipal hall before publishing. Sceptic check (23 Dec 2026): the Rappler 2025 page was reopened and shows the same figures; Rappler's 2022 candidate page (phvote2022.rappler.com/elections/2022/candidates/reynaldo-belleza-pollicar) shows Reynaldo Pollicar with ballot name 'POLLICAR, RENE'. No second, independent source naming the 2025 winners could be opened.",
+  "barangay_count": 23,
+  "barangays": [
+    {
+      "name": "Bayo Grande",
+      "population_2020": 731,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bayo Pequeño",
+      "population_2020": 679,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Butuan",
+      "population_2020": 1450,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Casay",
+      "population_2020": 1105,
+      "poblacion": false,
+      "history": "One of three barrios (with San Francisco and Santa Magdalena) placed under Anini-y's administration in 1848.",
+      "source": "https://aniniyantique.gov.ph/history/"
+    },
+    {
+      "name": "Casay Viejo",
+      "population_2020": 444,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Iba",
+      "population_2020": 1121,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igbarabatuan",
+      "population_2020": 330,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igpalge",
+      "population_2020": 620,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Igtumarom",
+      "population_2020": 448,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lisub A",
+      "population_2020": 789,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lisub B",
+      "population_2020": 1414,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mabuyong",
+      "population_2020": 1317,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magdalena",
+      "population_2020": 2175,
+      "poblacion": false,
+      "history": "Santa Magdalena was one of three barrios placed under Anini-y's administration in 1848. The sitio of Igdacoton was separated from it in 1957 to form the barrio of San Ramon.",
+      "source": "https://aniniyantique.gov.ph/history/ ; https://lawphil.net/statutes/repacts/ra1957/ra_1661_1957.html"
+    },
+    {
+      "name": "Nasuli C",
+      "population_2020": 578,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nato",
+      "population_2020": 1057,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion",
+      "population_2020": 825,
+      "poblacion": true,
+      "history": "The town centre; the Spanish-era Baroque church of Anini-y (San Juan Nepomuceno Parish Church), built of coral stone, stands at the centre of the poblacion.",
+      "source": "https://en.wikipedia.org/wiki/Anini-y"
+    },
+    {
+      "name": "Sagua",
+      "population_2020": 1112,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Salvacion",
+      "population_2020": 830,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Francisco",
+      "population_2020": 1473,
+      "poblacion": false,
+      "history": "Wikipedia lists the barangay as 'San Francisco (Dapdap)'. The municipal history says the Maragtas places the barter of Panay under the 'kadapdapan', a word whose root, dapdap, it calls the old name of the last barangay of Anini-y. San Francisco was placed under Anini-y's administration in 1848. The Bantigue Marine Sanctuary lies on its western coast.",
+      "source": "https://aniniyantique.gov.ph/history/ ; https://en.wikipedia.org/wiki/Anini-y"
+    },
+    {
+      "name": "San Ramon",
+      "population_2020": 386,
+      "poblacion": false,
+      "history": "Formerly the sitio of Igdacoton in the barrio of Magdalena; Republic Act No. 1661, approved June 20, 1957, converted it into the barrio of San Ramon. The municipal history says the Maragtas places the Ati settlement after the barter of Panay in the Igdacoton uplands, now San Ramon.",
+      "source": "https://lawphil.net/statutes/repacts/ra1957/ra_1661_1957.html ; https://aniniyantique.gov.ph/history/"
+    },
+    {
+      "name": "San Roque",
+      "population_2020": 1434,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tagaytay",
+      "population_2020": 352,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Talisayan",
+      "population_2020": 1348,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "The municipal history says settlers from Asluman (Hamtic) arrived around 1630, and that Anini-y became an arrabal of Dao (now Tobias Fornier) in 1840. It was merged with Dao on October 23, 1903 under Philippine Commission Act No. 961 and became an independent municipality again on August 5, 1949 by executive order of President Elpidio Quirino.",
+  "town_history_source": "https://aniniyantique.gov.ph/history/ ; https://en.wikipedia.org/wiki/Anini-y",
+  "notes": "The executive order number differs between sources: Wikipedia says Executive Order No. 253, the municipal website says Executive Order 205; the date (August 5, 1949) agrees. PSA/PhilAtlas names one barangay 'Igbarabatuan'; Wikipedia lists it as 'Milagrosa (Igbarabatuan)' and San Francisco as 'San Francisco (Dapdap)'. Wikipedia's barangay table gives 2015 and 2010 figures, not 2020. No published history was found for the other 18 barangays; the municipal website has no barangay profiles. Barangay list and 2020 census populations taken from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/anini-y.html), which republishes PSA data; the barangay figures sum to the 2020 census total of 22018."
+}

@@ -1,0 +1,222 @@
+{
+  "town": "San Jose de Buenavista",
+  "mayor": {
+    "name": "Paul Joseph N. Untaran",
+    "source": "https://ph.rappler.com/elections/2025/local-race/antique/san-jose"
+  },
+  "vice_mayor": {
+    "name": "Cris John P. Banusing II",
+    "source": "https://en.wikipedia.org/wiki/San_Jose_de_Buenavista"
+  },
+  "officials_note": "Rappler's 2025 results page (Comelec media server, partial and unofficial, 100% of precincts, 15 May 2025) shows 'UNTARAN, PJ (NPC)' first for mayor with 18,098 votes and 'BANUSING, BOBOY (IND)' first for vice mayor with 13,239 votes, narrowly ahead of Amor Dolor with 12,886. The full names come from the English Wikipedia infobox (Atty. Paul Joseph N. Untaran; Cris John P. Banusing II). Rappler's 2022 candidate profile (https://phvote2022.rappler.com/elections/2022/candidates/cris-john-ii-pechuanco-banusing) says Cris John Pechuanco Banusing ran for the San Jose municipal council under the ballot name 'BANUSING, BOBOY', which ties the 2025 winner 'Boboy' Banusing to the Cris John P. Banusing II named in the Wikipedia infobox. No official proclamation page could be opened, and the Rappler count is partial and unofficial, so confirm with the municipal hall before publishing. Wikipedia's list of mayors ends with Elmer C. Untaran, 2016 to 2024. No report of a replacement since June 2025 was found.",
+  "barangay_count": 28,
+  "barangays": [
+    {
+      "name": "Atabay",
+      "population_2020": 2180,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Badiang",
+      "population_2020": 3476,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 1 (Poblacion)",
+      "population_2020": 1724,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 2 (Poblacion)",
+      "population_2020": 1300,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 3 (Poblacion)",
+      "population_2020": 3406,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 4 (Poblacion)",
+      "population_2020": 2884,
+      "poblacion": true,
+      "history": "The Cultural Mapping of Panay and Guimaras project lists this barangay among the coastal areas of San Jose where pawikan (sea turtles) nest on the beach between August and December.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pawikan/"
+    },
+    {
+      "name": "Barangay 5 (Poblacion)",
+      "population_2020": 801,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 6 (Poblacion)",
+      "population_2020": 495,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 7 (Poblacion)",
+      "population_2020": 402,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangay 8 (Poblacion)",
+      "population_2020": 5136,
+      "poblacion": true,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bariri",
+      "population_2020": 1236,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bugarot (Catungan-Bugarot)",
+      "population_2020": 969,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cansadan (Cansadan-Tubudan)",
+      "population_2020": 2377,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Durog",
+      "population_2020": 447,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Funda-Dalipe",
+      "population_2020": 7071,
+      "poblacion": false,
+      "history": "Sea turtles (pawikan) nest on its beach between August and December, and the Pawikan Center in Funda-Dalipe runs rescue, rehabilitation and release programs.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pawikan/"
+    },
+    {
+      "name": "Igbonglo",
+      "population_2020": 1563,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Inabasan",
+      "population_2020": 1431,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Madrangca",
+      "population_2020": 2933,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magcalon",
+      "population_2020": 1270,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Malaiba",
+      "population_2020": 1745,
+      "poblacion": false,
+      "history": "The Cultural Mapping of Panay and Guimaras project lists this barangay among the coastal areas of San Jose where pawikan (sea turtles) nest on the beach between August and December.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pawikan/"
+    },
+    {
+      "name": "Maybato Norte",
+      "population_2020": 4554,
+      "poblacion": false,
+      "history": "Wikipedia's article on Saint Joseph Cathedral says the early settlement of Tubigon had a stone church built in 1733 at a site called Maybato Norte, later destroyed during Moro raids. The barangay is also home to pabuol-suhot, a traditional ear-cleansing and smoke healing practice passed down in one family and recorded by the Cultural Mapping of Panay and Guimaras project.",
+      "source": "https://en.wikipedia.org/wiki/Saint_Joseph_Cathedral_(Antique)",
+      "more_sources": [
+        "https://cmpg.upv.edu.ph/heritage/pabuol-suhot-pasuhot/"
+      ]
+    },
+    {
+      "name": "Maybato Sur",
+      "population_2020": 2306,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Mojon",
+      "population_2020": 1514,
+      "poblacion": false,
+      "history": "The Cultural Mapping of Panay and Guimaras project lists this barangay among the coastal areas of San Jose where pawikan (sea turtles) nest on the beach between August and December.",
+      "source": "https://cmpg.upv.edu.ph/heritage/pawikan/"
+    },
+    {
+      "name": "Pantao",
+      "population_2020": 801,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Angel",
+      "population_2020": 2474,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Fernando",
+      "population_2020": 3237,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Pedro",
+      "population_2020": 5750,
+      "poblacion": false,
+      "history": "Wikipedia's list of town heads says San Pedro was one of three neighboring pueblos, each under its own presidente municipal in 1901 to 1903, before San Jose de Buenavista took its present form. It holds the stone ruins of the old San Pedro church, built of mamposteria and locally called Lumang Simbahan. Dumog, a traditional wrestling game, is held here on Easter Sunday and at the barangay fiesta on June 29.",
+      "source": "https://en.wikipedia.org/wiki/San_Jose_de_Buenavista",
+      "more_sources": [
+        "https://langyaw.com/2012/02/21/antiques-heritage-churches-chapels-ruins/",
+        "https://benjielayug.com/2014/02/san-jose-de-buenavista-antique.html",
+        "https://cmpg.upv.edu.ph/heritage/dumog/"
+      ]
+    },
+    {
+      "name": "Supa",
+      "population_2020": 1658,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "Originally called Tubigon and part of Hamtic, the town was renamed San Jose in the 18th century (Wikipedia's town article says 1733; its cathedral article says 1796 by royal decree, with Buenavista, 'good view', added). It became the capital of Antique in 1802 with Agustin Sumandi as first gobernadorcillo, and was taken by revolutionary forces under Gen. Leandro Fullon on 24 November 1898. Its religious fiesta is 1 May, feast of Saint Joseph the Worker, and the Binirayan Festival has been held here since 1971.",
+  "town_history_source": "https://en.wikipedia.org/wiki/San_Jose_de_Buenavista",
+  "notes": "Barangay list and 2020 census populations from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/san-jose-de-buenavista.html); the 28 barangays sum to 65,140, the official 2020 total. Wikipedia's barangay table shows older census columns and was not used for population. Barangays 1 to 8 are the poblacion. The Wikipedia history section is tagged as unreferenced. The municipal site, antique.gov.ph, PSA and PNA pages could not be opened (403/404 or bot challenge), so no municipal barangay profiles were available; most barangays have no published history that could be opened."
+}

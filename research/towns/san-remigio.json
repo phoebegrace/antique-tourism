@@ -1,0 +1,340 @@
+{
+  "town": "San Remigio",
+  "mayor": {
+    "name": "Margarito C. Mission Jr.",
+    "source": "https://sanremigioantique.gov.ph/municipal-mayor/"
+  },
+  "vice_mayor": {
+    "name": "Sme J. Panes",
+    "source": "https://sanremigioantique.gov.ph/vice-mayor/"
+  },
+  "officials_note": "The municipal website says Mayor Margarito 'Mar' C. Mission Jr. is serving his third and final term after reelection in May 2025, and lists Hon. Sme J. Panes as Municipal Vice-Mayor. Rappler's 2025 results page (partial and unofficial, 100% of precincts, 15 May 2025) agrees: 'MISSION, MAR (NPC)' 13,246 votes for mayor and 'PANES, DOC SME (LAKAS)' 13,221 votes for vice mayor (https://ph.rappler.com/elections/2025/local-race/antique/san-remigio). The English Wikipedia infobox still names Eduardson G. Petinglay as vice mayor, which is out of date. No report of a replacement was found.",
+  "barangay_count": 45,
+  "barangays": [
+    {
+      "name": "Agricula",
+      "population_2020": 602,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Alegria",
+      "population_2020": 556,
+      "poblacion": false,
+      "history": "Reorganized USAFFE troops and civilian volunteers camped at Sitio Igcahoy, Alegria launched the 7 September 1942 raid on the Japanese garrison at Calag-itan.",
+      "source": "https://sanremigioantique.gov.ph/about-us/"
+    },
+    {
+      "name": "Aningalan",
+      "population_2020": 660,
+      "poblacion": false,
+      "history": "The municipal website says Aningalan is often called the Summer Capital of Antique. It says a PHP 10 million Tourist Rest Area became fully operational in early 2026, and that in January 2026 a bird-watching sanctuary was launched in the Aningalan Experimental Forest.",
+      "source": "https://sanremigioantique.gov.ph/municipal-mayor/"
+    },
+    {
+      "name": "Atabay",
+      "population_2020": 182,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bagumbayan",
+      "population_2020": 703,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Baladjay",
+      "population_2020": 643,
+      "poblacion": false,
+      "history": "When the town was created in 1864 it was divided into two barrios, Baladjay and Vilvar, named in honor of Agustin Baladjay and Basilio Vilvar, who worked for its separation from Sibalom. The two are now called the Old Town, because the town centre moved to Calag-itan on 13 October 1931 after repeated flooding by the Sibalom River. Every April pilgrims visit the Iglesia Filipina Independiente Diocesan Shrine of St. Vincent Ferrer here, and San Remigio Elementary School has a Rizal monument built in 1922.",
+      "source": "https://sanremigioantique.gov.ph/about-us/",
+      "more_sources": [
+        "https://en.wikipedia.org/wiki/San_Remigio,_Antique",
+        "https://cmpg.upv.edu.ph/heritage/dr-jose-rizal-monument/"
+      ]
+    },
+    {
+      "name": "Banbanan",
+      "population_2020": 269,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Barangbang",
+      "population_2020": 1308,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bawang",
+      "population_2020": 505,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Bugo",
+      "population_2020": 1680,
+      "poblacion": false,
+      "history": "During the Japanese penetration operations of July to August 1943, the municipal history records that a civilian was captured in Bugo and tortured to death.",
+      "source": "https://sanremigioantique.gov.ph/about-us/"
+    },
+    {
+      "name": "Bulan-bulan",
+      "population_2020": 693,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabiawan",
+      "population_2020": 504,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cabunga-an",
+      "population_2020": 482,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Cadolonan",
+      "population_2020": 1254,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carawisan I",
+      "population_2020": 513,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carawisan II",
+      "population_2020": 590,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carmelo I",
+      "population_2020": 516,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Carmelo II",
+      "population_2020": 409,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "General Fullon",
+      "population_2020": 616,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "General Luna",
+      "population_2020": 791,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Iguirindon",
+      "population_2020": 1349,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Insubuan",
+      "population_2020": 386,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "La Union",
+      "population_2020": 662,
+      "poblacion": false,
+      "history": "Wikipedia says the Rafflesia, the giant flower, can be seen in the upland barangays of Tubudan and La Union.",
+      "source": "https://en.wikipedia.org/wiki/San_Remigio,_Antique"
+    },
+    {
+      "name": "Lapak",
+      "population_2020": 385,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Lumpatan",
+      "population_2020": 770,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Magdalena",
+      "population_2020": 555,
+      "poblacion": false,
+      "history": "On 10 May 1942 a USAFFE platoon camped at Igcabod, Magdalena was attacked by Japanese troops; the municipal history calls it the first battle in Antique between Japanese forces and the USAFFE, with five USAFFE dead.",
+      "source": "https://sanremigioantique.gov.ph/about-us/"
+    },
+    {
+      "name": "Maragubdub",
+      "population_2020": 778,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nagbangi I (Amatong)",
+      "population_2020": 717,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nagbangi II",
+      "population_2020": 493,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Nasuli",
+      "population_2020": 515,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Orquia (Igcatumbal)",
+      "population_2020": 204,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Osorio I",
+      "population_2020": 902,
+      "poblacion": false,
+      "history": "An unsigned local history of Sibalom says that in 1888 to 1889 mountain rebels led by Gregorio Palermo, also called King Ario, made Mount Igbaong in barrio Osorio their headquarters; the source says the fighting involved mountaineers of Sibalom and San Remigio, does not name the barrio's municipality, and does not distinguish Osorio I from Osorio II.",
+      "source": "https://sites.google.com/view/sibalom-explored/history"
+    },
+    {
+      "name": "Osorio II",
+      "population_2020": 1055,
+      "poblacion": false,
+      "history": "An unsigned local history of Sibalom says that in 1888 to 1889 mountain rebels led by Gregorio Palermo, also called King Ario, made Mount Igbaong in barrio Osorio their headquarters; the source says the fighting involved mountaineers of Sibalom and San Remigio, does not name the barrio's municipality, and does not distinguish Osorio I from Osorio II.",
+      "source": "https://sites.google.com/view/sibalom-explored/history"
+    },
+    {
+      "name": "Panpanan I",
+      "population_2020": 1305,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Panpanan II",
+      "population_2020": 548,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Poblacion (Calag-itan)",
+      "population_2020": 1865,
+      "poblacion": true,
+      "history": "Calag-itan became the town centre on 13 October 1931, after the transfer from the flood-prone old site was approved under Executive Order No. 74, series of 1919. During the Japanese occupation the enemy kept a garrison here, which guerrillas raided on the evening of 7 September 1942.",
+      "source": "https://sanremigioantique.gov.ph/about-us/"
+    },
+    {
+      "name": "Ramon Magsaysay",
+      "population_2020": 675,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Rizal",
+      "population_2020": 340,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "San Rafael",
+      "population_2020": 1263,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sinundolan",
+      "population_2020": 1814,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Sumaray",
+      "population_2020": 457,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Trinidad",
+      "population_2020": 1149,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    },
+    {
+      "name": "Tubudan",
+      "population_2020": 657,
+      "poblacion": false,
+      "history": "Known for gemstone tree making, a craft that shapes semi-precious stones such as agate and jade into miniature trees. Wikipedia says the Rafflesia flower can be seen in the upland barangays of Tubudan and La Union.",
+      "source": "https://cmpg.upv.edu.ph/heritage/gemstone-tree-making/",
+      "more_sources": [
+        "https://en.wikipedia.org/wiki/San_Remigio,_Antique"
+      ]
+    },
+    {
+      "name": "Vilvar",
+      "population_2020": 517,
+      "poblacion": false,
+      "history": "Named in honor of Basilio Vilvar, who with Agustin Baladjay worked for the town's separation from Sibalom in 1864. Together with Baladjay it formed the original town site, now called the Old Town, before the poblacion moved to Calag-itan in 1931.",
+      "source": "https://sanremigioantique.gov.ph/about-us/"
+    },
+    {
+      "name": "Walker",
+      "population_2020": 1208,
+      "poblacion": false,
+      "history": "",
+      "source": ""
+    }
+  ],
+  "town_history": "The settlement began as Tigbagacay, founded by a hunter named Juan Arangote, and became a barrio of Sibalom in 1797 with San Vicente Ferrer as patron. On 1 July 1864 it became a municipality named San Remigio after a Spanish officer, Remigio Multo, and on 13 October 1931 the town centre moved from the flood-prone old site to Calag-itan.",
+  "town_history_source": "https://sanremigioantique.gov.ph/about-us/",
+  "notes": "Barangay list and 2020 census populations from PhilAtlas (https://www.philatlas.com/visayas/r06/antique/san-remigio.html); the 45 barangays sum to 34,045, the official 2020 total, and the count matches the municipal website's barangay page (https://sanremigioantique.gov.ph/barangays/), which lists names only with no profiles. The town history is 'A Brief History of San Remigio' by Atty. Vicente M. Petinglay on the municipal site. The Osorio item comes from an unsigned Google Sites history of Sibalom and should be treated as unofficial. PNA articles about Aningalan and the new Antique to Iloilo road could not be opened."
+}
