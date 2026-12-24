@@ -113,7 +113,7 @@ img{display:block;max-width:100%}
 .town.on path{fill:var(--sun);stroke:#fff;stroke-width:1.6}
 .town.dim path{opacity:.2}
 .town.in-trip path{stroke:#fff;stroke-width:2.6}
-.town:focus-visible{outline:none}.town:focus-visible path{stroke:#fff;stroke-width:3}
+.town,.town:focus,.town:focus-visible{outline:none}.town:focus-visible path{stroke:#fff;stroke-width:3}
 .lab{font:600 14px Figtree,sans-serif;fill:#ffffffe0;pointer-events:none;transition:fill .2s}
 .lab.on{fill:var(--sun);font-weight:800}
 .leader{stroke:#ffffff59;stroke-width:1;fill:none;pointer-events:none}
